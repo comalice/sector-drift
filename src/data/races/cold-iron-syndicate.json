@@ -1,0 +1,2529 @@
+{
+  "speciesId": "cold-iron-syndicate",
+  "speciesName": "The Cold-Iron Stalkers",
+  "epithet": "Silent Hulls in the 99% Void",
+  "accentColor": "#72d6f5",
+  "doctrineSummary": "The Cold-Iron Syndicate rejects line-of-battle brawlers. Its fleet is a distributed ambush apparatus for the empty 99% of the void: sub-zero shadow-skiffs coast dark on passive whiskers, sensor-mimic decoys spoof whole squadrons, torpedo-lurkers fire cold-launch alpha salvoes from within ice shadows, listening-spire relays weave a silent sensor grid, silent-skimmer siphons drink comet tails at near-zero emission, and hidden void-cache tenders unfold clandestine mobile drydocks to refit, rearm and vanish before the heat blooms.",
+  "taxonomyNotes": "Syndicate taxonomy is organized around emission discipline rather than battle-line weight. Sub-Zero Shadow-Skiffs are cryo-jacketed needle hulls for cold coasting and micro-blink ambush runs. Sensor-Mimic Decoys are disposable signature spoofers and ghost-facet drone shells that paint false drive plumes. Torpedo-Lurkers are coffin-hulled ambush boats built around cold-launch tubes and brittle cryo-frag warheads. Listening-Spire Relays are skeletal passive mast ships with kilometer-scale whiskers and tight-beam laser relays. Silent-Skimmer Siphons are cold-gas volatile harvesters hiding inside the comet plumes they strip. Hidden Void-Cache Tenders are armored freighter conversions serving as clandestine mobile drydocks, black-site moorages and sealed cache anchors. No Syndicate hull is designed for sustained gunnery brawls; every class is tuned for stealth, passive sensing and lethal first-salvo ambush.",
+  "hulls": [
+    {
+      "id": "shadow_skiff_mk1",
+      "name": "Whisper-Class Sub-Zero Shadow-Skiff",
+      "speciesTaxon": "Cryo-Stealth Skiff",
+      "massScale": "light",
+      "roleTags": [
+        "stealth",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 140,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "A frost-jacketed needle hull with lagged ceramic coolant sheathing, twin low-signature ion vanes and a passive whisker array. Built in ice-dock cradles to coast dark for days and die quiet if discovered."
+    },
+    {
+      "id": "mimic_decoy_mk1",
+      "name": "Echo-Shell Sensor-Mimic Decoy",
+      "speciesTaxon": "Signature Spoofer",
+      "massScale": "light",
+      "roleTags": [
+        "ew",
+        "stealth"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 110,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 1,
+        "U": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "A disposable acoustically baffled drone shell packed with hot-filament emitters and false-transponder ghosts. It paints a fat merchant drive flare over empty void while the real skiffs slide in cold and blind."
+    },
+    {
+      "id": "torpedo_lurker_mk1",
+      "name": "Sable-9 Torpedo-Lurker",
+      "speciesTaxon": "Ambush Torpedo Boat",
+      "massScale": "light",
+      "roleTags": [
+        "combat",
+        "stealth",
+        "artillery"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 130,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 1,
+        "M": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "A squat coffin-hull with two recessed cold-launch tubes, shock-corded cryo-warheads and a single-shot thermal dump. It waits motionless in ice-shadow until an enemy reactor plume crosses its firing arc."
+    },
+    {
+      "id": "subzero_skiff_ii",
+      "name": "Hielo-II Sub-Zero Shadow-Skiff",
+      "speciesTaxon": "Cryo-Stealth Skiff",
+      "massScale": "light",
+      "roleTags": [
+        "stealth",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 165,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 2,
+        "M": 2
+      },
+      "unlockedByTechId": "cis_t1_skiff_ii",
+      "desc": "A reworked Whisper hull with stacked cryo-manifold radiator ladders and low-gain passive optical eyes. The hull runs below ambient dust temperature and its exhaust plume is diffused through a wire-mesh cryo curtain."
+    },
+    {
+      "id": "mimic_decoy_ii",
+      "name": "Echo-Shell II Sensor-Mimic Decoy",
+      "speciesTaxon": "Signature Spoofer",
+      "massScale": "light",
+      "roleTags": [
+        "ew",
+        "stealth"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 135,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 2,
+        "U": 1
+      },
+      "unlockedByTechId": "cis_t1_decoy_ii",
+      "desc": "A multi-spectrum ghost shell capable of cloning the thermal, radar and lidar fingerprint of almost any hull in the sector. Its folding mirror-facet skin scatters active pings into convincing false bearings."
+    },
+    {
+      "id": "listening_spire_relay",
+      "name": "Vesper Listening-Spire Relay",
+      "speciesTaxon": "Passive Listening Spire",
+      "massScale": "medium",
+      "roleTags": [
+        "scout",
+        "ew"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 260,
+      "commandWeight": 4,
+      "hardpoints": {
+        "S": 1,
+        "U": 2
+      },
+      "unlockedByTechId": "cis_t1_spire_relay",
+      "desc": "A skeletal mast ship trailing kilometer-scale passive whiskers and cryo-cooled optical drums. It never pings: it listens for reactor heat, drive burns and stray carrier chatter from light-minutes out, relaying bearings through tight-beam laser line-of-sight."
+    },
+    {
+      "id": "silent_siphon_skimmer",
+      "name": "Pourpoint Silent-Skimmer Siphon",
+      "speciesTaxon": "Cold-Gas Skimmer Siphon",
+      "massScale": "medium",
+      "roleTags": [
+        "skimmer",
+        "harvester",
+        "stealth"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 240,
+      "commandWeight": 4,
+      "hardpoints": {
+        "S": 2,
+        "U": 1
+      },
+      "unlockedByTechId": "cis_t2_skimmer_siphon",
+      "desc": "A low-profile volatile harvester with cold-gas intake scoops, porous cryo-traps and a magnetically baffled collector bell. It drinks methane and ammonia from comet tails at near-zero emission, hiding inside the very plume it strips."
+    },
+    {
+      "id": "torpedo_lurker_alpha",
+      "name": "Sable-9A Torpedo-Lurker Alpha",
+      "speciesTaxon": "Ambush Torpedo Boat",
+      "massScale": "medium",
+      "roleTags": [
+        "combat",
+        "stealth",
+        "artillery"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 230,
+      "commandWeight": 4,
+      "hardpoints": {
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "cis_t2_lurker_alpha",
+      "desc": "The Syndicate alpha-strike workhorse: a spine-mounted heavy cold-launch tube, two medium cryo-torpedo racks and a burst-cooler that vents nothing but pre-chilled helium. One salvo, then a silent blink into the dark."
+    },
+    {
+      "id": "void_cache_tender",
+      "name": "Rookery Hidden Void-Cache Tender",
+      "speciesTaxon": "Clandestine Mobile Drydock",
+      "massScale": "heavy",
+      "roleTags": [
+        "drydock",
+        "moorage",
+        "carrier"
+      ],
+      "dockClass": "none",
+      "baySlots": 4,
+      "maxDockClass": "light",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 320,
+      "commandWeight": 6,
+      "hardpoints": {
+        "S": 2,
+        "U": 2
+      },
+      "unlockedByTechId": "cis_t2_void_cache_tender",
+      "desc": "A hollowed freighter hull rebuilt as a clandestine mobile drydock: four light bay cradles, a collapsible gantry spine and sealed ammunition lockers. It anchors in dead-void cache points, refits skiffs cold and vanishes before the heat blooms."
+    },
+    {
+      "id": "veil_runner_shadow_skiff",
+      "name": "Hielo-III Veil-Runner Shadow-Skiff",
+      "speciesTaxon": "Cryo-Stealth Skiff",
+      "massScale": "medium",
+      "roleTags": [
+        "stealth",
+        "scout",
+        "combat"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 300,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 2,
+        "M": 2
+      },
+      "unlockedByTechId": "cis_t3_veil_runner",
+      "desc": "A stretched shadow-skiff wrapped in phase-lagged cryo-lattice skin and a retractable optical shroud. It runs micro-blinks inside enemy sensor shadows, flickers between ghost positions and strikes before its silhouette resolves."
+    },
+    {
+      "id": "abyssal_mimic_decoy",
+      "name": "Abyssal Echo-Shell Sensor-Mimic Decoy",
+      "speciesTaxon": "Signature Spoofer",
+      "massScale": "medium",
+      "roleTags": [
+        "ew",
+        "stealth"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 220,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 2,
+        "M": 1,
+        "U": 1
+      },
+      "unlockedByTechId": "cis_t3_abyssal_decoy",
+      "desc": "A broad-spectrum ghost platform with a cryogenically cooled emitter core and drifting dust-baffle sails. It can counterfeit a whole squadron of drive plumes, pulling enemy fire and active sweeps away from the lurkers."
+    },
+    {
+      "id": "polar_listening_spire",
+      "name": "Polaris-Deep Listening-Spire Relay",
+      "speciesTaxon": "Passive Listening Spire",
+      "massScale": "heavy",
+      "roleTags": [
+        "scout",
+        "ew",
+        "gate_layer"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 480,
+      "commandWeight": 8,
+      "hardpoints": {
+        "S": 2,
+        "M": 1,
+        "U": 2
+      },
+      "unlockedByTechId": "cis_t4_polar_spire",
+      "desc": "A deep-void listening citadel built around a cryo-damped interferometer mast and expendable nav-beacon buoys. It seeds hidden listening pickets across the 99% void and burns through enemy jamming with silent sensor fusion."
+    }
+  ],
+  "tranches": [
+    {
+      "index": 1,
+      "name": "Cold Boot Silence",
+      "theme": "Shut down bright reactors, run hulls below ambient dust temperature, and establish the Syndicate stalker baseline.",
+      "logReset": {
+        "baseMultiplier": 1,
+        "logK": 0.18
+      }
+    },
+    {
+      "index": 2,
+      "name": "Deep-Void Lurk Doctrine",
+      "theme": "Passive optical whiskers, ghost transponders and cold-launch ambush salvoes into the empty 99%.",
+      "logReset": {
+        "baseMultiplier": 1.1,
+        "logK": 0.16
+      }
+    },
+    {
+      "index": 3,
+      "name": "Polar Ghost Hulls",
+      "theme": "Phase-lagged cryo-lattice skin, micro-blink ambush maneuvers and comet-tail skimming for forward lurkers.",
+      "logReset": {
+        "baseMultiplier": 1.22,
+        "logK": 0.14
+      }
+    },
+    {
+      "index": 4,
+      "name": "Clandestine Cache Network",
+      "theme": "Mobile drydock cells, lenient refit moorages and exotic salvage pulled from dead-void wrecks.",
+      "logReset": {
+        "baseMultiplier": 1.36,
+        "logK": 0.12
+      }
+    },
+    {
+      "index": 5,
+      "name": "Abyssal Zero-Emissions",
+      "theme": "Bespoke black-site hull tailoring, wormhole pickets and alien absorption under total emission silence.",
+      "logReset": {
+        "baseMultiplier": 1.52,
+        "logK": 0.1
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cis_t1_gate",
+      "name": "Cold-Start Silence Discipline",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 50,
+        "silicates": 65,
+        "metals": 55,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 100,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1,
+          "newK": 0.18
+        }
+      ],
+      "desc": "Shut down bright reactors, chill coolant loops and establish the Syndicate cold-stalker baseline."
+    },
+    {
+      "id": "cis_t1_cryo_manifold",
+      "name": "Cryo-Manifold Radiator Ladders",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t1_gate"
+      ],
+      "cost": {
+        "volatiles": 49,
+        "silicates": 65,
+        "metals": 59,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 91,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_cryo_radiator_ladder_mk1",
+          "name": "Cryo-Manifold Radiator Ladder"
+        }
+      ],
+      "desc": "Hull-mounted radiator ladders and cryo heat sinks bleed weapon and reactor heat, shrinking the thermal signature while countering incoming heat effects."
+    },
+    {
+      "id": "cis_t1_passive_whiskers",
+      "name": "Passive Optical Whisker Array Mk I",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t1_gate"
+      ],
+      "cost": {
+        "volatiles": 53,
+        "silicates": 70,
+        "metals": 63,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 97,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "cis_passive_whisker_array_mk1",
+          "name": "Passive Optical Whisker Array"
+        }
+      ],
+      "desc": "Kilometer-scale passive whisker filaments and cryo-cooled optical drums detect reactor plumes and drive burns without emitting a single ping."
+    },
+    {
+      "id": "cis_t1_cold_launch_racks",
+      "name": "Cold-Launch Torpedo Rack (S)",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t1_gate"
+      ],
+      "cost": {
+        "volatiles": 57,
+        "silicates": 75,
+        "metals": 67,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 103,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cis_cold_launch_rack_s_mk1",
+          "name": "Cold-Launch Torpedo Rack (S)"
+        }
+      ],
+      "desc": "Compact S-class exterior hardpoint racks eject cold-gas torpedoes with shock and explosive warheads, then vent pre-chilled helium to mask the launch."
+    },
+    {
+      "id": "cis_t1_cache_protocols",
+      "name": "Sealed Cache Stowage Protocols",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t1_gate"
+      ],
+      "cost": {
+        "volatiles": 61,
+        "silicates": 80,
+        "metals": 71,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 94,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "mining_rate",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "command_capacity",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow packing and cache-accounting refinement for sealed void lockers; bounded efficiency tuning only."
+    },
+    {
+      "id": "cis_t1_ghost_watch",
+      "name": "Ghost-Watch Cold-Running Discipline",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_passive_whiskers",
+        "cis_t1_cryo_manifold"
+      ],
+      "cost": {
+        "volatiles": 65,
+        "silicates": 85,
+        "metals": 75,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 115,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "cold_running_stealth"
+        }
+      ],
+      "desc": "Crew drills and reactor-idle power schedules let Syndicate hulls coast below ambient dust temperature with cold-running stealth."
+    },
+    {
+      "id": "cis_t1_silent_drive",
+      "name": "Low-Gain Ion Vane Mk I",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_cryo_manifold"
+      ],
+      "cost": {
+        "volatiles": 69,
+        "silicates": 90,
+        "metals": 79,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 121,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cis_lowgain_vane_mk1",
+          "name": "Low-Gain Ion Vane Mk I"
+        }
+      ],
+      "desc": "Baffled ion vanes accelerate slowly and cleanly, diffusing exhaust through cryo mesh to cut drive signature during quiet approaches."
+    },
+    {
+      "id": "cis_t1_cold_reactor",
+      "name": "Cryo-Damped Reactor Mk I",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_cryo_manifold"
+      ],
+      "cost": {
+        "volatiles": 73,
+        "silicates": 95,
+        "metals": 83,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 127,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "cis_cryo_reactor_mk1",
+          "name": "Cryo-Damped Reactor Mk I"
+        }
+      ],
+      "desc": "A cryo-damped reactor cell trades raw output for low thermal bloom, feeding sensors and cold-launch racks while silent."
+    },
+    {
+      "id": "cis_t1_decoy_ii",
+      "name": "Echo-Shell II Sensor-Mimic Decoy",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_passive_whiskers",
+        "cis_t1_cryo_manifold"
+      ],
+      "cost": {
+        "volatiles": 77,
+        "silicates": 100,
+        "metals": 87,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 133,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mimic_decoy_ii"
+        }
+      ],
+      "desc": "Commission the Echo-Shell II: a disposable ghost-facet hull that paints false thermal, radar and lidar signatures over empty void."
+    },
+    {
+      "id": "cis_t1_lurker_ventral_rail",
+      "name": "Lurker Ventral Cold-Launch Rail",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_cold_launch_racks"
+      ],
+      "cost": {
+        "volatiles": 81,
+        "silicates": 105,
+        "metals": 91,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 139,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "torpedo_lurker_mk1",
+          "variantName": "Ventral Cold-Launch Rail",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Recessed ventral exterior hardpoint rail trades top-side coverage for a low-profile cold-launch tube on the torpedo lurker."
+    },
+    {
+      "id": "cis_t1_skiff_ii",
+      "name": "Hielo-II Sub-Zero Shadow-Skiff",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_silent_drive",
+        "cis_t1_cryo_manifold"
+      ],
+      "cost": {
+        "volatiles": 85,
+        "silicates": 110,
+        "metals": 95,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 145,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "subzero_skiff_ii"
+        }
+      ],
+      "desc": "Commission the Hielo-II needle hull with stacked cryo radiator ladders and low-gain vanes for long dark coasting."
+    },
+    {
+      "id": "cis_t1_spire_relay",
+      "name": "Vesper Listening-Spire Relay",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_passive_whiskers",
+        "cis_t1_ghost_watch"
+      ],
+      "cost": {
+        "volatiles": 89,
+        "silicates": 115,
+        "metals": 99,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 151,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "listening_spire_relay"
+        }
+      ],
+      "desc": "Commission the Vesper listening spire: a skeletal passive-mast relay that hears reactor heat from light-minutes away and tight-beams bearings."
+    },
+    {
+      "id": "cis_t1_nav_pickets",
+      "name": "Silent Nav-Picket Beacons",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_ghost_watch",
+        "cis_t1_decoy_ii"
+      ],
+      "cost": {
+        "volatiles": 93,
+        "silicates": 120,
+        "metals": 103,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 157,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "nav_beacon_network"
+        }
+      ],
+      "desc": "Expendable low-emission nav beacons seed hidden listening pickets and jump reference points across the empty 99% void."
+    },
+    {
+      "id": "cis_t1_decoy_crossband",
+      "name": "Decoy Cross-Band Ghost Facets",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_decoy_ii",
+        "cis_t1_ghost_watch"
+      ],
+      "cost": {
+        "volatiles": 97,
+        "silicates": 125,
+        "metals": 107,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 163,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mimic_decoy_ii",
+          "variantName": "Cross-Band Ghost Facets",
+          "delta": {
+            "S": 1,
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Folding mirror-facet arrays and U-class emitter hardpoints let the decoy spoof multiple drive plumes at once."
+    },
+    {
+      "id": "cis_t1_cold_helm",
+      "name": "Cold-Helm Vector Trim",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_silent_drive",
+        "cis_t1_ghost_watch"
+      ],
+      "cost": {
+        "volatiles": 101,
+        "silicates": 130,
+        "metals": 111,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 154,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "turn_rate",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "accel",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Fine trim of silent vane control authority for sharper cold-coast corrections; bounded logarithmic tuning."
+    },
+    {
+      "id": "cis_t2_gate",
+      "name": "Deep-Void Lurk Gate",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cis_t1_gate",
+        "cis_t1_ghost_watch"
+      ],
+      "cost": {
+        "volatiles": 75,
+        "silicates": 90,
+        "metals": 80,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 170,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "sensors",
+          "newBase": 1.1,
+          "newK": 0.16
+        }
+      ],
+      "desc": "Formalize the lurk doctrine: passive whiskers, ghost transponders and cold-launch salvoes into the empty 99%."
+    },
+    {
+      "id": "cis_t2_skim_protocols",
+      "name": "Cold-Gas Skim Intake Protocol",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t1_silent_drive"
+      ],
+      "cost": {
+        "volatiles": 74,
+        "silicates": 90,
+        "metals": 84,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 161,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "volatiles_skimming"
+        }
+      ],
+      "desc": "Baffled cold-gas intake scoops strip volatile ices from comet tails and gas-giant rims with near-zero thermal signature."
+    },
+    {
+      "id": "cis_t2_eccm_filter",
+      "name": "Burnthrough ECCM Filter",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t1_passive_whiskers"
+      ],
+      "cost": {
+        "volatiles": 78,
+        "silicates": 95,
+        "metals": 88,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 167,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "eccm_burnthrough"
+        }
+      ],
+      "desc": "Multi-band burnthrough filters lock through hostile jamming and spoofed transponders, restoring firing solutions in an ECM-heavy void."
+    },
+    {
+      "id": "cis_t2_ghost_plume",
+      "name": "Ghost-Plume Exhaust Diffuser",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t1_silent_drive"
+      ],
+      "cost": {
+        "volatiles": 82,
+        "silicates": 100,
+        "metals": 92,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 173,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cis_ghost_plume_diffuser_mk2",
+          "name": "Ghost-Plume Exhaust Diffuser"
+        }
+      ],
+      "desc": "Wire-mesh cryo curtains and baffled nozzles diffuse drive plumes into a wide cold smear, hiding burn direction from passive sensors."
+    },
+    {
+      "id": "cis_t2_deep_optics",
+      "name": "Deep-Void Optical Whisker Ladders",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t1_passive_whiskers"
+      ],
+      "cost": {
+        "volatiles": 86,
+        "silicates": 105,
+        "metals": 96,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 164,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "lidar_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Narrow calibration of whisker spacing and optical gain for long passive detection; bounded tuning."
+    },
+    {
+      "id": "cis_t2_skimmer_siphon",
+      "name": "Pourpoint Silent-Skimmer Siphon",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_skim_protocols",
+        "cis_t1_cache_protocols"
+      ],
+      "cost": {
+        "volatiles": 90,
+        "silicates": 110,
+        "metals": 100,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 185,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "silent_siphon_skimmer"
+        }
+      ],
+      "desc": "Commission the Pourpoint siphon: a low-profile volatile harvester that drinks comet methane and ammonia while hiding inside the plume it strips."
+    },
+    {
+      "id": "cis_t2_lurker_alpha",
+      "name": "Sable-9A Torpedo-Lurker Alpha",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t1_lurker_ventral_rail",
+        "cis_t1_cold_launch_racks"
+      ],
+      "cost": {
+        "volatiles": 94,
+        "silicates": 115,
+        "metals": 104,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 191,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "torpedo_lurker_alpha"
+        }
+      ],
+      "desc": "Commission the Sable-9A ambush boat: a spine cold-launch tube, twin medium cryo-torpedo racks and a pre-chilled helium burst cooler."
+    },
+    {
+      "id": "cis_t2_whisker_cryo",
+      "name": "Cryo-Cooled Whisker Preamp",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_deep_optics",
+        "cis_t2_eccm_filter"
+      ],
+      "cost": {
+        "volatiles": 98,
+        "silicates": 120,
+        "metals": 108,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 197,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "cis_whisker_preamp_mk2",
+          "name": "Cryo-Cooled Whisker Preamp"
+        }
+      ],
+      "desc": "A cryo-cooled U-class preamp sharpens passive whisker returns without adding active emissions or thermal noise."
+    },
+    {
+      "id": "cis_t2_mag_lance",
+      "name": "Mag-Cradle Torpedo Injector",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_skim_protocols",
+        "cis_t1_cold_launch_racks"
+      ],
+      "cost": {
+        "volatiles": 102,
+        "silicates": 125,
+        "metals": 112,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 203,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cis_mag_cradle_mk2",
+          "name": "Mag-Cradle Torpedo Injector"
+        }
+      ],
+      "desc": "M-class mag-cradle coil injectors cold-launch torpedoes with higher muzzle velocity and shock-effect warheads."
+    },
+    {
+      "id": "cis_t2_cache_armor",
+      "name": "Shrouded Asteroid Cache Extractor",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_skim_protocols"
+      ],
+      "cost": {
+        "volatiles": 106,
+        "silicates": 130,
+        "metals": 116,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 209,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_asteroid_cache_extractor_mk2",
+          "name": "Shrouded Asteroid Cache Extractor"
+        }
+      ],
+      "desc": "Anchored asteroid/moonlet extraction building: bores sealed volatile and metal caches into a rock and hides the thermal plume behind a cryo shroud."
+    },
+    {
+      "id": "cis_t2_void_cache_tender",
+      "name": "Rookery Hidden Void-Cache Tender",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_skimmer_siphon",
+        "cis_t2_cache_armor"
+      ],
+      "cost": {
+        "volatiles": 110,
+        "silicates": 135,
+        "metals": 120,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 215,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "void_cache_tender"
+        }
+      ],
+      "desc": "Commission the Rookery tender: four interior light-bay cradles and a collapsible gantry spine in a hollowed freighter that vanishes before heat blooms."
+    },
+    {
+      "id": "cis_t2_lurker_dorsal_rack",
+      "name": "Lurker Dorsal Spinal Torpedo Cradle",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_lurker_alpha",
+        "cis_t2_mag_lance"
+      ],
+      "cost": {
+        "volatiles": 114,
+        "silicates": 140,
+        "metals": 124,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 221,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "torpedo_lurker_alpha",
+          "variantName": "Dorsal Spinal Torpedo Cradle",
+          "delta": {
+            "M": 1,
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Adds a dorsal exterior spinal cradle for an L-class cold-launch tube and a medium rack while keeping the vented alpha-strike profile."
+    },
+    {
+      "id": "cis_t2_decoy_mirror_facet",
+      "name": "Decoy Mirror-Facet Ghost Array",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_whisker_cryo",
+        "cis_t2_deep_optics"
+      ],
+      "cost": {
+        "volatiles": 118,
+        "silicates": 145,
+        "metals": 128,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 227,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mimic_decoy_ii",
+          "variantName": "Mirror-Facet Ghost Array",
+          "delta": {
+            "U": 1,
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Exterior folding mirror facets and an extra U-class emitter hardpoint let the decoy clone a whole squadron of false bearings."
+    },
+    {
+      "id": "cis_t2_piggyback",
+      "name": "Cached Envelope Piggyback Rig",
+      "tranche": 2,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_skimmer_siphon",
+        "cis_t2_cache_armor"
+      ],
+      "cost": {
+        "volatiles": 122,
+        "silicates": 150,
+        "metals": 132,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 233,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "jump_envelope_piggyback"
+        }
+      ],
+      "desc": "External tow-couplers and cache beacons let light skiffs ride a tender envelope through long jumps without lighting their own drives."
+    },
+    {
+      "id": "cis_t2_silent_salvo",
+      "name": "Silent-Salvo Cold-Launch Timing",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_mag_lance",
+        "cis_t2_lurker_alpha"
+      ],
+      "cost": {
+        "volatiles": 126,
+        "silicates": 155,
+        "metals": 136,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 224,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow firing-sequence refinement for cold-launch tubes; bounded logarithmic tuning of range and salvo damage."
+    },
+    {
+      "id": "cis_t3_gate",
+      "name": "Polar Ghost Hull Gate",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cis_t2_gate",
+        "cis_t2_piggyback"
+      ],
+      "cost": {
+        "volatiles": 105,
+        "silicates": 125,
+        "metals": 115,
+        "heavies": 25,
+        "exotics": 2
+      },
+      "researchSeconds": 240,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1.22,
+          "newK": 0.14
+        }
+      ],
+      "desc": "Enter the polar ghost hull era: phase-lagged cryo-lattice skin, micro-blink ambush maneuvers and comet-tail skimming."
+    },
+    {
+      "id": "cis_t3_micro_blink",
+      "name": "Micro-Blink Ambush Jump",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t2_piggyback",
+        "cis_t2_ghost_plume"
+      ],
+      "cost": {
+        "volatiles": 104,
+        "silicates": 125,
+        "metals": 119,
+        "heavies": 27,
+        "exotics": 2
+      },
+      "researchSeconds": 231,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "micro_blink_combat"
+        }
+      ],
+      "desc": "Short-horizon blink capacitors fold a skiff between sensor shadows during combat, leaving only a ghosted drive smear."
+    },
+    {
+      "id": "cis_t3_comet_harvest",
+      "name": "Comet-Tail Harvesting",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t2_skim_protocols"
+      ],
+      "cost": {
+        "volatiles": 108,
+        "silicates": 130,
+        "metals": 123,
+        "heavies": 29,
+        "exotics": 2
+      },
+      "researchSeconds": 237,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "comet_harvesting"
+        }
+      ],
+      "desc": "Cryo-traps and deployable plume nets harvest volatile ices directly from comet tails without igniting the volatile cloud."
+    },
+    {
+      "id": "cis_t3_lidar_burst",
+      "name": "Burst Lidar Ping",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t2_whisker_cryo",
+        "cis_t2_deep_optics"
+      ],
+      "cost": {
+        "volatiles": 112,
+        "silicates": 135,
+        "metals": 127,
+        "heavies": 31,
+        "exotics": 2
+      },
+      "researchSeconds": 243,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "active_lidar_ping"
+        }
+      ],
+      "desc": "A short, frequency-agile active lidar burst resolves silhouettes inside ion nebulae and dust clouds, then goes dark before it can be triangulated."
+    },
+    {
+      "id": "cis_t3_ghost_plating",
+      "name": "Phase-Lagged Cryo-Lattice Armor",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t2_cache_armor"
+      ],
+      "cost": {
+        "volatiles": 116,
+        "silicates": 140,
+        "metals": 131,
+        "heavies": 33,
+        "exotics": 2
+      },
+      "researchSeconds": 249,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_phase_cryo_armor_mk3",
+          "name": "Phase-Lagged Cryo-Lattice Armor"
+        }
+      ],
+      "desc": "Layered cryo-lattice armor belts spread kinetic and shrapnel impacts while phase-lagging thermal blooms; weak against sustained shock."
+    },
+    {
+      "id": "cis_t3_veil_runner",
+      "name": "Hielo-III Veil-Runner Shadow-Skiff",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_micro_blink",
+        "cis_t2_ghost_plume"
+      ],
+      "cost": {
+        "volatiles": 120,
+        "silicates": 145,
+        "metals": 135,
+        "heavies": 35,
+        "exotics": 2
+      },
+      "researchSeconds": 255,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "veil_runner_shadow_skiff"
+        }
+      ],
+      "desc": "Commission the Hielo-III: a medium shadow-skiff with retractable optical shroud and blink capacitors for micro-blink ambush runs."
+    },
+    {
+      "id": "cis_t3_abyssal_decoy",
+      "name": "Abyssal Echo-Shell Sensor-Mimic Decoy",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_lidar_burst",
+        "cis_t3_ghost_plating"
+      ],
+      "cost": {
+        "volatiles": 124,
+        "silicates": 150,
+        "metals": 139,
+        "heavies": 37,
+        "exotics": 2
+      },
+      "researchSeconds": 261,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "abyssal_mimic_decoy"
+        }
+      ],
+      "desc": "Commission the Abyssal Echo-Shell: a broad-spectrum ghost platform with cryo emitter core and dust-baffle sails that counterfeits whole squadrons."
+    },
+    {
+      "id": "cis_t3_lattice_vane",
+      "name": "Cryo-Lattice Solar Kite Array",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_comet_harvest",
+        "cis_t3_lidar_burst"
+      ],
+      "cost": {
+        "volatiles": 128,
+        "silicates": 155,
+        "metals": 143,
+        "heavies": 39,
+        "exotics": 2
+      },
+      "researchSeconds": 267,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_cryo_lattice_energy_kite_mk3",
+          "name": "Cryo-Lattice Solar Kite Array"
+        }
+      ],
+      "desc": "Anchored moonlet energy-collection building: deploys cold photon-kite lattices to collect stellar energy and bottle power cells with minimal emissions."
+    },
+    {
+      "id": "cis_t3_cryo_warhead",
+      "name": "Cryo-Shock Warhead Magazine",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_comet_harvest",
+        "cis_t2_mag_lance"
+      ],
+      "cost": {
+        "volatiles": 132,
+        "silicates": 160,
+        "metals": 147,
+        "heavies": 41,
+        "exotics": 2
+      },
+      "researchSeconds": 273,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cis_cryo_shock_warhead_mk3",
+          "name": "Cryo-Shock Warhead Magazine"
+        }
+      ],
+      "desc": "Magazine and arming bus for cold-launch cryo-frag warheads: ballistic penetrators that detonate with shock and explosive effects."
+    },
+    {
+      "id": "cis_t3_phase_lattice",
+      "name": "Phase-Lattice Blink Capacitor",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_micro_blink",
+        "cis_t3_ghost_plating"
+      ],
+      "cost": {
+        "volatiles": 136,
+        "silicates": 165,
+        "metals": 151,
+        "heavies": 43,
+        "exotics": 2
+      },
+      "researchSeconds": 279,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cis_phase_lattice_mk3",
+          "name": "Phase-Lattice Blink Capacitor"
+        }
+      ],
+      "desc": "A core-slot capacitor lattice stores pre-phase charge for micro-blinks, cutting recharge time between ambush strikes."
+    },
+    {
+      "id": "cis_t3_veil_runner_aft_bay",
+      "name": "Aft Interior Cold-Launch Bay",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_veil_runner",
+        "cis_t3_cryo_warhead"
+      ],
+      "cost": {
+        "volatiles": 140,
+        "silicates": 170,
+        "metals": 155,
+        "heavies": 45,
+        "exotics": 2
+      },
+      "researchSeconds": 285,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "veil_runner_shadow_skiff",
+          "variantName": "Aft Interior Cold-Launch Bay",
+          "delta": {
+            "S": 2
+          }
+        }
+      ],
+      "desc": "Converts the veil-runner stern into an interior cold-launch bay for two S-class torpedo racks, keeping munitions shielded from enemy PD."
+    },
+    {
+      "id": "cis_t3_abyssal_facet_grid",
+      "name": "Abyssal Facet-Grid Spoofer",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_abyssal_decoy",
+        "cis_t3_ghost_plating"
+      ],
+      "cost": {
+        "volatiles": 144,
+        "silicates": 175,
+        "metals": 159,
+        "heavies": 47,
+        "exotics": 2
+      },
+      "researchSeconds": 291,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "abyssal_mimic_decoy",
+          "variantName": "Abyssal Facet-Grid Spoofer",
+          "delta": {
+            "U": 1,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Adds an exterior U-class emitter facet and a medium ghost-array hardpoint to the abyssal decoy, widening the spoof envelope."
+    },
+    {
+      "id": "cis_t3_ghost_lance",
+      "name": "Silent-Run Torpedo Arming Bus",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_cryo_warhead",
+        "cis_t3_veil_runner"
+      ],
+      "cost": {
+        "volatiles": 148,
+        "silicates": 180,
+        "metals": 163,
+        "heavies": 49,
+        "exotics": 2
+      },
+      "researchSeconds": 297,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cis_silent_bus_mk3",
+          "name": "Silent-Run Torpedo Arming Bus"
+        }
+      ],
+      "desc": "Cold arming bus for M-class silent-run torpedoes, sequencing shock warheads without a thermal power spike."
+    },
+    {
+      "id": "cis_t3_deep_listen",
+      "name": "Deep-Listen Fusion Filter",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_lidar_burst",
+        "cis_t3_abyssal_decoy"
+      ],
+      "cost": {
+        "volatiles": 152,
+        "silicates": 185,
+        "metals": 167,
+        "heavies": 51,
+        "exotics": 2
+      },
+      "researchSeconds": 288,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "lidar_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "eccm",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow sensor-fusion calibration for deep passive listening and jam resistance; bounded tuning."
+    },
+    {
+      "id": "cis_t3_deep_jump",
+      "name": "Deep-Void Jump Envelope Polish",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_phase_lattice",
+        "cis_t3_veil_runner"
+      ],
+      "cost": {
+        "volatiles": 156,
+        "silicates": 190,
+        "metals": 171,
+        "heavies": 53,
+        "exotics": 2
+      },
+      "researchSeconds": 294,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "jump_envelope",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Fine phase-lattice calibration extends cold jump reach and envelope stability; bounded logarithmic tuning."
+    },
+    {
+      "id": "cis_t4_gate",
+      "name": "Clandestine Cache Gate",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cis_t3_gate",
+        "cis_t3_micro_blink"
+      ],
+      "cost": {
+        "volatiles": 155,
+        "silicates": 180,
+        "metals": 175,
+        "heavies": 50,
+        "exotics": 8
+      },
+      "researchSeconds": 310,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.36,
+          "newK": 0.12
+        }
+      ],
+      "desc": "Unlock the clandestine cache network: mobile drydock cells, hidden moorages and exotic salvage from dead-void wrecks."
+    },
+    {
+      "id": "cis_t4_exotic_salvage",
+      "name": "Exotic Wreckage Salvage",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t3_comet_harvest",
+        "cis_t3_lattice_vane"
+      ],
+      "cost": {
+        "volatiles": 154,
+        "silicates": 180,
+        "metals": 179,
+        "heavies": 52,
+        "exotics": 8
+      },
+      "researchSeconds": 301,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "exotic_salvage"
+        }
+      ],
+      "desc": "Cold cutting torches and sealed salvage pods recover exotic isotopes and alien fragments from dead-void wrecks without waking their reactors."
+    },
+    {
+      "id": "cis_t4_class_drydock",
+      "name": "Clandestine Orbital Dockyard Slip",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t3_phase_lattice"
+      ],
+      "cost": {
+        "volatiles": 158,
+        "silicates": 185,
+        "metals": 183,
+        "heavies": 54,
+        "exotics": 8
+      },
+      "researchSeconds": 307,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "class_drydock_refit"
+        }
+      ],
+      "desc": "Anchors a shrouded orbital dockyard superstructure in free space or behind an asteroid, enabling class drydock refits away from prying sensors."
+    },
+    {
+      "id": "cis_t4_deep_core",
+      "name": "Deep-Core Moonlet Mining",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t3_lattice_vane",
+        "cis_t3_ghost_lance"
+      ],
+      "cost": {
+        "volatiles": 162,
+        "silicates": 190,
+        "metals": 187,
+        "heavies": 56,
+        "exotics": 8
+      },
+      "researchSeconds": 313,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "deep_core_mining"
+        }
+      ],
+      "desc": "Shrouded deep-core rigs bore into asteroid and moonlet cores for heavies and exotics, sinking thermal signatures into the rock."
+    },
+    {
+      "id": "cis_t4_heavy_salvo",
+      "name": "Heavy Cold-Salvo Timing",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t3_cryo_warhead",
+        "cis_t3_deep_listen"
+      ],
+      "cost": {
+        "volatiles": 166,
+        "silicates": 195,
+        "metals": 191,
+        "heavies": 58,
+        "exotics": 9
+      },
+      "researchSeconds": 304,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "cold_iron_fleet",
+          "value": 1.07
+        },
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Bounded tuning of heavy cold-launch salvo sequencing; improves damage and reach without changing the firing verb."
+    },
+    {
+      "id": "cis_t4_polar_spire",
+      "name": "Polaris-Deep Listening-Spire Relay",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_class_drydock",
+        "cis_t4_exotic_salvage"
+      ],
+      "cost": {
+        "volatiles": 170,
+        "silicates": 200,
+        "metals": 195,
+        "heavies": 60,
+        "exotics": 9
+      },
+      "researchSeconds": 325,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "polar_listening_spire"
+        }
+      ],
+      "desc": "Commission the Polaris-Deep listening citadel: a cryo-damped interferometer mast and nav-buoy racks that seed hidden pickets across the 99% void."
+    },
+    {
+      "id": "cis_t4_void_compass",
+      "name": "Void-Compass Fusion Core",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_exotic_salvage",
+        "cis_t4_deep_core"
+      ],
+      "cost": {
+        "volatiles": 174,
+        "silicates": 205,
+        "metals": 199,
+        "heavies": 62,
+        "exotics": 9
+      },
+      "researchSeconds": 331,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "cis_void_compass_mk4",
+          "name": "Void-Compass Fusion Core"
+        }
+      ],
+      "desc": "A U-class void-compass fuses passive bearings, salvaged exotic fragments and stellar parallax into a jam-proof navigation picture."
+    },
+    {
+      "id": "cis_t4_cache_cryo_cells",
+      "name": "Cryo-Cell Locker Array",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_exotic_salvage",
+        "cis_t4_class_drydock"
+      ],
+      "cost": {
+        "volatiles": 178,
+        "silicates": 210,
+        "metals": 203,
+        "heavies": 64,
+        "exotics": 9
+      },
+      "researchSeconds": 337,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_cache_cryo_cells_mk4",
+          "name": "Cryo-Cell Locker Array"
+        }
+      ],
+      "desc": "Sealed cryo-cell lockers store bottled jump power and salvaged exotics for cache tenders and hidden dockyards."
+    },
+    {
+      "id": "cis_t4_ghost_curtain",
+      "name": "Veil-Filament Dyson Collector Array",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_class_drydock",
+        "cis_t4_deep_core"
+      ],
+      "cost": {
+        "volatiles": 182,
+        "silicates": 215,
+        "metals": 207,
+        "heavies": 66,
+        "exotics": 10
+      },
+      "researchSeconds": 343,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_dyson_veil_array_mk4",
+          "name": "Veil-Filament Dyson Collector Array"
+        }
+      ],
+      "desc": "Dyson-style stellar energy array superstructure: a sparse dark filament swarm at a stellar orbit collects power for hidden dockyards and jump gates while emitting almost nothing."
+    },
+    {
+      "id": "cis_t4_exotic_salvage_cryo",
+      "name": "Void-Cache Mega-Extractor",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_exotic_salvage",
+        "cis_t4_deep_core"
+      ],
+      "cost": {
+        "volatiles": 186,
+        "silicates": 220,
+        "metals": 211,
+        "heavies": 68,
+        "exotics": 10
+      },
+      "researchSeconds": 349,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_void_cache_mega_extractor_mk4",
+          "name": "Void-Cache Mega-Extractor"
+        }
+      ],
+      "desc": "Mega-extractor superstructure anchored to a large asteroid or moonlet: cracks deep crust into sealed exotic caches and feeds the cache network."
+    },
+    {
+      "id": "cis_t4_polar_deep_array",
+      "name": "Polar Deep-Array Mast",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_polar_spire",
+        "cis_t4_void_compass"
+      ],
+      "cost": {
+        "volatiles": 190,
+        "silicates": 225,
+        "metals": 215,
+        "heavies": 70,
+        "exotics": 10
+      },
+      "researchSeconds": 355,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "polar_listening_spire",
+          "variantName": "Polar Deep-Array Mast",
+          "delta": {
+            "U": 1,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Extends the Polar spire with an exterior U-class interferometer mast and a medium relay hardpoint for long-baseline passive triangulation."
+    },
+    {
+      "id": "cis_t4_cache_drydock_gantry",
+      "name": "Collapsible Interior Drydock Gantry",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_cache_cryo_cells",
+        "cis_t4_ghost_curtain"
+      ],
+      "cost": {
+        "volatiles": 194,
+        "silicates": 230,
+        "metals": 219,
+        "heavies": 72,
+        "exotics": 10
+      },
+      "researchSeconds": 361,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "void_cache_tender",
+          "variantName": "Collapsible Interior Drydock Gantry",
+          "delta": {
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Folds an interior drydock gantry and U-class utility hardpoint into the cache tender, turning it into a clandestine mobile refit cell."
+    },
+    {
+      "id": "cis_t4_polar_armor",
+      "name": "Abyssal Armor & Shield Lattice",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_polar_spire",
+        "cis_t4_class_drydock"
+      ],
+      "cost": {
+        "volatiles": 198,
+        "silicates": 235,
+        "metals": 223,
+        "heavies": 74,
+        "exotics": 11
+      },
+      "researchSeconds": 367,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_abyssal_armor_shield_lattice_mk4",
+          "name": "Abyssal Armor & Shield Lattice"
+        }
+      ],
+      "desc": "Layered armor belts and a cryo-damped shield lattice absorb kinetic, shrapnel and energetic fire; shock and EMP can collapse the shield."
+    },
+    {
+      "id": "cis_t4_abyssal_optics",
+      "name": "Abyssal Interferometer Polish",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_void_compass",
+        "cis_t4_polar_spire"
+      ],
+      "cost": {
+        "volatiles": 202,
+        "silicates": 240,
+        "metals": 227,
+        "heavies": 76,
+        "exotics": 11
+      },
+      "researchSeconds": 358,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "lidar_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Narrow interferometer calibration for deep-space passive resolution; bounded logarithmic tuning."
+    },
+    {
+      "id": "cis_t4_deep_envelope",
+      "name": "Deep Envelope Calibration",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_ghost_curtain",
+        "cis_t4_class_drydock"
+      ],
+      "cost": {
+        "volatiles": 206,
+        "silicates": 245,
+        "metals": 231,
+        "heavies": 78,
+        "exotics": 11
+      },
+      "researchSeconds": 364,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_envelope",
+          "scope": "cold_iron_fleet",
+          "value": 1.07
+        },
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Fine tuning of jump envelope coupling for long dark transits; bounded logarithmic tuning."
+    },
+    {
+      "id": "cis_t5_gate",
+      "name": "Abyssal Zero-Emission Gate",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cis_t4_gate",
+        "cis_t4_class_drydock"
+      ],
+      "cost": {
+        "volatiles": 215,
+        "silicates": 245,
+        "metals": 250,
+        "heavies": 85,
+        "exotics": 18
+      },
+      "researchSeconds": 380,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 1.52,
+          "newK": 0.1
+        }
+      ],
+      "desc": "Total emission silence: bespoke black-site hull tailoring, wormhole pickets and alien absorption."
+    },
+    {
+      "id": "cis_t5_bespoke_refit",
+      "name": "Black-Site Bespoke Hull Refit",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t4_class_drydock",
+        "cis_t4_exotic_salvage_cryo"
+      ],
+      "cost": {
+        "volatiles": 214,
+        "silicates": 245,
+        "metals": 254,
+        "heavies": 87,
+        "exotics": 18
+      },
+      "researchSeconds": 371,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "bespoke_hull_refit"
+        }
+      ],
+      "desc": "Bespoke hull surgery in hidden dockyards rewires slot geometry and shielding for individual captain loadouts without fleet-wide signatures."
+    },
+    {
+      "id": "cis_t5_capital_construct",
+      "name": "Clandestine Capital Keel Slip",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t4_class_drydock",
+        "cis_t4_ghost_curtain"
+      ],
+      "cost": {
+        "volatiles": 218,
+        "silicates": 250,
+        "metals": 258,
+        "heavies": 89,
+        "exotics": 18
+      },
+      "researchSeconds": 377,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "capital_construction"
+        }
+      ],
+      "desc": "A shrouded orbital dockyard capital slip powered by a Dyson collector array lays down capital hulls in total emission silence."
+    },
+    {
+      "id": "cis_t5_wormhole_gate",
+      "name": "Abyssal Wormhole Picket Gate",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t4_deep_envelope",
+        "cis_t4_ghost_curtain"
+      ],
+      "cost": {
+        "volatiles": 222,
+        "silicates": 255,
+        "metals": 262,
+        "heavies": 91,
+        "exotics": 18
+      },
+      "researchSeconds": 383,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "wormhole_gate_construction"
+        }
+      ],
+      "desc": "Anchors a hidden wormhole gate picket at a stellar-orbit energy array, linking silent caches across sectors without a visible beacon flare."
+    },
+    {
+      "id": "cis_t5_ghost_core",
+      "name": "Ghost-Core ECM/ECCM Trim",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t4_void_compass",
+        "cis_t4_abyssal_optics"
+      ],
+      "cost": {
+        "volatiles": 226,
+        "silicates": 260,
+        "metals": 266,
+        "heavies": 93,
+        "exotics": 19
+      },
+      "researchSeconds": 374,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "ecm",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "eccm",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Fine recalibration of ghost-core jamming and burnthrough gain; bounded logarithmic tuning."
+    },
+    {
+      "id": "cis_t5_alien_integration",
+      "name": "Alien Absorption Under Silence",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_wormhole_gate",
+        "cis_t4_exotic_salvage_cryo"
+      ],
+      "cost": {
+        "volatiles": 230,
+        "silicates": 265,
+        "metals": 270,
+        "heavies": 95,
+        "exotics": 19
+      },
+      "researchSeconds": 395,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "alien_tech_integration"
+        }
+      ],
+      "desc": "Cryo-quarantined integration rigs absorb alien systems into Syndicate hulls while keeping all emissions below ambient dust noise."
+    },
+    {
+      "id": "cis_t5_zero_point_reactor",
+      "name": "Zero-Point Cold-Lattice Reactor",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_capital_construct",
+        "cis_t5_ghost_core"
+      ],
+      "cost": {
+        "volatiles": 234,
+        "silicates": 270,
+        "metals": 274,
+        "heavies": 97,
+        "exotics": 19
+      },
+      "researchSeconds": 401,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "cis_zero_point_lattice_mk5",
+          "name": "Zero-Point Cold-Lattice Reactor"
+        }
+      ],
+      "desc": "Core-slot zero-point reactor lattice delivers high power with a heat-neutral cold sink, feeding deep-void drives and shields without a thermal bloom."
+    },
+    {
+      "id": "cis_t5_cache_foundry",
+      "name": "Void-Cache Bespoke Foundry",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_bespoke_refit",
+        "cis_t5_capital_construct"
+      ],
+      "cost": {
+        "volatiles": 238,
+        "silicates": 275,
+        "metals": 278,
+        "heavies": 99,
+        "exotics": 19
+      },
+      "researchSeconds": 407,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_void_cache_foundry_mk5",
+          "name": "Void-Cache Bespoke Foundry"
+        }
+      ],
+      "desc": "Black-site foundry module fabricates bespoke hull sections, exotic warhead parts and sealed cache components in a hidden dockyard."
+    },
+    {
+      "id": "cis_t5_abyssal_warhead",
+      "name": "Abyssal Spinal Cryo-Shock Lance (XL)",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_bespoke_refit",
+        "cis_t4_heavy_salvo"
+      ],
+      "cost": {
+        "volatiles": 242,
+        "silicates": 280,
+        "metals": 282,
+        "heavies": 101,
+        "exotics": 20
+      },
+      "researchSeconds": 413,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cis_abyssal_spinal_lance_xl_mk5",
+          "name": "Abyssal Spinal Cryo-Shock Lance (XL)"
+        }
+      ],
+      "desc": "XL-class spinal weapon firing a cold-launched energetic cryo-shock lance from a hull-axis mount; aligns the ship, then delivers shock and explosive disruption."
+    },
+    {
+      "id": "cis_t5_abyssal_plating",
+      "name": "Abyssal Layered Armor & Shield Web",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_capital_construct",
+        "cis_t4_polar_armor"
+      ],
+      "cost": {
+        "volatiles": 246,
+        "silicates": 285,
+        "metals": 286,
+        "heavies": 103,
+        "exotics": 20
+      },
+      "researchSeconds": 419,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cis_abyssal_layered_armor_shield_mk5",
+          "name": "Abyssal Layered Armor & Shield Web"
+        }
+      ],
+      "desc": "Triple-layer armor, spaced radiator fins and a distributed shield web harden capital hulls against kinetic, shrapnel and energetic fire; shock still stresses the web."
+    },
+    {
+      "id": "cis_t5_veil_runner_singularity",
+      "name": "Singularity Spinal Lance Bay",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_abyssal_warhead",
+        "cis_t5_cache_foundry"
+      ],
+      "cost": {
+        "volatiles": 250,
+        "silicates": 290,
+        "metals": 290,
+        "heavies": 105,
+        "exotics": 20
+      },
+      "researchSeconds": 425,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "veil_runner_shadow_skiff",
+          "variantName": "Singularity Spinal Lance Bay",
+          "delta": {
+            "L": 1,
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Rebuilds the veil-runner around an exterior L-class spinal lance bay and a U-class capacitor hardpoint for single-shot alpha ambushes."
+    },
+    {
+      "id": "cis_t5_abyssal_total_ghost",
+      "name": "Total-Ghost Emission Sink Grid",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_zero_point_reactor",
+        "cis_t5_abyssal_plating"
+      ],
+      "cost": {
+        "volatiles": 254,
+        "silicates": 295,
+        "metals": 294,
+        "heavies": 107,
+        "exotics": 20
+      },
+      "researchSeconds": 431,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "abyssal_mimic_decoy",
+          "variantName": "Total-Ghost Emission Sink Grid",
+          "delta": {
+            "U": 2
+          }
+        }
+      ],
+      "desc": "Embeds twin U-class radiator-emitter sinks in the abyssal decoy so it can mimic a capital thermal bloom while running cold."
+    },
+    {
+      "id": "cis_t5_deep_watch",
+      "name": "Deep-Watch Array Polish",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_zero_point_reactor",
+        "cis_t5_cache_foundry"
+      ],
+      "cost": {
+        "volatiles": 258,
+        "silicates": 300,
+        "metals": 298,
+        "heavies": 109,
+        "exotics": 21
+      },
+      "researchSeconds": 422,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "lidar_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Final deep-watch array calibration for long silent vigils; bounded logarithmic tuning."
+    },
+    {
+      "id": "cis_t5_phase_drive",
+      "name": "Phase-Slip Shadow Vane",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_bespoke_refit",
+        "cis_t5_abyssal_warhead"
+      ],
+      "cost": {
+        "volatiles": 262,
+        "silicates": 305,
+        "metals": 302,
+        "heavies": 111,
+        "exotics": 21
+      },
+      "researchSeconds": 443,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cis_phase_slip_vane_mk5",
+          "name": "Phase-Slip Shadow Vane"
+        }
+      ],
+      "desc": "Core-slot phase-slip drive permits micro-blinks with almost no conventional plume, leaving only a faint phase wake."
+    },
+    {
+      "id": "cis_t5_deep_jump_mastery",
+      "name": "Abyssal Jump Mastery Trim",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "cis_t5_gate",
+        "cis_t5_wormhole_gate",
+        "cis_t5_alien_integration"
+      ],
+      "cost": {
+        "volatiles": 266,
+        "silicates": 310,
+        "metals": 306,
+        "heavies": 113,
+        "exotics": 21
+      },
+      "researchSeconds": 434,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "cold_iron_fleet",
+          "value": 1.07
+        },
+        {
+          "type": "stat_mult",
+          "stat": "jump_envelope",
+          "scope": "cold_iron_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded tuning of wormhole-picket and jump envelope alignment; no new verb, only tighter deep-void reach."
+    }
+  ]
+}

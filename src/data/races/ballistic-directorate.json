@@ -1,0 +1,2703 @@
+{
+  "speciesId": "ballistic-directorate",
+  "speciesName": "The Ballistic Directorate",
+  "epithet": "Kill Before Optical Lock",
+  "accentColor": "#f06050",
+  "doctrineSummary": "The Directorate fights from a hundred kilometers of hard vacuum, never closing to visual range. Fragile Spotter-Skiffs and Telemetry-Probes hang at the edge of sensor envelopes, triangulating targets with optical and lidar parallax while Capacitor-Tenders feed cold-stacked rail banks and Recoil-Monitors meter the terrible kick of every launch. When the firing solution is clean, Spinal Rail-Bastions sling hypersonic tungsten slugs across planetary orbits; Munitions-Foundries and Calibration-Moorage Yards keep the guns fed and true. If the enemy ever achieves optical lock, the Directorate has already failed.",
+  "taxonomyNotes": "Directorate hull taxonomy is organized by its firing chain rather than by escort role: Spotter-Skiffs (light optical observers), Telemetry-Probes (micro lidar triangulators), Capacitor-Tenders (medium reactor/logistics tenders), Recoil-Monitors (light recoil-metering gunboats), Spinal Rail-Bastions (heavy/capital long-range artillery spines), Munitions-Foundries (medium industrial slug forges), and Calibration-Moorage Yards (capital moorage and bore-sight calibration facilities). Hulls are thin-skinned, radiator-heavy, and deliberately disposable at the outer picket; armor and point-defense are traded wholesale for range, sensor baselines, and capacitor mass.",
+  "hulls": [
+    {
+      "id": "bd-needle-spotter-skiff",
+      "name": "Needle-Spotter Skiff",
+      "speciesTaxon": "Spotter-Skiff",
+      "massScale": "light",
+      "roleTags": [
+        "scout",
+        "artillery"
+      ],
+      "dockClass": "light",
+      "baySlots": 1,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 45,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "A skeletal observation frame wrapped around a cold-bore optical train and a single reaction wheel. Standard picket starter for every Directorate gun line; its pilot is expected to paint targets and die without ever seeing the enemy hull."
+    },
+    {
+      "id": "bd-dust-telemetry-probe",
+      "name": "Dust Telemetry-Probe",
+      "speciesTaxon": "Telemetry-Probe",
+      "massScale": "micro",
+      "roleTags": [
+        "scout",
+        "ew"
+      ],
+      "dockClass": "micro",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 30,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "A disposable lidar canister with a stamped aluminum hide and a ten-hour battery. Salvoed in swarms from a tender's aft rack, these probes build the triangulation mesh that the heavy rails fire into."
+    },
+    {
+      "id": "bd-capacitor-tender",
+      "name": "Capacitor-Tender",
+      "speciesTaxon": "Capacitor-Tender",
+      "massScale": "medium",
+      "roleTags": [
+        "carrier",
+        "drydock"
+      ],
+      "dockClass": "medium",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 60,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t1_capacitor_tender",
+      "desc": "A slow, radiator-barnacled power barge hauling stacked ceramic-capacitor cells and umbilical drums. It exists to keep a rail battery's charging cycle alive across long orbital engagements."
+    },
+    {
+      "id": "bd-recoil-monitor",
+      "name": "Recoil-Monitor",
+      "speciesTaxon": "Recoil-Monitor",
+      "massScale": "light",
+      "roleTags": [
+        "artillery",
+        "combat"
+      ],
+      "dockClass": "light",
+      "baySlots": 1,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 55,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 1,
+        "M": 1
+      },
+      "unlockedByTechId": "t1_recoil_monitor",
+      "desc": "A metering gunboat built around a single mid-bore rail and a bank of hydraulic recoil arrestors. It fires one calibrated slug, measures the hull's own counter-kick against a reference mass, and trims the next battery salvo."
+    },
+    {
+      "id": "bd-hypersonic-lance-skiff",
+      "name": "Hypersonic Lance-Skiff",
+      "speciesTaxon": "Spotter-Skiff",
+      "massScale": "light",
+      "roleTags": [
+        "artillery",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 1,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 70,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t2_lance_skiff",
+      "desc": "A stretched Spotter-Skiff hull with a single hypersonic sled bolted along its spine. Thin as a scalpel, it slips between orbital lanes to deliver one long-range lance shot before the exhaust bloom gives it away."
+    },
+    {
+      "id": "bd-farsight-telemetry-skiff",
+      "name": "Farsight Telemetry-Skiff",
+      "speciesTaxon": "Telemetry-Probe",
+      "massScale": "medium",
+      "roleTags": [
+        "scout",
+        "ew"
+      ],
+      "dockClass": "medium",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 85,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t2_farsight_skiff",
+      "desc": "A crewed telemetry barge with a phased lidar aperture and a cryo-cooled optical bench. It holds station far outside the battle line, stitching parallax returns into a firing grid for the bastions."
+    },
+    {
+      "id": "bd-spinal-rail-bastion",
+      "name": "Spinal Rail-Bastion",
+      "speciesTaxon": "Spinal Rail-Bastion",
+      "massScale": "heavy",
+      "roleTags": [
+        "artillery",
+        "flagship"
+      ],
+      "dockClass": "medium",
+      "baySlots": 1,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 110,
+      "commandWeight": 5,
+      "hardpoints": {
+        "S": 2,
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "t3_spinal_bastion",
+      "desc": "A kilometer of welded truss and capacitor rings with a single spinal rail running bow to stern. The hull is barely armored, but it carries enough capacitor mass to throw a heavy slug across a planet's orbit and enough recoil trim to survive doing it."
+    },
+    {
+      "id": "bd-munitions-foundry",
+      "name": "Munitions-Foundry",
+      "speciesTaxon": "Munitions-Foundry",
+      "massScale": "medium",
+      "roleTags": [
+        "refinery",
+        "drydock"
+      ],
+      "dockClass": "medium",
+      "baySlots": 2,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 80,
+      "commandWeight": 4,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t3_munitions_foundry",
+      "desc": "A mobile slug press and propellant cooker that turns asteroid scrap into fin-stabilized tungsten darts. Its bays smell of ozone and hot lubricant; every rail in the Directorate eats from its stamped magazine racks."
+    },
+    {
+      "id": "bd-longspine-rail-bastion",
+      "name": "Longspine Rail-Bastion",
+      "speciesTaxon": "Spinal Rail-Bastion",
+      "massScale": "capital",
+      "roleTags": [
+        "artillery",
+        "flagship"
+      ],
+      "dockClass": "medium",
+      "baySlots": 2,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 150,
+      "commandWeight": 7,
+      "hardpoints": {
+        "M": 2,
+        "L": 2,
+        "X": 1
+      },
+      "unlockedByTechId": "t4_longspine_bastion",
+      "desc": "A capital spinal hull with exotic-core rails and a shroud of sacrificial sensor masts. Its firing solution spans multiple orbital passes; its command deck is a sunken concrete-colored pit of plotting tables and dead-man recoil switches."
+    },
+    {
+      "id": "bd-calibration-moorage-yard",
+      "name": "Calibration-Moorage Yard",
+      "speciesTaxon": "Calibration-Moorage Yard",
+      "massScale": "capital",
+      "roleTags": [
+        "moorage",
+        "drydock"
+      ],
+      "dockClass": "medium",
+      "baySlots": 3,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 90,
+      "commandWeight": 6,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t4_moorage_yard",
+      "desc": "A coffin-shaped moorage gantry that drags a fragile picket hull into a calibration cradle, bores its optical train against a laser datum, and shims its rail mounts until the dispersion cone collapses to a pinhead."
+    },
+    {
+      "id": "bd-orbital-hammer-titan",
+      "name": "Orbital Hammer Titan",
+      "speciesTaxon": "Spinal Rail-Bastion",
+      "massScale": "titan",
+      "roleTags": [
+        "flagship",
+        "artillery"
+      ],
+      "dockClass": "medium",
+      "baySlots": 3,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 210,
+      "commandWeight": 10,
+      "hardpoints": {
+        "L": 2,
+        "X": 2,
+        "U": 1
+      },
+      "unlockedByTechId": "t5_orbital_hammer",
+      "desc": "The Directorate's answer to a fortified moon: a titan truss carrying a single U-class planetary spinal rail and the capacitor banks of a small city. It cannot turn, cannot hide, and does not need to. It fires when the telemetry lattice says the target is already dead."
+    }
+  ],
+  "tranches": [
+    {
+      "index": 1,
+      "name": "First Salvo",
+      "theme": "Crude optical pickets, baseline rail geometry, and the first capacitor tenders.",
+      "logReset": {
+        "baseMultiplier": 1,
+        "logK": 0.35
+      }
+    },
+    {
+      "index": 2,
+      "name": "Triangulation Lattice",
+      "theme": "Hypersonic lances, ecm/eccm discipline, and long-baseline telemetry skiffs.",
+      "logReset": {
+        "baseMultiplier": 1.1,
+        "logK": 0.4
+      }
+    },
+    {
+      "index": 3,
+      "name": "Spinal Industrialism",
+      "theme": "Heavy rail bastions, mobile slug foundries, and class drydock refits.",
+      "logReset": {
+        "baseMultiplier": 1.15,
+        "logK": 0.42
+      }
+    },
+    {
+      "index": 4,
+      "name": "Deep Orbit Calibration",
+      "theme": "Exotic-core capital rails, bespoke moorage, and jump-envelope tuning.",
+      "logReset": {
+        "baseMultiplier": 1.2,
+        "logK": 0.45
+      }
+    },
+    {
+      "index": 5,
+      "name": "Planetary Hammer",
+      "theme": "Titan spinal batteries, capital construction, and integration of alien salvage.",
+      "logReset": {
+        "baseMultiplier": 1.25,
+        "logK": 0.48
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t1_gate_ballistic_lattice",
+      "name": "Ballistic Lattice Charter",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 8,
+        "silicates": 12,
+        "metals": 14,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 55,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "sensors",
+          "newBase": 1,
+          "newK": 0.35
+        }
+      ],
+      "desc": "Ratifies the Directorate first firing lattice: every picket lens and rail mount is indexed to a shared optical datum, resetting the sensors logarithmic curve."
+    },
+    {
+      "id": "t1_spotter_optics",
+      "name": "Cracked-Glass Spotter Optics",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "t1_gate_ballistic_lattice"
+      ],
+      "cost": {
+        "volatiles": 10,
+        "silicates": 14,
+        "metals": 17,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 60,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "spotter_skiffs",
+          "value": 1.08
+        }
+      ],
+      "desc": "Optional bounded tuning: hand-ground mirror blanks and cheap thermal shrouds extend optical recognition past orbital dust haze."
+    },
+    {
+      "id": "t1_lidar_triangulation",
+      "name": "Cold-Cathode Lidar Triangulator",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_spotter_optics"
+      ],
+      "cost": {
+        "volatiles": 12,
+        "silicates": 16,
+        "metals": 20,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 65,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-lidar-triangulator",
+          "name": "Cold-Cathode Lidar Triangulator (S EW)"
+        }
+      ],
+      "desc": "Unlocks a phase-locked S-class lidar receiver that cross-correlates probe pings into a target fix without emitting a lethal active signature."
+    },
+    {
+      "id": "t1_recoil_dampers",
+      "name": "Scrap-Hydraulic Recoil Damper",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_gate_ballistic_lattice"
+      ],
+      "cost": {
+        "volatiles": 14,
+        "silicates": 18,
+        "metals": 23,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 70,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-recoil-damper",
+          "name": "Scrap-Hydraulic Recoil Damper (M Utility/Armor)"
+        }
+      ],
+      "desc": "Unlocks surplus orbital-elevator hydraulic cylinders that strap along the gun deck to absorb spinal recoil and glancing armor impacts."
+    },
+    {
+      "id": "t1_spinal_rail_baseline",
+      "name": "S-1 Baseline Spinal Rail",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_gate_ballistic_lattice"
+      ],
+      "cost": {
+        "volatiles": 16,
+        "silicates": 20,
+        "metals": 26,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 75,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-rail-s1",
+          "name": "S-1 Baseline Spinal Rail (S Spinal Kinetic Shock)"
+        }
+      ],
+      "desc": "Unlocks the S-1 baseline spinal rail: aligned conductive bars, shimmed breech, and a wide dispersion cone that still delivers kinetic shock down the hull axis."
+    },
+    {
+      "id": "t1_capacitor_charging",
+      "name": "Ragged-Cycle Capacitor Bank",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_gate_ballistic_lattice"
+      ],
+      "cost": {
+        "volatiles": 18,
+        "silicates": 22,
+        "metals": 29,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 80,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "bd-cap-bank-r0",
+          "name": "Ragged-Cycle Capacitor Bank (M Reactor)"
+        }
+      ],
+      "desc": "Unlocks charge-pump timing from old fission-battery manuals, letting a tender dump its bank in ragged bursts without welding bus bars shut."
+    },
+    {
+      "id": "t1_cap_skim_volatiles",
+      "name": "Dust-Skimming Intake Scoop",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_gate_ballistic_lattice"
+      ],
+      "cost": {
+        "volatiles": 20,
+        "silicates": 24,
+        "metals": 32,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 85,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "volatiles_skimming"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-skimming-scoop",
+          "name": "Dust-Skimming Intake Scoop (S Utility)"
+        }
+      ],
+      "desc": "Unlocks volatile skimming and the S-class intake scoop, letting disposable pickets and tenders harvest dust volatiles while remaining nomadic."
+    },
+    {
+      "id": "t1_subsystem_flak_pd",
+      "name": "Picket 20mm Interceptor Flak",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_gate_ballistic_lattice"
+      ],
+      "cost": {
+        "volatiles": 22,
+        "silicates": 26,
+        "metals": 35,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 90,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-picket-flak",
+          "name": "Picket 20mm Interceptor Flak (S PD Ballistic Shrapnel)"
+        }
+      ],
+      "desc": "Unlocks the S-class point-defense flak mount. It throws shrapnel clouds to intercept inbound ballistic munitions and strike craft before they reach the thin-skinned pickets."
+    },
+    {
+      "id": "t1_sabot_slug_geometry",
+      "name": "Sabot Slug Autoloader Cassette",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_spinal_rail_baseline"
+      ],
+      "cost": {
+        "volatiles": 24,
+        "silicates": 28,
+        "metals": 38,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 95,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-sabot-autoloader",
+          "name": "Sabot Slug Autoloader Cassette (S/M Kinetic)"
+        }
+      ],
+      "desc": "Unlocks discarding-petal sabot slugs and a denser tungsten pencil feed, squeezing more kinetic energy from the same capacitor bank."
+    },
+    {
+      "id": "t1_hull_coolant_loops",
+      "name": "Hull-Skin Coolant Radiator Loops",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_recoil_dampers"
+      ],
+      "cost": {
+        "volatiles": 26,
+        "silicates": 30,
+        "metals": 41,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 100,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-coolant-loops",
+          "name": "Hull-Skin Coolant Radiator Loops (M Thermal Defense)"
+        }
+      ],
+      "desc": "Unlocks thin steel coolant tubes brazed across the dorsal skin to dump waste heat before it cooks the optical bench. Counters incoming heat effects and supports repeated rail fire."
+    },
+    {
+      "id": "t1_spotter_hardpoint_lens",
+      "name": "Long-Eye Optical Array",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_spotter_optics"
+      ],
+      "cost": {
+        "volatiles": 28,
+        "silicates": 32,
+        "metals": 44,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 105,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-needle-spotter-skiff",
+          "variantName": "Long-Eye Optical Array",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "A podded telephoto array mounted on an exterior S-class ring on the Needle-Spotter, trading close-in guns for another magnifying aperture."
+    },
+    {
+      "id": "t1_subsystem_rail_capacitor",
+      "name": "Mk-I Slip-Capacitor Bank",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_capacitor_charging"
+      ],
+      "cost": {
+        "volatiles": 30,
+        "silicates": 34,
+        "metals": 47,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 110,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "bd-cap-bank-r1",
+          "name": "Mk-I Slip-Capacitor Bank"
+        }
+      ],
+      "desc": "Unlocks a clutch-driven capacitor bank that slips a fraction of each charge cycle into a reserve stack for the next spinal shot."
+    },
+    {
+      "id": "t1_subsystem_optical_tripod",
+      "name": "Tripod Bore-Sight Rig",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_spotter_optics"
+      ],
+      "cost": {
+        "volatiles": 32,
+        "silicates": 36,
+        "metals": 50,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 115,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-optical-tripod",
+          "name": "Tripod Bore-Sight Rig"
+        }
+      ],
+      "desc": "Unlocks a deployable three-legged datum frame that lets a skiff zero its optics against a distant calibration beacon before a firing run."
+    },
+    {
+      "id": "t1_probe_hardpoint_antenna",
+      "name": "Triangulation Mast",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_lidar_triangulation"
+      ],
+      "cost": {
+        "volatiles": 34,
+        "silicates": 38,
+        "metals": 53,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 120,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-dust-telemetry-probe",
+          "variantName": "Triangulation Mast",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Bolts a folding exterior S-class phase-antenna mast to the Dust Telemetry-Probe so a single canister can anchor a three-point lidar baseline."
+    },
+    {
+      "id": "t1_capacitor_tender",
+      "name": "Capacitor-Tender Hull",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t1_subsystem_rail_capacitor"
+      ],
+      "cost": {
+        "volatiles": 36,
+        "silicates": 40,
+        "metals": 56,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 125,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-capacitor-tender"
+        }
+      ],
+      "desc": "Unlocks the medium Capacitor-Tender hull: stacked ceramic cells, umbilical drums, and a radiator barn that glows like a furnace in the dark."
+    },
+    {
+      "id": "t1_recoil_monitor",
+      "name": "Recoil-Monitor Hull",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t1_hull_coolant_loops",
+        "t1_spinal_rail_baseline"
+      ],
+      "cost": {
+        "volatiles": 38,
+        "silicates": 42,
+        "metals": 59,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 130,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-recoil-monitor"
+        }
+      ],
+      "desc": "Unlocks the Recoil-Monitor gunboat: it fires one calibrated slug, measures its own counter-kick against a reference mass, and trims the next battery salvo."
+    },
+    {
+      "id": "t1_cap_active_ping",
+      "name": "Active Lidar Ping Protocol",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_lidar_triangulation",
+        "t1_subsystem_optical_tripod"
+      ],
+      "cost": {
+        "volatiles": 40,
+        "silicates": 44,
+        "metals": 62,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 135,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "active_lidar_ping"
+        }
+      ],
+      "desc": "Unlocks short, brutal active lidar pings at the edge of the envelope. It paints a target clearly while announcing the picket to every hostile receiver."
+    },
+    {
+      "id": "t2_gate_hypersonic_lattice",
+      "name": "Hypersonic Lattice Charter",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t1_cap_active_ping"
+      ],
+      "cost": {
+        "volatiles": 35,
+        "silicates": 45,
+        "metals": 50,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 230,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.1,
+          "newK": 0.4
+        }
+      ],
+      "desc": "Graduates the lattice from calibrated slugs to true hypersonic lances, resetting the weapons logarithmic curve for Tranche II."
+    },
+    {
+      "id": "t2_bld_asteroid_extractor",
+      "name": "Asteroid Anchored Extractor",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_cap_skim_volatiles",
+        "t1_subsystem_flak_pd"
+      ],
+      "cost": {
+        "volatiles": 38,
+        "silicates": 48,
+        "metals": 54,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 238,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-asteroid-extractor",
+          "name": "Asteroid Anchored Extractor (T2 Extraction Building)"
+        },
+        {
+          "type": "capability_gate",
+          "capability": "deep_core_mining"
+        }
+      ],
+      "desc": "Unlocks deep-core mining and the anchored asteroid extractor: a T2 building that bolts into an asteroid slot to cut tungsten, metals, and silicates for slug foundries."
+    },
+    {
+      "id": "t2_bld_moonlet_solar",
+      "name": "Moonlet Solar Collector Array",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_capacitor_charging"
+      ],
+      "cost": {
+        "volatiles": 41,
+        "silicates": 51,
+        "metals": 58,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 246,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-moonlet-solar",
+          "name": "Moonlet Solar Collector Array (T2 Energy Building)"
+        }
+      ],
+      "desc": "Unlocks the anchored moonlet solar collector array: a T2 energy collection building that charges rail capacitor banks and supports forward moorage from stellar flux."
+    },
+    {
+      "id": "t2_hypersonic_lance",
+      "name": "M-1 Hypersonic Lance Rail",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_gate_hypersonic_lattice"
+      ],
+      "cost": {
+        "volatiles": 44,
+        "silicates": 54,
+        "metals": 62,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 254,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-rail-m1",
+          "name": "M-1 Hypersonic Lance Rail (M Exterior Kinetic Shock)"
+        }
+      ],
+      "desc": "Unlocks the M-1 hypersonic lance rail: a longer conductive run and hotter plasma armature that throws Mach-nine kinetic slugs with heavy shock."
+    },
+    {
+      "id": "t2_flight_correction",
+      "name": "Vacuum Flight-Correction Plotting Bank",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_gate_hypersonic_lattice"
+      ],
+      "cost": {
+        "volatiles": 47,
+        "silicates": 57,
+        "metals": 66,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 262,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-flight-tables",
+          "name": "Vacuum Flight-Correction Plotting Bank (M EW)"
+        }
+      ],
+      "desc": "Unlocks printed gravity-gradient tables accounting for passing moonlets and thermal drift, so the slug arrives where the plot says it will."
+    },
+    {
+      "id": "t2_heat_shroud_barrels",
+      "name": "Ceramic Heat-Shroud Barrel Jacket",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_gate_hypersonic_lattice"
+      ],
+      "cost": {
+        "volatiles": 50,
+        "silicates": 60,
+        "metals": 70,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 270,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-heat-shroud",
+          "name": "Ceramic Heat-Shroud Barrel Jacket (L Radiator/Heat Defense)"
+        }
+      ],
+      "desc": "Unlocks woven ceramic sleeves that keep rails from vaporizing their mounts after rapid salvos and dissipate weapon heat before it reaches the hull."
+    },
+    {
+      "id": "t2_advanced_recoil_sinks",
+      "name": "Counter-Kick Ballast Sinks",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_bld_asteroid_extractor"
+      ],
+      "cost": {
+        "volatiles": 53,
+        "silicates": 63,
+        "metals": 74,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 278,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-ballast-sinks",
+          "name": "Counter-Kick Ballast Sinks (M Utility/Armor)"
+        }
+      ],
+      "desc": "Unlocks mass blocks slung on hydraulic arms that soak spinal recoil impulse and catch glancing shrapnel. Built from anchored asteroid stock."
+    },
+    {
+      "id": "t2_tender_umbilical",
+      "name": "High-Flux Tender Umbilical Bus",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_bld_moonlet_solar"
+      ],
+      "cost": {
+        "volatiles": 56,
+        "silicates": 66,
+        "metals": 78,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 286,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "bd-tender-umbilical",
+          "name": "High-Flux Tender Umbilical Bus (L Drive/Power)"
+        }
+      ],
+      "desc": "Unlocks thicker superconducting umbilicals that cut charge-transfer losses to a tolerable hiss, keeping forward rail batteries fed during long engagements."
+    },
+    {
+      "id": "t2_spotter_ecm_veil",
+      "name": "Spotter ECM Veil Emitter",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_gate_hypersonic_lattice",
+        "t1_spotter_optics"
+      ],
+      "cost": {
+        "volatiles": 59,
+        "silicates": 69,
+        "metals": 82,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 294,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-ecm-veil",
+          "name": "Spotter ECM Veil Emitter (S EW)"
+        }
+      ],
+      "desc": "Unlocks noise generators and corner reflectors that blur a picket silhouette just long enough to finish a firing solution."
+    },
+    {
+      "id": "t2_subsystem_hypersonic_rail",
+      "name": "L-2 Hypersonic Rail",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_hypersonic_lance",
+        "t2_heat_shroud_barrels"
+      ],
+      "cost": {
+        "volatiles": 62,
+        "silicates": 72,
+        "metals": 86,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 302,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-rail-l2",
+          "name": "L-2 Hypersonic Rail"
+        }
+      ],
+      "desc": "Unlocks the production-line L-class hypersonic rail with replaceable armature bars and a stamped steel breech. Crews call it the long cough."
+    },
+    {
+      "id": "t2_subsystem_lidar_array",
+      "name": "Aperture Lidar Array",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_flight_correction"
+      ],
+      "cost": {
+        "volatiles": 65,
+        "silicates": 75,
+        "metals": 90,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 310,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-lidar-array",
+          "name": "Aperture Lidar Array"
+        }
+      ],
+      "desc": "Unlocks a flat phased lidar panel that trades power for resolution and can punch through thin dust veils."
+    },
+    {
+      "id": "t2_farsight_eccm",
+      "name": "Farsight ECCM Burn-Through Array",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_spotter_ecm_veil",
+        "t2_flight_correction"
+      ],
+      "cost": {
+        "volatiles": 68,
+        "silicates": 78,
+        "metals": 94,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 318,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-eccm-burnthrough",
+          "name": "Farsight ECCM Burn-Through Array (L EW)"
+        }
+      ],
+      "desc": "Unlocks frequency-hopping pings and a larger receive aperture so telemetry skiffs can shout through enemy jamming and keep the firing solution alive."
+    },
+    {
+      "id": "t2_lance_skiff",
+      "name": "Hypersonic Lance-Skiff Hull",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_hypersonic_lance",
+        "t2_heat_shroud_barrels"
+      ],
+      "cost": {
+        "volatiles": 71,
+        "silicates": 81,
+        "metals": 98,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 326,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-hypersonic-lance-skiff"
+        }
+      ],
+      "desc": "Unlocks the stretched Hypersonic Lance-Skiff hull: one spinal sled, one long-range shot, and a radiator bloom that lasts exactly long enough to get away."
+    },
+    {
+      "id": "t2_recoil_monitor_variant",
+      "name": "Counter-Kick Ballast Bays",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t2_advanced_recoil_sinks",
+        "t1_recoil_monitor"
+      ],
+      "cost": {
+        "volatiles": 74,
+        "silicates": 84,
+        "metals": 102,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 334,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-recoil-monitor",
+          "variantName": "Counter-Kick Ballast Bays",
+          "delta": {
+            "S": 2
+          }
+        }
+      ],
+      "desc": "Fits two interior S-class ballast bays that carry throwaway canisters jettisoned after each shot to bleed off recoil momentum."
+    },
+    {
+      "id": "t2_lance_rail_variant",
+      "name": "Twin-Sling Rail Sled",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t2_lance_skiff"
+      ],
+      "cost": {
+        "volatiles": 77,
+        "silicates": 87,
+        "metals": 106,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 342,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-hypersonic-lance-skiff",
+          "variantName": "Twin-Sling Rail Sled",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Hangs a second exterior M-class rail sled off the dorsal mount. The skiff can fire twice, if the first shot does not shear the mount clean off."
+    },
+    {
+      "id": "t2_farsight_skiff",
+      "name": "Farsight Telemetry-Skiff Hull",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_farsight_eccm",
+        "t2_subsystem_lidar_array"
+      ],
+      "cost": {
+        "volatiles": 80,
+        "silicates": 90,
+        "metals": 110,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 350,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-farsight-telemetry-skiff"
+        }
+      ],
+      "desc": "Unlocks the crewed Farsight Telemetry-Skiff with a cryo-cooled optical bench and phased lidar aperture that stitches scattered pickets into one firing grid."
+    },
+    {
+      "id": "t2_cap_eccm_burnthrough",
+      "name": "ECCM Burn-Through Protocol",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_farsight_eccm",
+        "t2_subsystem_lidar_array"
+      ],
+      "cost": {
+        "volatiles": 83,
+        "silicates": 93,
+        "metals": 114,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 358,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "eccm_burnthrough"
+        }
+      ],
+      "desc": "Unlocks full-power ECCM burn-through jamming counters. The picket signature spikes to a flare, but the firing solution survives enemy electronic attack."
+    },
+    {
+      "id": "t3_gate_spinal_industrialism",
+      "name": "Spinal Industrialism Charter",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t2_cap_eccm_burnthrough"
+      ],
+      "cost": {
+        "volatiles": 100,
+        "silicates": 120,
+        "metals": 170,
+        "heavies": 40,
+        "exotics": 0
+      },
+      "researchSeconds": 470,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1.15,
+          "newK": 0.42
+        }
+      ],
+      "desc": "Heavy industry arrives: spinal keels, slug foundries, and the first true bastions. Resets the armor logarithmic curve for Tranche III."
+    },
+    {
+      "id": "t3_bld_moonlet_mega_extractor",
+      "name": "Moonlet Deep-Core Mega-Extractor",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_bld_asteroid_extractor"
+      ],
+      "cost": {
+        "volatiles": 105,
+        "silicates": 125,
+        "metals": 176,
+        "heavies": 45,
+        "exotics": 0
+      },
+      "researchSeconds": 482,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-moonlet-extractor",
+          "name": "Moonlet Deep-Core Mega-Extractor (T3 Anchored Building)"
+        }
+      ],
+      "desc": "Unlocks the T3 anchored moonlet mega-extractor: induction bores and slag lifts cut dense moonlet cores for heavy slug stock and structure mass."
+    },
+    {
+      "id": "t3_bld_asteroid_solar_furnace",
+      "name": "Asteroid Solar Furnace & Capacitor Bank",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_bld_moonlet_solar"
+      ],
+      "cost": {
+        "volatiles": 110,
+        "silicates": 130,
+        "metals": 182,
+        "heavies": 50,
+        "exotics": 0
+      },
+      "researchSeconds": 494,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-solar-furnace",
+          "name": "Asteroid Solar Furnace & Capacitor Bank (T3 Energy Building)"
+        }
+      ],
+      "desc": "Unlocks the T3 anchored energy building: a mirror-fed solar furnace that melts captured asteroid ore into clean slug stock while charging sector capacitors."
+    },
+    {
+      "id": "t3_subsystem_pd_net",
+      "name": "Picket Screen Interceptor Net",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_subsystem_flak_pd",
+        "t2_spotter_ecm_veil"
+      ],
+      "cost": {
+        "volatiles": 115,
+        "silicates": 135,
+        "metals": 188,
+        "heavies": 55,
+        "exotics": 0
+      },
+      "researchSeconds": 506,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-pd-net",
+          "name": "Picket Screen Interceptor Net (M PD Ballistic Shrapnel)"
+        }
+      ],
+      "desc": "Unlocks a networked M-class point-defense net that shares tracking data between pickets, shredding ballistic missiles and strike craft with shrapnel curtains."
+    },
+    {
+      "id": "t3_spinal_frame",
+      "name": "Truss-Welded Spinal Frame",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_gate_spinal_industrialism"
+      ],
+      "cost": {
+        "volatiles": 120,
+        "silicates": 140,
+        "metals": 194,
+        "heavies": 60,
+        "exotics": 0
+      },
+      "researchSeconds": 518,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-spinal-truss",
+          "name": "Truss-Welded Spinal Frame (L Utility/Armor)"
+        }
+      ],
+      "desc": "Unlocks a kilometer of open truss that spreads heat and impact damage across empty vacuum; every girder is a sacrificial brace around the spinal rail."
+    },
+    {
+      "id": "t3_bastion_keel",
+      "name": "Bastion Keel Laminates",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_gate_spinal_industrialism"
+      ],
+      "cost": {
+        "volatiles": 125,
+        "silicates": 145,
+        "metals": 200,
+        "heavies": 65,
+        "exotics": 0
+      },
+      "researchSeconds": 530,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-bastion-laminate",
+          "name": "Bastion Keel Laminates (L Armor Layer)"
+        }
+      ],
+      "desc": "Unlocks rolled laminate plates shielding the capacitor spine and magazine lifts rather than crew decks. Priorities are priorities."
+    },
+    {
+      "id": "t3_heavy_slug_forging",
+      "name": "T-3 Tungsten Slug Forging",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_gate_spinal_industrialism"
+      ],
+      "cost": {
+        "volatiles": 130,
+        "silicates": 150,
+        "metals": 206,
+        "heavies": 70,
+        "exotics": 0
+      },
+      "researchSeconds": 542,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-tungsten-forging",
+          "name": "T-3 Tungsten Slug Forging & Magazine (L Kinetic)"
+        }
+      ],
+      "desc": "Unlocks sintered heavy-metal darts with ablative tips that survive plasma armatures and arrive with enough mass to crack magazine bulkheads."
+    },
+    {
+      "id": "t3_orbital_solution_table",
+      "name": "Multi-Orbit Solution Plotting Table",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_gate_spinal_industrialism"
+      ],
+      "cost": {
+        "volatiles": 135,
+        "silicates": 155,
+        "metals": 212,
+        "heavies": 75,
+        "exotics": 0
+      },
+      "researchSeconds": 554,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-solution-table",
+          "name": "Multi-Orbit Solution Plotting Table (M EW)"
+        }
+      ],
+      "desc": "Unlocks room-sized plotting tables that crunch Keplerian drift and firing delay across whole orbital passes, loosing a slug before the target clears the horizon."
+    },
+    {
+      "id": "t3_capacitor_tender_mk2",
+      "name": "Mk-II Tender Bus Rectifier Stack",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_tender_umbilical"
+      ],
+      "cost": {
+        "volatiles": 140,
+        "silicates": 160,
+        "metals": 218,
+        "heavies": 80,
+        "exotics": 0
+      },
+      "researchSeconds": 566,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "bd-tender-mk2",
+          "name": "Mk-II Tender Bus Rectifier Stack (L Reactor)"
+        }
+      ],
+      "desc": "Unlocks a reinforced bus bar and water-cooled rectifier stack that pushes more power into spinal banks without slagging couplings."
+    },
+    {
+      "id": "t3_foundry_smelting",
+      "name": "Foundry Induction Smelter",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_bld_moonlet_mega_extractor",
+        "t3_bld_asteroid_solar_furnace"
+      ],
+      "cost": {
+        "volatiles": 145,
+        "silicates": 165,
+        "metals": 224,
+        "heavies": 85,
+        "exotics": 0
+      },
+      "researchSeconds": 578,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-induction-smelter",
+          "name": "Foundry Induction Smelter (T3 Building Module)"
+        }
+      ],
+      "desc": "Unlocks induction furnaces that melt anchored asteroid ore into clean slug stock while radiators glow cherry-red in the void."
+    },
+    {
+      "id": "t3_foundry_refinery",
+      "name": "Slag-Heap Refinery Reclaim Unit",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_foundry_smelting"
+      ],
+      "cost": {
+        "volatiles": 150,
+        "silicates": 170,
+        "metals": 230,
+        "heavies": 90,
+        "exotics": 0
+      },
+      "researchSeconds": 590,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-slag-refinery",
+          "name": "Slag-Heap Refinery Reclaim Unit (T3 Building Module)"
+        }
+      ],
+      "desc": "Unlocks fine-grind slag reclamation that squeezes extra tungsten and copper from every batch of scrap rock."
+    },
+    {
+      "id": "t3_subsystem_capacitor_mk2",
+      "name": "Mk-II Cascade Capacitor",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_capacitor_tender_mk2",
+        "t2_subsystem_hypersonic_rail"
+      ],
+      "cost": {
+        "volatiles": 155,
+        "silicates": 175,
+        "metals": 236,
+        "heavies": 95,
+        "exotics": 0
+      },
+      "researchSeconds": 602,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "bd-cap-bank-r2",
+          "name": "Mk-II Cascade Capacitor"
+        }
+      ],
+      "desc": "Unlocks stacked cascade cells that discharge in sequence, flattening the current pulse so rails accelerate the slug instead of vaporizing it."
+    },
+    {
+      "id": "t3_spinal_bastion",
+      "name": "Spinal Rail-Bastion Hull",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_spinal_frame",
+        "t3_heavy_slug_forging"
+      ],
+      "cost": {
+        "volatiles": 160,
+        "silicates": 180,
+        "metals": 242,
+        "heavies": 100,
+        "exotics": 0
+      },
+      "researchSeconds": 614,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-spinal-rail-bastion"
+        }
+      ],
+      "desc": "Unlocks the Directorate first true Spinal Rail-Bastion: a bare truss wrapped around a capacitor spine and a bow-to-stern L-class spinal rail."
+    },
+    {
+      "id": "t3_munitions_foundry",
+      "name": "Munitions-Foundry Hull",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_foundry_smelting",
+        "t3_bld_asteroid_solar_furnace"
+      ],
+      "cost": {
+        "volatiles": 165,
+        "silicates": 185,
+        "metals": 248,
+        "heavies": 105,
+        "exotics": 0
+      },
+      "researchSeconds": 626,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-munitions-foundry"
+        }
+      ],
+      "desc": "Unlocks the Munitions-Foundry hull: a mobile slug press and propellant cooker that feeds every rail battery from stamped magazine racks."
+    },
+    {
+      "id": "t3_subsystem_heavy_rail",
+      "name": "H-3 Spinal Rail Battery",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_heavy_slug_forging",
+        "t3_bastion_keel"
+      ],
+      "cost": {
+        "volatiles": 170,
+        "silicates": 190,
+        "metals": 254,
+        "heavies": 110,
+        "exotics": 0
+      },
+      "researchSeconds": 638,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-spinal-h3",
+          "name": "H-3 Spinal Rail Battery"
+        }
+      ],
+      "desc": "Unlocks the heavy three-stage L-class spinal rail battery with water-cooled rails and a mechanical breech lock, standard spinal weapon of the mid-war Directorate."
+    },
+    {
+      "id": "t3_sub_arc_lance",
+      "name": "Capacitor Arc Lance",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_capacitor_tender_mk2",
+        "t3_foundry_smelting"
+      ],
+      "cost": {
+        "volatiles": 175,
+        "silicates": 195,
+        "metals": 260,
+        "heavies": 115,
+        "exotics": 0
+      },
+      "researchSeconds": 650,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-arc-lance",
+          "name": "Capacitor Arc Lance (M Energetic Shock)"
+        }
+      ],
+      "desc": "Unlocks an M-class energetic arc lance that dumps capacitor charge into a guided plasma arc: short-ranged shock damage that collapses shields and overloads emitters."
+    },
+    {
+      "id": "t3_bastion_hardpoint_variant",
+      "name": "Triple-Spine Rail Broadside",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_spinal_bastion"
+      ],
+      "cost": {
+        "volatiles": 180,
+        "silicates": 200,
+        "metals": 266,
+        "heavies": 120,
+        "exotics": 0
+      },
+      "researchSeconds": 662,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-spinal-rail-bastion",
+          "variantName": "Triple-Spine Rail Broadside",
+          "delta": {
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Adds a third exterior L-class rail spine in a lateral broadside. Firing all three at once requires a very brave or very sedated crew."
+    },
+    {
+      "id": "t3_foundry_hardpoint_variant",
+      "name": "Slug Press Magazine Clamp",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_munitions_foundry"
+      ],
+      "cost": {
+        "volatiles": 185,
+        "silicates": 205,
+        "metals": 272,
+        "heavies": 125,
+        "exotics": 0
+      },
+      "researchSeconds": 674,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-munitions-foundry",
+          "variantName": "Slug Press Magazine Clamp",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "An exterior M-class clamp holds finished slug cassettes ready for emergency transfer to any passing rail hull."
+    },
+    {
+      "id": "t3_cap_class_drydock",
+      "name": "Class Drydock Refit",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_spinal_bastion",
+        "t3_foundry_refinery"
+      ],
+      "cost": {
+        "volatiles": 190,
+        "silicates": 210,
+        "metals": 278,
+        "heavies": 130,
+        "exotics": 0
+      },
+      "researchSeconds": 686,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "class_drydock_refit"
+        }
+      ],
+      "desc": "Unlocks class-rated drydock refits so heavy bastions and foundries can be rebuilt in the field without hauling them back to a core yard."
+    },
+    {
+      "id": "t4_gate_deep_orbit",
+      "name": "Deep Orbit Calibration Charter",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t3_cap_class_drydock"
+      ],
+      "cost": {
+        "volatiles": 270,
+        "silicates": 320,
+        "metals": 420,
+        "heavies": 190,
+        "exotics": 65
+      },
+      "researchSeconds": 890,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 1.2,
+          "newK": 0.45
+        }
+      ],
+      "desc": "Exotic-core rails and deep-orbit moorage enter service, resetting the jump-envelope logarithmic curve for Tranche IV."
+    },
+    {
+      "id": "t4_bld_orbital_dockyard",
+      "name": "Orbital Dockyard Superstructure",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_cap_class_drydock"
+      ],
+      "cost": {
+        "volatiles": 278,
+        "silicates": 328,
+        "metals": 428,
+        "heavies": 198,
+        "exotics": 70
+      },
+      "researchSeconds": 906,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-orbital-dockyard",
+          "name": "Orbital Dockyard Superstructure (T4 Free-Space Site)"
+        }
+      ],
+      "desc": "Unlocks the T4 Orbital Dockyard superstructure: a free-space capital construction and calibration site anchored in stable orbit."
+    },
+    {
+      "id": "t4_bld_mega_extractor",
+      "name": "Asteroid Mega-Extractor Superstructure",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_bld_moonlet_mega_extractor"
+      ],
+      "cost": {
+        "volatiles": 286,
+        "silicates": 336,
+        "metals": 436,
+        "heavies": 206,
+        "exotics": 75
+      },
+      "researchSeconds": 922,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-mega-extractor",
+          "name": "Asteroid Mega-Extractor Superstructure (T4)"
+        }
+      ],
+      "desc": "Unlocks the T4 asteroid mega-extractor superstructure: a multi-bore industrial complex that turns a moonlet into a permanent slug-material quarry."
+    },
+    {
+      "id": "t4_subsystem_capacitor_screen",
+      "name": "Capacitor Discharge Shield Screen",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_subsystem_capacitor_mk2"
+      ],
+      "cost": {
+        "volatiles": 294,
+        "silicates": 344,
+        "metals": 444,
+        "heavies": 214,
+        "exotics": 80
+      },
+      "researchSeconds": 938,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-capacitor-screen",
+          "name": "Capacitor Discharge Shield Screen (L Field Defense)"
+        }
+      ],
+      "desc": "Unlocks an L-class shield screen that flashes off incoming energetic and shrapnel damage using capacitor discharge, but is vulnerable to shock/EMP weapon effects."
+    },
+    {
+      "id": "t4_longspine_keel",
+      "name": "Longspine Capital Keel Laminates",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_gate_deep_orbit"
+      ],
+      "cost": {
+        "volatiles": 302,
+        "silicates": 352,
+        "metals": 452,
+        "heavies": 222,
+        "exotics": 85
+      },
+      "researchSeconds": 954,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-longspine-keel",
+          "name": "Longspine Capital Keel Laminates (XL Armor)"
+        }
+      ],
+      "desc": "Unlocks a longer stiffer X-class keel that carries two X-class rails and exotic-core capacitor rings without bending under recoil."
+    },
+    {
+      "id": "t4_exotic_slug_core",
+      "name": "Exotic-Core Slug Lattice",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_gate_deep_orbit"
+      ],
+      "cost": {
+        "volatiles": 310,
+        "silicates": 360,
+        "metals": 460,
+        "heavies": 230,
+        "exotics": 90
+      },
+      "researchSeconds": 970,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-exotic-slug",
+          "name": "Exotic-Core Slug Lattice (X Kinetic Explosive)"
+        }
+      ],
+      "desc": "Unlocks stabilized exotic-metal cores inside rail slugs. The core survives plasma and releases stored energy on impact, turning a kinetic dart into a small orbital explosion."
+    },
+    {
+      "id": "t4_long_range_telemetry",
+      "name": "Sparse-Aperture Lidar Interferometry",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_gate_deep_orbit"
+      ],
+      "cost": {
+        "volatiles": 318,
+        "silicates": 368,
+        "metals": 468,
+        "heavies": 238,
+        "exotics": 95
+      },
+      "researchSeconds": 986,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-interferometry",
+          "name": "Sparse-Aperture Lidar Interferometry (L EW)"
+        }
+      ],
+      "desc": "Unlocks sparse-aperture interferometry linking distant probes into one enormous synthetic lens, stretching lidar range far beyond any single hull."
+    },
+    {
+      "id": "t4_optical_deep_lens",
+      "name": "Deep-Field Optical Lens Train",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_gate_deep_orbit",
+        "t4_long_range_telemetry"
+      ],
+      "cost": {
+        "volatiles": 326,
+        "silicates": 376,
+        "metals": 476,
+        "heavies": 246,
+        "exotics": 100
+      },
+      "researchSeconds": 1002,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-deep-lens",
+          "name": "Deep-Field Optical Lens Train (L EW)"
+        }
+      ],
+      "desc": "Unlocks a folded multi-element lens train that holds focus across a hundred kilometers of drift, resolving hull seams at extreme range."
+    },
+    {
+      "id": "t4_jump_envelope_tuning",
+      "name": "Pinned Jump-Envelope Tuning",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "t4_gate_deep_orbit"
+      ],
+      "cost": {
+        "volatiles": 334,
+        "silicates": 384,
+        "metals": 484,
+        "heavies": 254,
+        "exotics": 105
+      },
+      "researchSeconds": 1018,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_envelope",
+          "scope": "all_hulls",
+          "value": 1.12
+        }
+      ],
+      "desc": "Optional bounded tuning: exotic field pinning holds a jump envelope stable longer so fragile pickets translate between orbital shells without shedding masts."
+    },
+    {
+      "id": "t4_cold_rails",
+      "name": "Cold-Rail Signature Shrouds",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_gate_deep_orbit"
+      ],
+      "cost": {
+        "volatiles": 342,
+        "silicates": 392,
+        "metals": 492,
+        "heavies": 262,
+        "exotics": 110
+      },
+      "researchSeconds": 1034,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "cold_running_stealth"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-cold-rails",
+          "name": "Cold-Rail Radiator Shutters & Heat Sinks (L Thermal/Stealth)"
+        }
+      ],
+      "desc": "Unlocks cold-running stealth and radiator shutters with heat-sink slugs that keep rail capacitors cold between shots, reducing the infrared bloom betraying a firing position."
+    },
+    {
+      "id": "t4_subsystem_exotic_rail",
+      "name": "X-4 Exotic-Core Rail",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_exotic_slug_core"
+      ],
+      "cost": {
+        "volatiles": 350,
+        "silicates": 400,
+        "metals": 500,
+        "heavies": 270,
+        "exotics": 115
+      },
+      "researchSeconds": 1050,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-longspine-x4",
+          "name": "X-4 Exotic-Core Rail"
+        }
+      ],
+      "desc": "Unlocks an X-class exotic-core spinal rail with self-relubricating armature channels and a capacitor ring that sings on the hull during charge-up."
+    },
+    {
+      "id": "t4_jump_range_tuning",
+      "name": "Far-Anchor Jump Beacon Calibrator",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_jump_envelope_tuning"
+      ],
+      "cost": {
+        "volatiles": 358,
+        "silicates": 408,
+        "metals": 508,
+        "heavies": 278,
+        "exotics": 120
+      },
+      "researchSeconds": 1066,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "bd-far-anchor",
+          "name": "Far-Anchor Jump Beacon Calibrator (L Drive)"
+        }
+      ],
+      "desc": "Unlocks anchor-beacon calibration hardware placed along outer orbital lanes, extending jump range so battered pickets can withdraw before optical lock."
+    },
+    {
+      "id": "t4_subsystem_jump_capacitor",
+      "name": "Envelope-Pinned Jump Capacitor",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_jump_envelope_tuning"
+      ],
+      "cost": {
+        "volatiles": 366,
+        "silicates": 416,
+        "metals": 516,
+        "heavies": 286,
+        "exotics": 125
+      },
+      "researchSeconds": 1082,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "bd-jump-cap",
+          "name": "Envelope-Pinned Jump Capacitor"
+        }
+      ],
+      "desc": "Unlocks a dedicated jump capacitor that stores an envelope pin through translation, letting thin-skinned artillery hulls reposition without shedding radiators."
+    },
+    {
+      "id": "t4_longspine_bastion",
+      "name": "Longspine Rail-Bastion Hull",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_longspine_keel",
+        "t4_exotic_slug_core"
+      ],
+      "cost": {
+        "volatiles": 374,
+        "silicates": 424,
+        "metals": 524,
+        "heavies": 294,
+        "exotics": 130
+      },
+      "researchSeconds": 1098,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-longspine-rail-bastion"
+        }
+      ],
+      "desc": "Unlocks the capital Longspine Rail-Bastion: exotic-core rails, sacrificial sensor masts, and a sunken plotting pit that smells of stale coffee and fear."
+    },
+    {
+      "id": "t4_moorage_yard",
+      "name": "Calibration-Moorage Yard Hull",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_cold_rails",
+        "t4_bld_orbital_dockyard"
+      ],
+      "cost": {
+        "volatiles": 382,
+        "silicates": 432,
+        "metals": 532,
+        "heavies": 302,
+        "exotics": 135
+      },
+      "researchSeconds": 1114,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-calibration-moorage-yard"
+        }
+      ],
+      "desc": "Unlocks the Calibration-Moorage Yard: a coffin-shaped gantry that cradles fragile hulls and bores optical trains against a laser datum until dispersion collapses to a pinhead."
+    },
+    {
+      "id": "t4_longspine_variant",
+      "name": "Quad-Spine Exotic Rail Slings",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_longspine_bastion"
+      ],
+      "cost": {
+        "volatiles": 390,
+        "silicates": 440,
+        "metals": 540,
+        "heavies": 310,
+        "exotics": 140
+      },
+      "researchSeconds": 1130,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-longspine-rail-bastion",
+          "variantName": "Quad-Spine Exotic Rail Slings",
+          "delta": {
+            "X": 1
+          }
+        }
+      ],
+      "desc": "Fits a fourth exterior X-class sling rail in staggered spinal arrangement. The captain chooses which two to fire first; the hull chooses whether to hold together."
+    },
+    {
+      "id": "t4_moorage_variant",
+      "name": "Deep-Moorage Calibration Gantries",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_moorage_yard"
+      ],
+      "cost": {
+        "volatiles": 398,
+        "silicates": 448,
+        "metals": 548,
+        "heavies": 318,
+        "exotics": 145
+      },
+      "researchSeconds": 1146,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-calibration-moorage-yard",
+          "variantName": "Deep-Moorage Calibration Gantries",
+          "delta": {
+            "L": 1
+          }
+        }
+      ],
+      "desc": "An extending exterior L-class gantry arm lets the yard calibrate a full bastion spine while it hangs in deep orbit, far from prying optical sensors."
+    },
+    {
+      "id": "t4_cap_bespoke_refit",
+      "name": "Bespoke Hull Refit",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_longspine_bastion",
+        "t4_moorage_yard"
+      ],
+      "cost": {
+        "volatiles": 406,
+        "silicates": 456,
+        "metals": 556,
+        "heavies": 326,
+        "exotics": 150
+      },
+      "researchSeconds": 1162,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "bespoke_hull_refit"
+        }
+      ],
+      "desc": "Unlocks bespoke hull refits in calibration cradles, rebuilding picket skeletons around new optical trains, exotic rail mounts, and recovered alien modules."
+    },
+    {
+      "id": "t5_gate_planetary_hammer",
+      "name": "Planetary Hammer Charter",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t4_cap_bespoke_refit"
+      ],
+      "cost": {
+        "volatiles": 650,
+        "silicates": 760,
+        "metals": 980,
+        "heavies": 450,
+        "exotics": 230
+      },
+      "researchSeconds": 1760,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.25,
+          "newK": 0.48
+        }
+      ],
+      "desc": "The Directorate authorizes planetary-scale spinal artillery and resets the weapons logarithmic curve for the final tranche."
+    },
+    {
+      "id": "t5_titan_spine_forging",
+      "name": "Titan Spine Rail Forging",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_gate_planetary_hammer"
+      ],
+      "cost": {
+        "volatiles": 672,
+        "silicates": 782,
+        "metals": 1004,
+        "heavies": 468,
+        "exotics": 242
+      },
+      "researchSeconds": 1790,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-titan-spine",
+          "name": "Titan Spine Rail Forging (U Spinal Kinetic Shock)"
+        }
+      ],
+      "desc": "Unlocks a continuous forged U-class rail spine spanning a titan hull, cooled by sacrificial cryo-slugs and shimmed with hand-scraped bearing blocks."
+    },
+    {
+      "id": "t5_orbital_battery_sync",
+      "name": "Multi-Orbit Battery Synchronization",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_gate_planetary_hammer"
+      ],
+      "cost": {
+        "volatiles": 694,
+        "silicates": 804,
+        "metals": 1028,
+        "heavies": 486,
+        "exotics": 254
+      },
+      "researchSeconds": 1820,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "artillery_hulls",
+          "value": 1.1
+        }
+      ],
+      "desc": "Optional bounded tuning: synchronizes rail batteries across separate orbital passes so distant bastions fire into one slightly longer coordinated salvo window."
+    },
+    {
+      "id": "t5_multi_orbit_triangulation",
+      "name": "System-Wide Triangulation Mesh",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_gate_planetary_hammer"
+      ],
+      "cost": {
+        "volatiles": 716,
+        "silicates": 826,
+        "metals": 1052,
+        "heavies": 504,
+        "exotics": 266
+      },
+      "researchSeconds": 1850,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-triangulation-mesh",
+          "name": "System-Wide Triangulation Mesh (XL EW)"
+        }
+      ],
+      "desc": "Unlocks a system-wide baseline linking hundreds of dust probes and farsight skiffs, turning every orbital lane into a measured firing arc."
+    },
+    {
+      "id": "t5_titan_frame",
+      "name": "Titan Truss Frame Laminates",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_gate_planetary_hammer"
+      ],
+      "cost": {
+        "volatiles": 738,
+        "silicates": 848,
+        "metals": 1076,
+        "heavies": 522,
+        "exotics": 278
+      },
+      "researchSeconds": 1880,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-titan-truss",
+          "name": "Titan Truss Frame Laminates (XL Armor)"
+        }
+      ],
+      "desc": "Unlocks a titan truss assembled from modular weld-blocks, designed to be repaired by cutting away shattered members and bolting on new ones."
+    },
+    {
+      "id": "t5_titan_reactor",
+      "name": "Titan Capacitor Torrent Bus",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_gate_planetary_hammer"
+      ],
+      "cost": {
+        "volatiles": 760,
+        "silicates": 870,
+        "metals": 1100,
+        "heavies": 540,
+        "exotics": 290
+      },
+      "researchSeconds": 1910,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "bd-titan-torrent",
+          "name": "Titan Capacitor Torrent Bus (XL Reactor)"
+        }
+      ],
+      "desc": "Unlocks torrent-charging protocols that dump reactor output into capacitor rings in disciplined pulses, cutting spinal reload times across the fleet."
+    },
+    {
+      "id": "t5_titan_ecm",
+      "name": "Picket Ghost-Veil ECM Shroud",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_gate_planetary_hammer"
+      ],
+      "cost": {
+        "volatiles": 782,
+        "silicates": 892,
+        "metals": 1124,
+        "heavies": 558,
+        "exotics": 302
+      },
+      "researchSeconds": 1940,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-ghost-veil",
+          "name": "Picket Ghost-Veil ECM Shroud (L EW)"
+        }
+      ],
+      "desc": "Unlocks decoy emitters and radar-absorbent shroud blankets that make a picket look like empty dust until the slug is halfway across the orbit."
+    },
+    {
+      "id": "t5_bld_dyson_array",
+      "name": "Dyson Stellar Energy Array Superstructure",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_bld_orbital_dockyard",
+        "t5_gate_planetary_hammer"
+      ],
+      "cost": {
+        "volatiles": 804,
+        "silicates": 914,
+        "metals": 1148,
+        "heavies": 576,
+        "exotics": 314
+      },
+      "researchSeconds": 1970,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-dyson-array",
+          "name": "Dyson Stellar Energy Array Superstructure (T5)"
+        }
+      ],
+      "desc": "Unlocks the T5 Dyson-style stellar energy array: a star-orbit collector beaming sector-scale power to orbital dockyards, planetary rails, and jump capacitor farms."
+    },
+    {
+      "id": "t5_recoil_arrestor",
+      "name": "Planetary Recoil Arrestor",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_titan_frame"
+      ],
+      "cost": {
+        "volatiles": 826,
+        "silicates": 936,
+        "metals": 1172,
+        "heavies": 594,
+        "exotics": 326
+      },
+      "researchSeconds": 2000,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "bd-recoil-arrestor",
+          "name": "Planetary Recoil Arrestor (XL Utility)"
+        }
+      ],
+      "desc": "Unlocks counter-mass shot bottles and hydraulic arrestors that absorb the kick of a U-class rail, keeping a titan from being flung out of its firing arc."
+    },
+    {
+      "id": "t5_titan_eccm",
+      "name": "Titan ECCM Hardening Stack",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_titan_ecm"
+      ],
+      "cost": {
+        "volatiles": 848,
+        "silicates": 958,
+        "metals": 1196,
+        "heavies": 612,
+        "exotics": 338
+      },
+      "researchSeconds": 2030,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "bd-titan-eccm",
+          "name": "Titan ECCM Hardening Stack (XL EW)"
+        }
+      ],
+      "desc": "Unlocks hardened receivers and frequency-agile waveform stacks that shrug off late-war jamming and preserve the firing lattice."
+    },
+    {
+      "id": "t5_orbital_hammer",
+      "name": "Orbital Hammer Titan Hull",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t5_titan_spine_forging",
+        "t5_titan_frame"
+      ],
+      "cost": {
+        "volatiles": 870,
+        "silicates": 980,
+        "metals": 1220,
+        "heavies": 630,
+        "exotics": 350
+      },
+      "researchSeconds": 2060,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bd-orbital-hammer-titan"
+        }
+      ],
+      "desc": "Unlocks the Orbital Hammer Titan: a titan truss built around one U-class planetary spinal rail, capacitor banks, and a sunken plotting deck."
+    },
+    {
+      "id": "t5_subsystem_titan_rail",
+      "name": "U-6 Planetary Spinal Rail",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_titan_spine_forging"
+      ],
+      "cost": {
+        "volatiles": 892,
+        "silicates": 1002,
+        "metals": 1244,
+        "heavies": 648,
+        "exotics": 362
+      },
+      "researchSeconds": 2090,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-titan-u6",
+          "name": "U-6 Planetary Spinal Rail"
+        }
+      ],
+      "desc": "Unlocks the U-6 rail throwing a multi-ton exotic-core kinetic slug across planetary orbit, delivering catastrophic shock and explosive impact."
+    },
+    {
+      "id": "t5_subsystem_titan_reactor",
+      "name": "Mk-IV Torrent Capacitor",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_titan_reactor"
+      ],
+      "cost": {
+        "volatiles": 914,
+        "silicates": 1024,
+        "metals": 1268,
+        "heavies": 666,
+        "exotics": 374
+      },
+      "researchSeconds": 2120,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "bd-cap-bank-r4",
+          "name": "Mk-IV Torrent Capacitor"
+        }
+      ],
+      "desc": "Unlocks a city-scale capacitor stack with segmented cryo buses and molten-salt dump resistors that charges a planetary rail in minutes."
+    },
+    {
+      "id": "t5_sub_stellar_beam",
+      "name": "Stellar Capacitor Beam Lance",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_bld_dyson_array",
+        "t5_titan_reactor"
+      ],
+      "cost": {
+        "volatiles": 936,
+        "silicates": 1046,
+        "metals": 1292,
+        "heavies": 684,
+        "exotics": 386
+      },
+      "researchSeconds": 2150,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "bd-stellar-beam",
+          "name": "Stellar Capacitor Beam Lance (X Energetic Heat)"
+        }
+      ],
+      "desc": "Unlocks an X-class energetic beam fed by the Dyson array, applying sustained heat and shock that overloads shields and forces enemy radiator shutdown."
+    },
+    {
+      "id": "t5_hammer_variant",
+      "name": "Planet-Cracker Spinal Rails",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t5_orbital_hammer"
+      ],
+      "cost": {
+        "volatiles": 958,
+        "silicates": 1068,
+        "metals": 1316,
+        "heavies": 702,
+        "exotics": 398
+      },
+      "researchSeconds": 2180,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bd-orbital-hammer-titan",
+          "variantName": "Planet-Cracker Spinal Rails",
+          "delta": {
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Bores a second exterior U-class rail cavity into the titan spine. Firing now requires three authorization keys and a written waiver."
+    },
+    {
+      "id": "t5_cap_capital_construction",
+      "name": "Capital Construction Authorization",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_orbital_hammer",
+        "t5_subsystem_titan_rail"
+      ],
+      "cost": {
+        "volatiles": 980,
+        "silicates": 1090,
+        "metals": 1340,
+        "heavies": 720,
+        "exotics": 410
+      },
+      "researchSeconds": 2210,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "capital_construction"
+        }
+      ],
+      "desc": "Unlocks full capital construction: titan trusses, planetary rails, and moorage yards built in deep orbit from raw asteroid mass."
+    },
+    {
+      "id": "t5_cap_alien_integration",
+      "name": "Alien Salvage Integration",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_subsystem_titan_reactor",
+        "t4_cap_bespoke_refit"
+      ],
+      "cost": {
+        "volatiles": 1002,
+        "silicates": 1112,
+        "metals": 1364,
+        "heavies": 738,
+        "exotics": 422
+      },
+      "researchSeconds": 2240,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "alien_tech_integration"
+        }
+      ],
+      "desc": "Unlocks reverse-engineering of salvaged exotic lattices and splicing them into Directorate rails and jump capacitors. The Directorate does not need to understand a weapon to aim it."
+    }
+  ]
+}

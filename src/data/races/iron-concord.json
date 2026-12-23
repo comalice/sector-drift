@@ -1,0 +1,2709 @@
+{
+  "speciesId": "iron-concord",
+  "speciesName": "The Iron Concord",
+  "epithet": "Riveted Steel & Line of Battle",
+  "accentColor": "#f0a848",
+  "doctrineSummary": "The Iron Concord fights like a foundry run as a navy: disciplined, modular, and unapologetically heavy. Twin-hull brutalism, interchangeable armour cassettes, and massed broadside batteries let Concord battlegroups trade tonnage for time, grinding enemies down with layered flak, spinal lances, and line-of-battle formations. Their nomadic fleet is a rolling industrial city: Ironhold motherships carry the population and hangar decks, Trellis drydock tenders stamp out refit kits for whole ship classes, and Vault moorage barges perform bespoke capital surgery in the void. Every advance is bolted, riveted, pressure-tested, and paid for in ore.",
+  "taxonomyNotes": "Concord taxonomy is wedded to its shipwright guilds. \"Vantor\" twin-boom interceptors are the standard escort fighter; \"Grommel\" armoured corvettes are strike brawlers built around slab-sided gun pods; \"Tarn\" and \"Ulric\" frigates share a common keel spine for line escort and bombardment respectively. \"Konrad\" fleet cruisers are the core of the wall of battle, with \"Bastion\" titans as twin-hull line dreadnoughts. Logistics hulls are named for their gantries: \"Trellis\" mobile drydock tenders, \"Vault\" skunkworks moorage barges, \"Ironhold\" nomadic motherships, and \"Sluice\" refinery tenders. \"Threshold\" gate layers are purpose-built wormhole tenders, unarmed by doctrine and screened by the line. All Concord hulls favour rectangular pressure frames, exposed ribbing, and hardpoint hardpoints that accept field-swapped cassettes.",
+  "hulls": [
+    {
+      "id": "ic-vantor",
+      "name": "Vantor MX-II Interceptor",
+      "speciesTaxon": "Vantor-pattern Twin-Boom Interceptor",
+      "massScale": "light",
+      "roleTags": [
+        "combat",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 0.35,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 4,
+        "M": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "The Concord standard-issue gunfighter: two riveted boiler booms clamped around a pilot pod and four nose cannons. Cheap, twitchy, and built to be thrown away by the dozen."
+    },
+    {
+      "id": "ic-grommel",
+      "name": "Grommel S-3 Strike Corvette",
+      "speciesTaxon": "Grommel-pattern Armored Strike Corvette",
+      "massScale": "light",
+      "roleTags": [
+        "combat"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 0.8,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 2,
+        "M": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "A slab-sided gun barge with a cut-down frigate reactor and enough bolted applique to shrug off flak. It closes to knife range and trades fire with anything smaller than a frigate."
+    },
+    {
+      "id": "ic-tarn",
+      "name": "Tarn F-1 Line Frigate",
+      "speciesTaxon": "Tarn-pattern Line-of-Battle Frigate",
+      "massScale": "medium",
+      "roleTags": [
+        "combat"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 2.4,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 2,
+        "M": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "The workhorse picket of the Concord wall: welded from standard keel spine sections, with a boxy sensor mast and twin medium turret rings. It holds formation or it dies holding it."
+    },
+    {
+      "id": "ic-ulric",
+      "name": "Ulric B-2 Siege Frigate",
+      "speciesTaxon": "Ulric-pattern Bombardment Frigate",
+      "massScale": "medium",
+      "roleTags": [
+        "artillery",
+        "combat"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 2.2,
+      "commandWeight": 3,
+      "hardpoints": {
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "ic-t2-hull-ulric",
+      "desc": "A Tarn spine re-keeled around a heavy mortar cradle and recoil barges. The Ulric lobs slow, armour-punching shells over the line at range, then weathers the return fire with its bolted glacis."
+    },
+    {
+      "id": "ic-sluice",
+      "name": "Sluice R-4 Refinery Tender",
+      "speciesTaxon": "Sluice-pattern Fleet Refinery Tender",
+      "massScale": "medium",
+      "roleTags": [
+        "refinery",
+        "harvester"
+      ],
+      "dockClass": "none",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 2.8,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "ic-t3-hull-sluice",
+      "desc": "A flying cracking tower with cryo-cells, slag grinders, and a small launch bay for ore skiffs. It turns Comet tail guts and asteroid rubble into fleet-grade volatiles and alloys."
+    },
+    {
+      "id": "ic-konrad",
+      "name": "Konrad C-7 Fleet Cruiser",
+      "speciesTaxon": "Konrad-pattern Line Cruiser",
+      "massScale": "heavy",
+      "roleTags": [
+        "combat",
+        "artillery"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 4.2,
+      "commandWeight": 6,
+      "hardpoints": {
+        "M": 4,
+        "L": 2
+      },
+      "unlockedByTechId": "ic-t3-hull-konrad",
+      "desc": "The backbone of the Concord battle wall: a long armoured keel carrying two heavy turret rings and four medium broadside mounts. Twin engine bells push the block through jumpspace while the armour belt soaks hits."
+    },
+    {
+      "id": "ic-drydock",
+      "name": "Trellis Mobile Drydock Tender",
+      "speciesTaxon": "Trellis-pattern Mobile Drydock Tender",
+      "massScale": "heavy",
+      "roleTags": [
+        "drydock"
+      ],
+      "dockClass": "none",
+      "baySlots": 4,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 5.5,
+      "commandWeight": 5,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "ic-t3-hull-drydock",
+      "desc": "A skeletal gantry frame wrapped around a Class drydock cradle. Trellis tenders carry stamping jigs and armour cassettes, letting forward squadrons refit whole ship classes without returning to the yard."
+    },
+    {
+      "id": "ic-mothership",
+      "name": "Ironhold-class Nomadic Mothership",
+      "speciesTaxon": "Ironhold-pattern Twin-Hull Nomadic Mothership",
+      "massScale": "capital",
+      "roleTags": [
+        "flagship",
+        "carrier",
+        "drydock"
+      ],
+      "dockClass": "none",
+      "baySlots": 18,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 14,
+      "commandWeight": 12,
+      "hardpoints": {
+        "M": 6,
+        "L": 2,
+        "U": 1
+      },
+      "unlockedByTechId": "ic-t4-hull-mothership",
+      "desc": "A city-sized twin-hull ark: one boom houses hab-blocks, foundries, and fuel bunkers; the other carries eighteen light-craft bays and a field refit shop. The Ironhold is the fleet, the home, and the last line of the Concord all at once."
+    },
+    {
+      "id": "ic-moorage",
+      "name": "Vault Skunkworks Moorage Barge",
+      "speciesTaxon": "Vault-pattern Skunkworks Moorage Barge",
+      "massScale": "capital",
+      "roleTags": [
+        "moorage",
+        "drydock"
+      ],
+      "dockClass": "none",
+      "baySlots": 6,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 6.5,
+      "commandWeight": 8,
+      "hardpoints": {
+        "M": 2,
+        "L": 1,
+        "U": 1
+      },
+      "unlockedByTechId": "ic-t4-hull-moorage",
+      "desc": "A sealed capital slipway ringed by articulated arms, cryo-printers, and prototype shops. The Vault exists to perform bespoke, ship-by-ship surgery on capital hulls and integrate recovered alien tech."
+    },
+    {
+      "id": "ic-gatelayer",
+      "name": "Threshold Gate Layer",
+      "speciesTaxon": "Threshold-pattern Wormhole Gate Layer",
+      "massScale": "heavy",
+      "roleTags": [
+        "gate_layer"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 7.5,
+      "commandWeight": 7,
+      "hardpoints": {
+        "S": 2,
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "ic-t5-hull-gatelayer",
+      "desc": "A long truss spine carrying twin pinch-coils, resonator pylons, and a hardened reactor vault. Deployed under escort, a Threshold unfolds a permanent wormhole gate that links Concord fleets across sectors."
+    },
+    {
+      "id": "ic-bastion",
+      "name": "Bastion-class Titan Dreadnought",
+      "speciesTaxon": "Bastion-pattern Twin-Hull Line Dreadnought",
+      "massScale": "titan",
+      "roleTags": [
+        "flagship",
+        "combat",
+        "artillery"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 6,
+      "commandWeight": 14,
+      "hardpoints": {
+        "M": 8,
+        "L": 4,
+        "X": 2
+      },
+      "unlockedByTechId": "ic-t5-hull-bastion",
+      "desc": "The Concord answer to a battleship gap: two armoured hulls bridged by a hardened reactor spine, mounting eight medium rings, four heavy turrets, and two spinal driver mounts. It does not manoeuvre; it arrives and deletes the horizon."
+    }
+  ],
+  "tranches": [
+    {
+      "index": 1,
+      "name": "Rivet & Boiler",
+      "theme": "Powder-and-iron foundations: riveted plating, chemical secondaries, standard keel spines, and line-discipline drills.",
+      "logReset": {
+        "baseMultiplier": 1,
+        "logK": 0.18
+      }
+    },
+    {
+      "index": 2,
+      "name": "Foundry Doctrine",
+      "theme": "Interchangeable cassettes and mass-produced escorts: standardised gun pods, ECCM burnthrough, and fleet-wide logistics.",
+      "logReset": {
+        "baseMultiplier": 1.12,
+        "logK": 0.2
+      }
+    },
+    {
+      "index": 3,
+      "name": "Wall of Battle",
+      "theme": "Heavy industry enters the order of battle: line cruisers, class drydock tenders, and escorted beacon pickets.",
+      "logReset": {
+        "baseMultiplier": 1.24,
+        "logK": 0.22
+      }
+    },
+    {
+      "index": 4,
+      "name": "Nomadic Arsenal",
+      "theme": "Capital construction and mobile industry: nomadic motherships, skunkworks moorage, and salvage of exotic wreckage.",
+      "logReset": {
+        "baseMultiplier": 1.36,
+        "logK": 0.24
+      }
+    },
+    {
+      "index": 5,
+      "name": "Threshold Armada",
+      "theme": "Strategic reach: wormhole gate layers, titan dreadnoughts, alien-tech integration, and hard-won combat doctrines.",
+      "logReset": {
+        "baseMultiplier": 1.48,
+        "logK": 0.26
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ic-t1-gate-hull",
+      "name": "Charter I: Hull Discipline",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 50,
+        "silicates": 68,
+        "metals": 85,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 36,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1,
+          "newK": 0.18
+        }
+      ],
+      "desc": "Establishes the Concord armour-certification baseline and opens the riveted pressure-frame hull programme. Resets the armour logarithmic curve to its Tranche I base."
+    },
+    {
+      "id": "ic-t1-gate-guns",
+      "name": "Charter I: Gunline Discipline",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 54,
+        "silicates": 72,
+        "metals": 90,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 39,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1,
+          "newK": 0.18
+        }
+      ],
+      "desc": "Writes the first Concord gunnery manual: bore tolerances, salvo clocks, and ammunition lots. Opens hardpoint and spinal weapon certification and resets the weapons curve."
+    },
+    {
+      "id": "ic-t1-spark",
+      "name": "Boiler Ignition: Mk-I Fission Kettle",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-gate-hull"
+      ],
+      "cost": {
+        "volatiles": 58,
+        "silicates": 76,
+        "metals": 95,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 42,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "ic-kettle-mk1",
+          "name": "Mk-I Fission Kettle (S/M Reactor)"
+        }
+      ],
+      "desc": "Unlocks the standard riveted fission kettle and its slag traps. The S/M reactor module powers early hardpoints, radiators, and mining scavengers on any Concord hull."
+    },
+    {
+      "id": "ic-t1-rivet-line",
+      "name": "Standard Rivet Armor Cassette",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-gate-hull"
+      ],
+      "cost": {
+        "volatiles": 62,
+        "silicates": 80,
+        "metals": 100,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 45,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-rivet-armor-cassette",
+          "name": "Riveted Armor Cassette (S/M Interior/Exterior)"
+        }
+      ],
+      "desc": "Unlocks a field-swappable riveted armor cassette that bolts into interior bays or exterior belt hardpoints, adding a structural/armor layer against kinetic and shrapnel hits."
+    },
+    {
+      "id": "ic-t1-sensor-mast",
+      "name": "Riveted Sensor Mast",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-gate-guns"
+      ],
+      "cost": {
+        "volatiles": 66,
+        "silicates": 84,
+        "metals": 105,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 48,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-riveted-sensor-mast",
+          "name": "Riveted Sensor Mast (S/M EW)"
+        }
+      ],
+      "desc": "Unlocks a stiff bolted lidar and optical mast for picket hulls, extending passive detection and providing the baseline for active ping and ECCM arrays."
+    },
+    {
+      "id": "ic-t1-chem-drive",
+      "name": "Chemical Secondary Drive Bells",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-spark"
+      ],
+      "cost": {
+        "volatiles": 70,
+        "silicates": 88,
+        "metals": 110,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 51,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "ic-chem-secondary",
+          "name": "Chemical Secondary Drive Bells (M Drive)"
+        }
+      ],
+      "desc": "Unlocks dump-valve chemical booster bells that add hard acceleration bursts for line sprints and formation changes. Loud, sooty, and easy to relight."
+    },
+    {
+      "id": "ic-t1-plate-rolling",
+      "name": "Rolled Applique Plating",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-rivet-line"
+      ],
+      "cost": {
+        "volatiles": 74,
+        "silicates": 92,
+        "metals": 115,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 54,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-applique-plate",
+          "name": "Rolled Applique Plating (L Exterior Armor)"
+        }
+      ],
+      "desc": "Unlocks cold-rolled slab plating with standard bolt patterns. The L-class exterior armor layer resists kinetic penetrators and shrapnel but is weak to thermal and explosive attack."
+    },
+    {
+      "id": "ic-t1-interceptor-variant",
+      "name": "Vantor Exterior S-Pod Quad Rack",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t1-gate-guns",
+        "ic-t1-spark"
+      ],
+      "cost": {
+        "volatiles": 78,
+        "silicates": 96,
+        "metals": 120,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 57,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-vantor",
+          "variantName": "Vantor Exterior S-Pod Quad Rack",
+          "delta": {
+            "S": 2
+          }
+        }
+      ],
+      "desc": "Replaces the Vantor wingtip rails with an exterior four-tube S-mount cassette, doubling light-craft gun density while keeping the nose clean for a later M-rail conversion."
+    },
+    {
+      "id": "ic-t1-corvette-variant",
+      "name": "Grommel Exterior Broadside Pod",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t1-plate-rolling",
+        "ic-t1-gate-guns"
+      ],
+      "cost": {
+        "volatiles": 82,
+        "silicates": 100,
+        "metals": 125,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 60,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-grommel",
+          "variantName": "Grommel Exterior Broadside Pod",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Bolts a third exterior M-class turret ring to the Grommel spine. The added broadside turns the strike corvette into a slab-sided line brawler."
+    },
+    {
+      "id": "ic-t1-passive-sweep",
+      "name": "Cold-Passive Sweep Watch",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t1-sensor-mast"
+      ],
+      "cost": {
+        "volatiles": 86,
+        "silicates": 104,
+        "metals": 130,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 63,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "active_lidar_ping"
+        }
+      ],
+      "desc": "Unlocks active lidar ping authority: wide-volume sweeps resolve contacts as wireframe ghosts at the cost of advertising the pinger. Passive listening remains available."
+    },
+    {
+      "id": "ic-t1-skimming-rig",
+      "name": "Dust-Skimming Intake Rig",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t1-spark"
+      ],
+      "cost": {
+        "volatiles": 90,
+        "silicates": 108,
+        "metals": 135,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 66,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "volatiles_skimming"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-skimming-intake",
+          "name": "Dust-Skimming Intake Scoop (M Utility)"
+        }
+      ],
+      "desc": "Unlocks volatile skimming and the magnetic intake/cryo-trap module. Light tenders can harvest comet dust and nebular gas while remaining a nomadic fleet."
+    },
+    {
+      "id": "ic-t1-jump-coil",
+      "name": "Standard Jump Coil Winding",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "ic-t1-chem-drive"
+      ],
+      "cost": {
+        "volatiles": 94,
+        "silicates": 112,
+        "metals": 140,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 69,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Optional bounded tuning: tighter copper windings and oil-bath insulation on standard jump coils extend tactical blink reach a few percent across the fleet."
+    },
+    {
+      "id": "ic-t1-formation-drill",
+      "name": "Wall Formation Command Relay",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-plate-rolling"
+      ],
+      "cost": {
+        "volatiles": 98,
+        "silicates": 116,
+        "metals": 145,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 72,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-formation-relay",
+          "name": "Wall Formation Command Relay (S/M EW)"
+        }
+      ],
+      "desc": "Unlocks the flag-lamp and shortwave command relay that lets officers hold more ships on the wall in tight line-abreast formation."
+    },
+    {
+      "id": "ic-t1-frigate-variant",
+      "name": "Tarn Spinal L-Mount Recess",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t1-plate-rolling",
+        "ic-t1-gate-guns"
+      ],
+      "cost": {
+        "volatiles": 102,
+        "silicates": 120,
+        "metals": 150,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 75,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-tarn",
+          "variantName": "Tarn Spinal L-Mount Recess",
+          "delta": {
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Mills a recessed L-class spinal cradle into the Tarn keel spine. The line frigate gains a heavy turret hardpoint without widening its armoured silhouette."
+    },
+    {
+      "id": "ic-t1-flak-mount",
+      "name": "Rivet 30mm Flak Cluster",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-passive-sweep",
+        "ic-t1-gate-guns"
+      ],
+      "cost": {
+        "volatiles": 106,
+        "silicates": 124,
+        "metals": 155,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 78,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-rivet-flak-30",
+          "name": "Rivet 30mm Flak Cluster"
+        }
+      ],
+      "desc": "Unlocks the six-barrel water-cooled flak mount: an S/M point-defense weapon that throws shrapnel clouds to intercept ballistic munitions and strike craft."
+    },
+    {
+      "id": "ic-t1-mining-scoop",
+      "name": "S-Class Mining Laser & Ore Scoop",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-skimming-rig",
+        "ic-t1-gate-hull"
+      ],
+      "cost": {
+        "volatiles": 110,
+        "silicates": 128,
+        "metals": 160,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 81,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-mining-scoop",
+          "name": "S-Class Mining Laser & Ore Scoop"
+        }
+      ],
+      "desc": "Unlocks the S-class mining laser and ore scoop for nomadic miner hulls, cutting silicates and metals from asteroids and comets without anchoring infrastructure."
+    },
+    {
+      "id": "ic-t2-gate-drive",
+      "name": "Charter II: Drive Discipline",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t1-chem-drive"
+      ],
+      "cost": {
+        "volatiles": 160,
+        "silicates": 190,
+        "metals": 240,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 108,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1.12,
+          "newK": 0.2
+        }
+      ],
+      "desc": "Formalises foundry-standard nozzle sets and thermal schedules. Resets the propulsion curve for Tranche II and certifies medium drive modules."
+    },
+    {
+      "id": "ic-t2-gate-sensors",
+      "name": "Charter II: Sensor Discipline",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t1-passive-sweep"
+      ],
+      "cost": {
+        "volatiles": 165,
+        "silicates": 195,
+        "metals": 246,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 112,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "sensors",
+          "newBase": 1.12,
+          "newK": 0.2
+        }
+      ],
+      "desc": "Re-baselines fleet sensor calibration around standard echo-bank references and authorises ECCM and fire-control plotting banks."
+    },
+    {
+      "id": "ic-t2-bld-asteroid-derrick",
+      "name": "Asteroid Anchored Derrick",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t1-mining-scoop",
+        "ic-t1-skimming-rig"
+      ],
+      "cost": {
+        "volatiles": 170,
+        "silicates": 200,
+        "metals": 252,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 116,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-asteroid-derrick",
+          "name": "Asteroid Anchored Derrick (T2 Extraction Building)"
+        },
+        {
+          "type": "capability_gate",
+          "capability": "deep_core_mining"
+        }
+      ],
+      "desc": "Unlocks deep-core mining and the anchored asteroid derrick: a persistent T2 extraction building that bolts onto an asteroid building slot to bore core metals and silicates."
+    },
+    {
+      "id": "ic-t2-bld-moonlet-solar",
+      "name": "Moonlet Solar Collector Bank",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t1-spark"
+      ],
+      "cost": {
+        "volatiles": 175,
+        "silicates": 205,
+        "metals": 258,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 120,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-moonlet-solar-bank",
+          "name": "Moonlet Solar Collector Bank (T2 Energy Building)"
+        }
+      ],
+      "desc": "Unlocks the anchored moonlet solar collector bank: a T2 energy collection building that charges fleet capacitors and powers local extractors from stellar flux."
+    },
+    {
+      "id": "ic-t2-sub-drive",
+      "name": "Kettle Mk-II Drive Bell",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-gate-drive"
+      ],
+      "cost": {
+        "volatiles": 180,
+        "silicates": 210,
+        "metals": 264,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 124,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "ic-kettle-mk2",
+          "name": "Kettle Mk-II Drive Bell"
+        }
+      ],
+      "desc": "Unlocks the ribbed regeneratively cooled Mk-II drive bell, the first Concord drive rated for sustained line-ahead military thrust."
+    },
+    {
+      "id": "ic-t2-hull-ulric",
+      "name": "Ulric Siege Frigate Blueprints",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t2-gate-drive",
+        "ic-t1-frigate-variant"
+      ],
+      "cost": {
+        "volatiles": 185,
+        "silicates": 215,
+        "metals": 270,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 128,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-ulric"
+        }
+      ],
+      "desc": "Unlocks the Ulric B-2 siege frigate hull: a Tarn spine rebuilt around an M-class mortar cradle and recoil barges for explosive ballistic bombardment."
+    },
+    {
+      "id": "ic-t2-cap-comet",
+      "name": "Comet Tail Crackers",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t2-bld-moonlet-solar",
+        "ic-t1-skimming-rig"
+      ],
+      "cost": {
+        "volatiles": 190,
+        "silicates": 220,
+        "metals": 276,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 132,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "comet_harvesting"
+        }
+      ],
+      "desc": "Unlocks comet harvesting with thermal lances and cryo-grinders, letting the nomadic fleet crack comet ice and organics for volatiles and exotic precursors."
+    },
+    {
+      "id": "ic-t2-mult-firecontrol",
+      "name": "Optical Rangefinder Plotting Bank",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-gate-sensors"
+      ],
+      "cost": {
+        "volatiles": 195,
+        "silicates": 225,
+        "metals": 282,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 136,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-rangefinder-bank",
+          "name": "Optical Rangefinder Plotting Bank (M EW)"
+        }
+      ],
+      "desc": "Unlocks printed ballistic tables and a mechanical plotting bank that extends optical lock and improves fire-control resolution for spinal and broadside gunnery."
+    },
+    {
+      "id": "ic-t2-vantor-missile",
+      "name": "Vantor Centerline M-Rail Strip",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t2-gate-sensors",
+        "ic-t1-interceptor-variant"
+      ],
+      "cost": {
+        "volatiles": 200,
+        "silicates": 230,
+        "metals": 288,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 140,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-vantor",
+          "variantName": "Vantor Centerline M-Rail Strip",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Fits an interior centreline M-class rail strip to the Vantor, trading wing clean-up for real anti-corvette punch and a hotter nose signature."
+    },
+    {
+      "id": "ic-t2-sub-ablative",
+      "name": "Ablative Rivet Panels",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-bld-asteroid-derrick",
+        "ic-t1-plate-rolling"
+      ],
+      "cost": {
+        "volatiles": 205,
+        "silicates": 235,
+        "metals": 294,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 144,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-ablative-rivets",
+          "name": "Ablative Rivet Panels"
+        }
+      ],
+      "desc": "Unlocks bolt-on sacrificial armor panels that spall under beam or shell fire. The M-class utility layer is cheap to stamp and replace at any tender."
+    },
+    {
+      "id": "ic-t2-sub-weapon",
+      "name": "Concord 90mm Barrage Rail",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-sub-ablative",
+        "ic-t1-flak-mount"
+      ],
+      "cost": {
+        "volatiles": 210,
+        "silicates": 240,
+        "metals": 300,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 148,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-rail-90",
+          "name": "Concord 90mm Barrage Rail"
+        }
+      ],
+      "desc": "Unlocks the rapid-cycle 90mm kinetic rail cannon for M-class hardpoints, throwing dense penetrator clusters with a distinctive capacitor thud."
+    },
+    {
+      "id": "ic-t2-cap-eccm",
+      "name": "Burnthrough Overdrive",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t2-gate-sensors",
+        "ic-t2-mult-firecontrol"
+      ],
+      "cost": {
+        "volatiles": 215,
+        "silicates": 245,
+        "metals": 306,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 152,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "eccm_burnthrough"
+        }
+      ],
+      "desc": "Unlocks ECCM burn-through: overdrives the sensor mast to pierce enemy jamming at the cost of a screaming electromagnetic signature."
+    },
+    {
+      "id": "ic-t2-mult-armor",
+      "name": "Ribbed Bulkhead Frames",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-sub-ablative"
+      ],
+      "cost": {
+        "volatiles": 220,
+        "silicates": 250,
+        "metals": 312,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 156,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-ribbed-bulkheads",
+          "name": "Ribbed Bulkhead Frames (L Armor Layer)"
+        }
+      ],
+      "desc": "Unlocks deep ribbed internal frames that spread shock loads behind the applique belt, making existing armor behave like a heavier citadel."
+    },
+    {
+      "id": "ic-t2-mult-thrust",
+      "name": "Gimbal Bell Trunnions",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "ic-t2-sub-drive"
+      ],
+      "cost": {
+        "volatiles": 225,
+        "silicates": 255,
+        "metals": 318,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 160,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "turn_rate",
+          "scope": "fleet",
+          "value": 1.07
+        }
+      ],
+      "desc": "Optional bounded tuning: heavy trunnion bearings let drive bells vector harder, tightening fleet turning circles without changing hull geometry."
+    },
+    {
+      "id": "ic-t2-mult-logistics",
+      "name": "Standard Hangar Cassette & Drone Bay",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-hull-ulric"
+      ],
+      "cost": {
+        "volatiles": 230,
+        "silicates": 260,
+        "metals": 324,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 164,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-hangar-cassettes",
+          "name": "Hangar Cassette & Utility Drone Bay (M Interior)"
+        }
+      ],
+      "desc": "Unlocks the M-class interior hangar cassette and utility drone bay: crash cradles, repair arms, and mining drones cut to one common rack size."
+    },
+    {
+      "id": "ic-t2-grommel-torpedo",
+      "name": "Grommel Exterior Lance Rails",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t2-sub-weapon",
+        "ic-t1-corvette-variant"
+      ],
+      "cost": {
+        "volatiles": 235,
+        "silicates": 265,
+        "metals": 330,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 168,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-grommel",
+          "variantName": "Grommel Exterior Lance Rails",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Swaps the corvette forward flare banks for cradled exterior M-class lance rails, letting Grommel packs punch above their displacement."
+    },
+    {
+      "id": "ic-t2-mult-ordnance",
+      "name": "Batched Powder Autoloader Cassette",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-sub-weapon"
+      ],
+      "cost": {
+        "volatiles": 240,
+        "silicates": 270,
+        "metals": 336,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 172,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-autoloader-cassette",
+          "name": "Batched Powder Autoloader Cassette (S Kinetic)"
+        }
+      ],
+      "desc": "Unlocks a uniform propellant and shell-tolerance autoloader cassette for S/M kinetic guns, raising sustained salvo tempo without a passive fleet-wide buff."
+    },
+    {
+      "id": "ic-t3-gate-armor",
+      "name": "Charter III: Citadel Discipline",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t2-mult-armor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 225,
+        "exotics": 0
+      },
+      "researchSeconds": 240,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1.24,
+          "newK": 0.22
+        }
+      ],
+      "desc": "Certifies heavy citadel casting for the line of battle and resets the armour logarithmic series for Tranche III."
+    },
+    {
+      "id": "ic-t3-gate-jump",
+      "name": "Charter III: Deep Jump Discipline",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t2-mult-thrust"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 233,
+        "exotics": 0
+      },
+      "researchSeconds": 246,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 1.24,
+          "newK": 0.22
+        }
+      ],
+      "desc": "Rewrites jump-coil safety margins for capital-adjacent hulls and resets the jump improvement curve for Tranche III."
+    },
+    {
+      "id": "ic-t3-hull-konrad",
+      "name": "Konrad Fleet Cruiser Blueprints",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t2-sub-weapon",
+        "ic-t2-hull-ulric"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 241,
+        "exotics": 0
+      },
+      "researchSeconds": 252,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-konrad"
+        }
+      ],
+      "desc": "Unlocks the Konrad C-7 fleet cruiser: a long armored keel with two L-class heavy turret rings and four M-class broadside mounts for the wall of battle."
+    },
+    {
+      "id": "ic-t3-hull-drydock",
+      "name": "Trellis Drydock Tender Blueprints",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t2-mult-logistics",
+        "ic-t2-sub-ablative"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 249,
+        "exotics": 0
+      },
+      "researchSeconds": 258,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-drydock"
+        }
+      ],
+      "desc": "Unlocks the Trellis mobile drydock tender: a gantry-framed Class drydock cradle with interior bays for refit kits and forward squadron repair."
+    },
+    {
+      "id": "ic-t3-hull-sluice",
+      "name": "Sluice Refinery Tender Blueprints",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t2-cap-comet",
+        "ic-t2-mult-logistics"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 257,
+        "exotics": 0
+      },
+      "researchSeconds": 264,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-sluice"
+        }
+      ],
+      "desc": "Unlocks the Sluice R-4 refinery tender: a flying cracking tower with cryo-cells, slag grinders, and ore-skiff bays feeding fleet industry."
+    },
+    {
+      "id": "ic-t3-hp-ulric",
+      "name": "Ulric Spinal X Mortar Cradle",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t2-hull-ulric"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 265,
+        "exotics": 0
+      },
+      "researchSeconds": 270,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-ulric",
+          "variantName": "Ulric Spinal X Mortar Cradle",
+          "delta": {
+            "X": 1
+          }
+        }
+      ],
+      "desc": "Recesses an extra-large spinal mortar cradle along the Ulric keel, firing explosive ballistic shells whose recoil rattles rivets three decks away."
+    },
+    {
+      "id": "ic-t3-bld-moonlet-megaextractor",
+      "name": "Moonlet Deep-Core Mega-Extractor",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-bld-asteroid-derrick"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 273,
+        "exotics": 0
+      },
+      "researchSeconds": 276,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-moonlet-megaextractor",
+          "name": "Moonlet Deep-Core Mega-Extractor (T3 Anchored Building)"
+        }
+      ],
+      "desc": "Unlocks the T3 anchored moonlet mega-extractor building. Deep bore heads and staged charges harvest dense moonlet cores across multiple building slots."
+    },
+    {
+      "id": "ic-t3-bld-solar-furnace",
+      "name": "Asteroid Solar Furnace & Capacitor Bank",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t2-bld-moonlet-solar",
+        "ic-t3-bld-moonlet-megaextractor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 281,
+        "exotics": 0
+      },
+      "researchSeconds": 282,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-solar-furnace",
+          "name": "Asteroid Solar Furnace & Capacitor Bank (T3 Energy Building)"
+        }
+      ],
+      "desc": "Unlocks the T3 anchored energy collection building: a mirror-fed solar furnace and capacitor bank that refines asteroid ore and stores sector-scale power."
+    },
+    {
+      "id": "ic-t3-hp-konrad",
+      "name": "Konrad Exterior Broadside Cassette",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t3-hull-konrad"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 289,
+        "exotics": 0
+      },
+      "researchSeconds": 288,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-konrad",
+          "variantName": "Konrad Exterior Broadside Cassette",
+          "delta": {
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Adds a third exterior L-class heavy-mount ring amidships, trading boat-bay volume for a brutal close-range broadside cassette."
+    },
+    {
+      "id": "ic-t3-sub-reactor",
+      "name": "Furnace Mk-III Fission Kettle",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-gate-armor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 297,
+        "exotics": 0
+      },
+      "researchSeconds": 294,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "ic-furnace-mk3",
+          "name": "Furnace Mk-III Fission Kettle"
+        }
+      ],
+      "desc": "Unlocks the shielded modular L-class fission kettle with replaceable fuel cassettes, hot enough to feed heavy turrets and drydock gantries."
+    },
+    {
+      "id": "ic-t3-sub-ew",
+      "name": "Echobank Passive Array",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-gate-armor",
+        "ic-t2-gate-sensors"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 305,
+        "exotics": 0
+      },
+      "researchSeconds": 300,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-echobank",
+          "name": "Echobank Passive Array"
+        }
+      ],
+      "desc": "Unlocks the cooled passive receiver bank that listens for reactor heat and jump transients from light-minutes out without transmitting."
+    },
+    {
+      "id": "ic-t3-sub-utility",
+      "name": "Drydock Clamp Gantry",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-hull-drydock"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 313,
+        "exotics": 0
+      },
+      "researchSeconds": 306,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-drydock-clamp",
+          "name": "Drydock Clamp Gantry"
+        }
+      ],
+      "desc": "Unlocks articulated magnetic clamps and stamping heads that let a Trellis tender grab a hull, strip cassettes, and bolt on a new class kit in the field."
+    },
+    {
+      "id": "ic-t3-mult-jump",
+      "name": "Cascade Jump Envelope Slaving Coil",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-gate-jump"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 321,
+        "exotics": 0
+      },
+      "researchSeconds": 312,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "ic-envelope-slave",
+          "name": "Cascade Jump Envelope Slaving Coil (L Drive)"
+        }
+      ],
+      "desc": "Unlocks the slave coil that ties escort jump capacitors to a flagship envelope, letting small craft piggyback and arrive in formation."
+    },
+    {
+      "id": "ic-t3-mult-resilience",
+      "name": "Citadel Stress-Relieved Armor Layer",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-gate-armor",
+        "ic-t3-hull-konrad"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 329,
+        "exotics": 0
+      },
+      "researchSeconds": 318,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-citadel-stress",
+          "name": "Citadel Stress-Relieved Armor Layer (L Interior)"
+        }
+      ],
+      "desc": "Unlocks thermal stress relief and shot-peened citadel weld liners that stop battle damage from cracking outward along pressure frames."
+    },
+    {
+      "id": "ic-t3-mult-command",
+      "name": "Flag Bridge Command Net",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-hull-konrad"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 337,
+        "exotics": 0
+      },
+      "researchSeconds": 324,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-flag-bridge",
+          "name": "Flag Bridge Command Net (M EW)"
+        }
+      ],
+      "desc": "Unlocks plotted command nets and relay officer stations so a cruiser flag bridge can anchor a broader section of the wall."
+    },
+    {
+      "id": "ic-t3-cap-naval",
+      "name": "Nav Beacon Picket Network",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t3-sub-ew",
+        "ic-t2-mult-firecontrol"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 345,
+        "exotics": 0
+      },
+      "researchSeconds": 330,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "nav_beacon_network"
+        }
+      ],
+      "desc": "Unlocks hardened navigation beacons and hydrophone pickets, letting Concord fleets chain sensor coverage and waypoint lanes across a sector."
+    },
+    {
+      "id": "ic-t3-sub-shield",
+      "name": "Bulwark Shield Emitter Cassette",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-sub-reactor",
+        "ic-t3-gate-armor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 353,
+        "exotics": 0
+      },
+      "researchSeconds": 336,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-bulwark-shield",
+          "name": "Bulwark Shield Emitter Cassette (L Field)"
+        }
+      ],
+      "desc": "Unlocks an L-class shield emitter cassette that absorbs energetic and shrapnel damage but collapses under shock/EMP. A second defense layer behind armor."
+    },
+    {
+      "id": "ic-t3-sub-beam",
+      "name": "Furnace Energetic Lance",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-sub-reactor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 361,
+        "exotics": 0
+      },
+      "researchSeconds": 342,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-furnace-lance",
+          "name": "Furnace Energetic Lance (L Energetic Thermal)"
+        }
+      ],
+      "desc": "Unlocks an L-class energetic lance that channels the fission kettle into a sustained thermal beam, applying heat damage and forcing enemy radiators to work."
+    },
+    {
+      "id": "ic-t3-cap-refit",
+      "name": "Class Blueprint Refit",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t3-hull-drydock",
+        "ic-t3-sub-utility"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 369,
+        "exotics": 0
+      },
+      "researchSeconds": 348,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "class_drydock_refit"
+        }
+      ],
+      "desc": "Unlocks standardized class-wide refits at mobile drydocks: swap reactor, drive, armor, and weapon cassettes across every ship of a class."
+    },
+    {
+      "id": "ic-t3-sub-refit-foundry",
+      "name": "Class Refit Cassette Press",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-cap-refit",
+        "ic-t3-sub-utility"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 377,
+        "exotics": 0
+      },
+      "researchSeconds": 354,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-refit-cassette-press",
+          "name": "Class Refit Cassette Press (T3 Building Module)"
+        }
+      ],
+      "desc": "Unlocks a mobile cassette press that stamps refit kits to class blueprint tolerances, turning raw asteroid stock into ready-to-bolt ship upgrades."
+    },
+    {
+      "id": "ic-t4-gate-weapons",
+      "name": "Charter IV: Heavy Ordnance Discipline",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t3-hp-konrad"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 500,
+        "exotics": 85
+      },
+      "researchSeconds": 460,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.36,
+          "newK": 0.24
+        }
+      ],
+      "desc": "Certifies capital-scale heavy ordnance and spinal driver metallurgy, resetting the weapons curve for Tranche IV."
+    },
+    {
+      "id": "ic-t4-gate-mining",
+      "name": "Charter IV: Deep-Core Discipline",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t3-hull-sluice"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 512,
+        "exotics": 90
+      },
+      "researchSeconds": 470,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "mining",
+          "newBase": 1.36,
+          "newK": 0.24
+        }
+      ],
+      "desc": "Rewrites extraction practice for high-density cores and exotic slag, resetting the mining curve for Tranche IV."
+    },
+    {
+      "id": "ic-t4-hull-mothership",
+      "name": "Ironhold Mothership Keels",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t3-mult-command",
+        "ic-t3-cap-refit"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 524,
+        "exotics": 95
+      },
+      "researchSeconds": 480,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-mothership"
+        }
+      ],
+      "desc": "Unlocks the Ironhold-class nomadic mothership: a twin-hull ark carrying hab-blocks, foundries, eighteen light-craft bays, and a field refit shop."
+    },
+    {
+      "id": "ic-t4-hull-moorage",
+      "name": "Vault Moorage Barge Keels",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t3-cap-refit",
+        "ic-t3-sub-utility"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 536,
+        "exotics": 100
+      },
+      "researchSeconds": 490,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-moorage"
+        }
+      ],
+      "desc": "Unlocks the Vault skunkworks moorage barge: a sealed capital slipway for bespoke hull surgery and one-off hero refits."
+    },
+    {
+      "id": "ic-t4-hp-konrad",
+      "name": "Konrad Spinal X Lance Cradle",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t3-hp-konrad"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 548,
+        "exotics": 105
+      },
+      "researchSeconds": 500,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-konrad",
+          "variantName": "Konrad Spinal X Lance Cradle",
+          "delta": {
+            "X": 1
+          }
+        }
+      ],
+      "desc": "Guts the Konrad bow hangar and cradles a spinal driver down the keel, turning the line cruiser into a long-range sniper of last resort."
+    },
+    {
+      "id": "ic-t4-sub-ew",
+      "name": "Jammer Choir Broadside",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-sub-ew"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 560,
+        "exotics": 110
+      },
+      "researchSeconds": 510,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-jammer-choir",
+          "name": "Jammer Choir Broadside"
+        }
+      ],
+      "desc": "Unlocks a rank of synchronized L-class EW transmitters that drown enemy lidar in hymn-like noise and disrupt target locks."
+    },
+    {
+      "id": "ic-t4-mult-power",
+      "name": "Bussed Reactor Manifold",
+      "tranche": 4,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-sub-reactor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 572,
+        "exotics": 115
+      },
+      "researchSeconds": 520,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "ic-bussed-manifold",
+          "name": "Bussed Reactor Manifold (L Reactor)"
+        }
+      ],
+      "desc": "Unlocks arm-thick copper busbars and ceramic standoffs that distribute reactor output with less sag under combat load."
+    },
+    {
+      "id": "ic-t4-mult-ew",
+      "name": "Chorus ECM Wash Emitter",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-sub-ew"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 584,
+        "exotics": 120
+      },
+      "researchSeconds": 530,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-chorus-ecm",
+          "name": "Chorus ECM Wash Emitter (M EW)"
+        }
+      ],
+      "desc": "Unlocks wideband false-echo emitters that blanket an approach in sensor ghosts, buying time for the wall of battle to close."
+    },
+    {
+      "id": "ic-t4-bld-orbital-dockyard",
+      "name": "Orbital Dockyard Superstructure",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-cap-refit",
+        "ic-t3-hull-drydock"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 596,
+        "exotics": 125
+      },
+      "researchSeconds": 540,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-orbital-dockyard",
+          "name": "Orbital Dockyard Superstructure (T4 Free-Space Site)"
+        }
+      ],
+      "desc": "Unlocks the Orbital Dockyard superstructure: a free-space capital fabrication site with slipways, cranes, and class refit cradles for the fleet."
+    },
+    {
+      "id": "ic-t4-bld-mega-extractor",
+      "name": "Asteroid Mega-Extractor Superstructure",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-bld-moonlet-megaextractor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 608,
+        "exotics": 130
+      },
+      "researchSeconds": 550,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-mega-extractor",
+          "name": "Asteroid Mega-Extractor Superstructure (T4)"
+        }
+      ],
+      "desc": "Unlocks the T4 asteroid mega-extractor superstructure, anchoring multiple bore arrays and ore pipelines around a moonlet-sized body."
+    },
+    {
+      "id": "ic-t4-sub-shield-grid",
+      "name": "Bulwark Field Grid",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t3-sub-shield",
+        "ic-t3-sub-reactor"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 620,
+        "exotics": 135
+      },
+      "researchSeconds": 560,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-bulwark-grid",
+          "name": "Bulwark Field Grid (X Field Defense)"
+        }
+      ],
+      "desc": "Unlocks the X-class multi-emitter field grid that layers shields over citadel armor, absorbing energetic and shrapnel fire until EMP shock collapses the emitters."
+    },
+    {
+      "id": "ic-t4-sub-weapon",
+      "name": "Siege Breaker 300mm",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t4-gate-weapons"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 632,
+        "exotics": 140
+      },
+      "researchSeconds": 570,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-siege-breaker-300",
+          "name": "Siege Breaker 300mm"
+        }
+      ],
+      "desc": "Unlocks the coil-assisted 300mm mortar for X/L hardpoints: a ballistic explosive weapon that cracks citadels and gate anchors with rail-crane loaded shells."
+    },
+    {
+      "id": "ic-t4-mult-yield",
+      "name": "Deep-Core Bore Head & Ore Grinder",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t4-gate-mining"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 644,
+        "exotics": 145
+      },
+      "researchSeconds": 580,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-deepcore-bore",
+          "name": "Deep-Core Bore Head & Ore Grinder (L Extraction Module)"
+        }
+      ],
+      "desc": "Unlocks heavy bore heads and staged charge racks for fleet miners and anchored extractors, raising ore extraction from dense cores and deep-crust fragments."
+    },
+    {
+      "id": "ic-t4-cap-salvage",
+      "name": "Exotic Wreckage Salvage",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t4-gate-mining"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 656,
+        "exotics": 150
+      },
+      "researchSeconds": 590,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "exotic_salvage"
+        }
+      ],
+      "desc": "Unlocks exotic salvage crews trained to cut exotic alloys and anomalous components out of derelicts and alien wrecks without poisoning cutter teams."
+    },
+    {
+      "id": "ic-t4-hp-mothership",
+      "name": "Ironhold Interior Utility Deck",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t4-hull-mothership"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 668,
+        "exotics": 155
+      },
+      "researchSeconds": 600,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-mothership",
+          "variantName": "Ironhold Interior Utility Deck",
+          "delta": {
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Cuts a reinforced U-class interior deck into the Ironhold dorsal spine for a command dish, repair arm, hangar cradle, or point-defense battery."
+    },
+    {
+      "id": "ic-t4-sub-capital",
+      "name": "Capital Cradle Slipway",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t4-hull-moorage"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 680,
+        "exotics": 160
+      },
+      "researchSeconds": 610,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-capital-cradle",
+          "name": "Capital Cradle Slipway"
+        }
+      ],
+      "desc": "Unlocks the X-class capital cradle and cryo-printer rig that lets a Vault barge hold, strip, and rebuild ships far beyond light-bay limits."
+    },
+    {
+      "id": "ic-t4-cap-capital",
+      "name": "Capital Construction Slip",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t4-hull-mothership",
+        "ic-t4-sub-capital",
+        "ic-t4-bld-orbital-dockyard"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 692,
+        "exotics": 165
+      },
+      "researchSeconds": 620,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "capital_construction"
+        }
+      ],
+      "desc": "Unlocks capital-ship construction in the field, letting Concord industry lay down cruisers, motherships, and superstructure sections from harvested stocks."
+    },
+    {
+      "id": "ic-t4-cap-bespoke",
+      "name": "Bespoke Hull Surgery",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t4-hull-moorage",
+        "ic-t4-sub-capital",
+        "ic-t4-cap-capital"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 704,
+        "exotics": 170
+      },
+      "researchSeconds": 630,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "bespoke_hull_refit"
+        }
+      ],
+      "desc": "Unlocks one-off ship-by-ship refits at bespoke moorage: move citadels, splice experimental reactors, and rebuild hero hulls by hand."
+    },
+    {
+      "id": "ic-t5-gate-armada",
+      "name": "Charter V: Armada Fire Discipline",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t4-gate-weapons",
+        "ic-t4-sub-weapon"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 415
+      },
+      "researchSeconds": 760,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.48,
+          "newK": 0.26
+        }
+      ],
+      "desc": "Codifies titan-scale fire control and coordinated fleet salvos, resetting the weapons curve for the final tranche."
+    },
+    {
+      "id": "ic-t5-gate-doctrine",
+      "name": "Charter V: Threshold Jump Discipline",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "ic-t4-cap-capital"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 427
+      },
+      "researchSeconds": 776,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 1.48,
+          "newK": 0.26
+        }
+      ],
+      "desc": "Certifies wormhole-lane jump plotting and gate transit safety, resetting the jump curve for Tranche V."
+    },
+    {
+      "id": "ic-t5-hull-gatelayer",
+      "name": "Threshold Gate Layer Blueprints",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t4-cap-capital",
+        "ic-t4-cap-bespoke"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 439
+      },
+      "researchSeconds": 792,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-gatelayer"
+        }
+      ],
+      "desc": "Unlocks the Threshold gate layer: a truss-spined tender carrying twin pinch-coils and resonator pylons to unfold permanent wormhole gates."
+    },
+    {
+      "id": "ic-t5-hull-bastion",
+      "name": "Bastion Titan Dreadnought Keels",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "ic-t4-sub-weapon",
+        "ic-t4-cap-bespoke"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 451
+      },
+      "researchSeconds": 808,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ic-bastion"
+        }
+      ],
+      "desc": "Unlocks the Bastion-class titan dreadnought: two armoured hulls bridged by a hardened reactor spine with M, L, and X spinal mounts."
+    },
+    {
+      "id": "ic-t5-hp-mothership",
+      "name": "Ironhold Exterior Twin-Spine Aegis Deck",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t4-hp-mothership"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 463
+      },
+      "researchSeconds": 824,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-mothership",
+          "variantName": "Ironhold Exterior Twin-Spine Aegis Deck",
+          "delta": {
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Bridges the Ironhold booms with an armored exterior aegis deck, adding a second U-class universal hardpoint and stiffening the hull against capital fire."
+    },
+    {
+      "id": "ic-t5-hp-moorage",
+      "name": "Vault Exterior Gantry Umbilical Ring",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t4-sub-capital"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 475
+      },
+      "researchSeconds": 840,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-moorage",
+          "variantName": "Vault Exterior Gantry Umbilical Ring",
+          "delta": {
+            "U": 1
+          }
+        }
+      ],
+      "desc": "A rotating exterior U-class umbilical ring around the moorage cradle that powers and feeds drydocked capital hulls without shutting down their reactors."
+    },
+    {
+      "id": "ic-t5-sub-alien",
+      "name": "Xeno-Tech Cage Adapter",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t4-cap-bespoke"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 487
+      },
+      "researchSeconds": 856,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-xeno-cage",
+          "name": "Xeno-Tech Cage Adapter"
+        }
+      ],
+      "desc": "Unlocks an isolated shock-mounted cage for recovered alien modules, letting Concord engineers wire unknown tech into a ship without frying the bus."
+    },
+    {
+      "id": "ic-t5-bld-dyson-array",
+      "name": "Dyson Stellar Energy Array Superstructure",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t4-bld-orbital-dockyard",
+        "ic-t4-mult-power"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 499
+      },
+      "researchSeconds": 872,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "ic-dyson-array",
+          "name": "Dyson Stellar Energy Array Superstructure (T5)"
+        }
+      ],
+      "desc": "Unlocks the T5 Dyson-style stellar energy array: a star-orbit collector that beams sector-scale power to dockyards, jump gates, and defensive shield grids."
+    },
+    {
+      "id": "ic-t5-hp-bastion",
+      "name": "Bastion Exterior Outrigger Gun Decks",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "ic-t5-hull-bastion"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 511
+      },
+      "researchSeconds": 888,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ic-bastion",
+          "variantName": "Bastion Exterior Outrigger Gun Decks",
+          "delta": {
+            "X": 2
+          }
+        }
+      ],
+      "desc": "Bolts two exterior outrigger gun decks along the Bastion flank, doubling its X-class spinal mounts and turning broadsides into a wall of flying steel."
+    },
+    {
+      "id": "ic-t5-sub-jump",
+      "name": "Threshold Ram Jump Core",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t5-gate-doctrine"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 523
+      },
+      "researchSeconds": 904,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "ic-threshold-ram",
+          "name": "Threshold Ram Jump Core"
+        }
+      ],
+      "desc": "Unlocks a reinforced drive core built to punch through threshold turbulence in one brutal pulse. Crews wear harnesses; loose tools are bolted down."
+    },
+    {
+      "id": "ic-t5-sub-lance",
+      "name": "Concord Spinal Driver",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t5-gate-armada"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 535
+      },
+      "researchSeconds": 920,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-driver-lance",
+          "name": "Concord Spinal Driver"
+        }
+      ],
+      "desc": "Unlocks the capital-length X-class electromagnetic spinal driver, firing a saboted kinetic slug down the hull axis with brutal shock and magazine recoil."
+    },
+    {
+      "id": "ic-t5-mult-dps",
+      "name": "Armada Salvo Clocks",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "ic-t5-gate-armada"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 547
+      },
+      "researchSeconds": 936,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "fleet",
+          "value": 1.1
+        }
+      ],
+      "desc": "Optional bounded tuning: timed fleet salvos and bore-cooling quench cycles keep guns firing at a slightly higher tempo without cooking their liners."
+    },
+    {
+      "id": "ic-t5-mult-command",
+      "name": "Armada Command Net Relay",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t5-gate-doctrine"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 559
+      },
+      "researchSeconds": 952,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "ic-armada-net",
+          "name": "Armada Command Net Relay (L EW)"
+        }
+      ],
+      "desc": "Unlocks the hard-wired command net relay that links fleet flagships and lets an admiral choreograph the entire armada as one ponderous machine."
+    },
+    {
+      "id": "ic-t5-sub-beam",
+      "name": "Concord Solar Lance",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "ic-t5-bld-dyson-array",
+        "ic-t5-gate-armada"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 571
+      },
+      "researchSeconds": 968,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "ic-solar-lance",
+          "name": "Concord Solar Lance (X Energetic Thermal)"
+        }
+      ],
+      "desc": "Unlocks the Dyson-fed X-class energetic spinal lance. Its focused thermal beam applies sustained heat and melts armor, countered by shields and hard radiators."
+    },
+    {
+      "id": "ic-t5-cap-piggyback",
+      "name": "Fleet Envelope Piggyback Net",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t5-gate-doctrine",
+        "ic-t4-cap-capital"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 583
+      },
+      "researchSeconds": 984,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "jump_envelope_piggyback"
+        }
+      ],
+      "desc": "Unlocks synchronized jump envelopes across a battlegroup so escorts, tenders, and non-dockable hulls arrive together in formation."
+    },
+    {
+      "id": "ic-t5-cap-wormhole",
+      "name": "Wormhole Gate Construction",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t5-hull-gatelayer",
+        "ic-t5-sub-jump"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 595
+      },
+      "researchSeconds": 1000,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "wormhole_gate_construction"
+        }
+      ],
+      "desc": "Unlocks permanent two-way wormhole gate construction, linking persistent Concord hubs and allowing fleets to transit between anchored sectors."
+    },
+    {
+      "id": "ic-t5-cap-alien",
+      "name": "Alien Tech Integration",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "ic-t4-cap-bespoke",
+        "ic-t5-sub-alien",
+        "ic-t5-cap-wormhole"
+      ],
+      "cost": {
+        "volatiles": 0,
+        "silicates": 0,
+        "metals": 0,
+        "heavies": 0,
+        "exotics": 607
+      },
+      "researchSeconds": 1016,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "alien_tech_integration"
+        }
+      ],
+      "desc": "Unlocks full integration of recovered alien systems into Concord hulls, from anomaly-fed reactors to xeno-alloy applique."
+    }
+  ]
+}

@@ -1,0 +1,2489 @@
+{
+  "speciesId": "crucible-guild",
+  "speciesName": "The Crucible Monoliths",
+  "epithet": "Few, Eternal, Self-Contained Arks",
+  "accentColor": "#d4a8ff",
+  "doctrineSummary": "The Crucible Guild fights as a slow-moving constellation of monumental industrial arks. They field no strike craft and no light escorts: every hull is a heavy, capital, or titan berth built around smelters, voxel vaults, and oven-hot furnace cathedrals. Fleets arrive as compressed jump envelopes, anchor into bespoke internal moorage, and grind enemies down with lattice point-defense, magma-spool batteries, and the terrifying inevitability of a mobile foundry that cannot be starved.",
+  "taxonomyNotes": "Fleet taxonomy is strictly monumental: Exchange-Barges trade and haul bulk, Furnace-Monoliths smelt under fire, Kiln-Harvesters strip comets and deep crust, Vault-Tenders carry repair gantries and moorage clamps, and Citadel-Arks serve as self-contained flagships with internal bespoke moorage. There are no light fighters, no micro blink-craft, and no escort classes. Every vessel carries integral point-defense lattices, oversized jump envelopes, and enough command weight to coordinate a mobile industrial demesne.",
+  "hulls": [
+    {
+      "id": "cg-cinder-barge",
+      "name": "Cinder Exchange-Barge",
+      "speciesTaxon": "Crucible Guild Exchange-Barge, Cinder Pattern",
+      "massScale": "heavy",
+      "roleTags": [
+        "harvester",
+        "refinery",
+        "carrier"
+      ],
+      "dockClass": "none",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 900,
+      "commandWeight": 8,
+      "hardpoints": {
+        "S": 4,
+        "M": 2,
+        "L": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "The oldest Guild workhorse still in serial commission: a riveted, soot-caked exchange hull with a ventral smelter trough and two cramped light bays. It is not fast, not clean, and not forgiving, but it will trade oxygen for ore in a dead system and still jump out under its own envelope."
+    },
+    {
+      "id": "cg-slag-furnace",
+      "name": "Slag-Furnace Monitor",
+      "speciesTaxon": "Crucible Guild Furnace-Monolith, Slag Pattern",
+      "massScale": "heavy",
+      "roleTags": [
+        "combat",
+        "artillery",
+        "refinery"
+      ],
+      "dockClass": "none",
+      "baySlots": 1,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 800,
+      "commandWeight": 7,
+      "hardpoints": {
+        "S": 3,
+        "M": 2,
+        "L": 3
+      },
+      "unlockedByTechId": null,
+      "desc": "A blunt furnace hull with molten slag jacketed between armor belts. Its spinal kiln-cannons are slow to cycle and violent in recoil, but the monitor's internal foundry never stops pouring replacement plating while the guns are hot."
+    },
+    {
+      "id": "cg-kiln-harvester",
+      "name": "Kiln-Harvester",
+      "speciesTaxon": "Crucible Guild Kiln-Harvester, Prospector Pattern",
+      "massScale": "heavy",
+      "roleTags": [
+        "harvester",
+        "skimmer",
+        "refinery"
+      ],
+      "dockClass": "none",
+      "baySlots": 3,
+      "maxDockClass": "medium",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 1200,
+      "commandWeight": 10,
+      "hardpoints": {
+        "S": 6,
+        "M": 3,
+        "L": 2,
+        "U": 1
+      },
+      "unlockedByTechId": "cg-t1-kiln-hull",
+      "desc": "A comet-eating industrial cathedral. Intake maws on the dorsal spine swallow ice and rock, cyclonic scrubbers bleed volatiles into pressure vaults, and the main kiln separates silicates and metals in continuous, screaming operation. It is a moving mine and a moving crime against quiet vacuum."
+    },
+    {
+      "id": "cg-furnace-monolith",
+      "name": "Furnace-Monolith",
+      "speciesTaxon": "Crucible Guild Furnace-Monolith, Ascendant Pattern",
+      "massScale": "capital",
+      "roleTags": [
+        "combat",
+        "artillery",
+        "flagship"
+      ],
+      "dockClass": "none",
+      "baySlots": 2,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 1800,
+      "commandWeight": 18,
+      "hardpoints": {
+        "S": 6,
+        "M": 4,
+        "L": 4,
+        "X": 1
+      },
+      "unlockedByTechId": "cg-t2-furnace-hull",
+      "desc": "A slab-sided capital smelter armored in laminated slag-glass. Its forward kiln aperture is designed to clear a firing lane for the X-class lance while point-defense lattices stitch a close shield of tracer fire around the hull. The image of its glowing throat arriving at the jump terminus has ended negotiations before they begin."
+    },
+    {
+      "id": "cg-vault-tender",
+      "name": "Vault-Tender",
+      "speciesTaxon": "Crucible Guild Vault-Tender, Moorage Pattern",
+      "massScale": "heavy",
+      "roleTags": [
+        "drydock",
+        "moorage",
+        "carrier",
+        "refinery"
+      ],
+      "dockClass": "none",
+      "baySlots": 6,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 1500,
+      "commandWeight": 14,
+      "hardpoints": {
+        "S": 8,
+        "M": 4,
+        "L": 2
+      },
+      "unlockedByTechId": "cg-t2-vault-hull",
+      "desc": "A vaulted logistics tender built around six clamp cradles and a class-rated drydock cradle. Instead of escorts, the Guild fields Vault-Tenders to hold moorage, refit armor in the field, and keep the exchange lanes of a war economy physically attached to the fleet."
+    },
+    {
+      "id": "cg-exchange-ark",
+      "name": "Grand Exchange-Ark",
+      "speciesTaxon": "Crucible Guild Exchange-Ark, Sovereign Pattern",
+      "massScale": "capital",
+      "roleTags": [
+        "carrier",
+        "moorage",
+        "refinery",
+        "flagship"
+      ],
+      "dockClass": "none",
+      "baySlots": 10,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 2600,
+      "commandWeight": 26,
+      "hardpoints": {
+        "S": 10,
+        "M": 6,
+        "L": 3,
+        "X": 1
+      },
+      "unlockedByTechId": "cg-t3-exchange-hull",
+      "desc": "A trade ark the size of a minor city, threaded with bespoke moorage gantries that grip mismatched contractor hulls like iron fingers. Its vault decks hold years of volatiles, its foundries run three shifts, and its command choir negotiates contracts and firing solutions in the same breath."
+    },
+    {
+      "id": "cg-basilica-monolith",
+      "name": "Basilica Furnace-Monolith",
+      "speciesTaxon": "Crucible Guild Furnace-Monolith, Basilica Pattern",
+      "massScale": "capital",
+      "roleTags": [
+        "combat",
+        "artillery",
+        "flagship"
+      ],
+      "dockClass": "none",
+      "baySlots": 3,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 2200,
+      "commandWeight": 24,
+      "hardpoints": {
+        "S": 8,
+        "M": 5,
+        "L": 5,
+        "X": 2
+      },
+      "unlockedByTechId": "cg-t3-basilica-hull",
+      "desc": "The Guild's battle cathedral: a furnace-monolith broadened into twin X-lance bastions and five L-class kiln batteries. Its interior is a vertical nave of crucibles and ash chutes, and its broadside is timed to the rhythm of the great bell-forges."
+    },
+    {
+      "id": "cg-kiln-leviathan",
+      "name": "Kiln-Harvester Leviathan",
+      "speciesTaxon": "Crucible Guild Kiln-Harvester, Leviathan Pattern",
+      "massScale": "capital",
+      "roleTags": [
+        "harvester",
+        "skimmer",
+        "refinery",
+        "moorage"
+      ],
+      "dockClass": "none",
+      "baySlots": 8,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 3200,
+      "commandWeight": 30,
+      "hardpoints": {
+        "S": 10,
+        "M": 6,
+        "L": 4,
+        "X": 1
+      },
+      "unlockedByTechId": "cg-t4-leviathan-hull",
+      "desc": "A kilometre-long intake spine wrapped around a capital smelter. The Leviathan can crack a nickel-iron body in a single pass and hold the resulting ingots in armored vaults, while its bespoke moorage clamps keep repair crawlers and harvest drones welded to its flanks without ever slowing down."
+    },
+    {
+      "id": "cg-vault-citadel",
+      "name": "Vault-Citadel",
+      "speciesTaxon": "Crucible Guild Citadel-Ark, Vault Pattern",
+      "massScale": "titan",
+      "roleTags": [
+        "drydock",
+        "moorage",
+        "carrier",
+        "refinery",
+        "flagship"
+      ],
+      "dockClass": "none",
+      "baySlots": 16,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 4800,
+      "commandWeight": 45,
+      "hardpoints": {
+        "S": 14,
+        "M": 8,
+        "L": 6,
+        "X": 2,
+        "U": 1
+      },
+      "unlockedByTechId": "cg-t5-citadel-hull",
+      "desc": "A self-contained orbital fortress that can fold its own jump envelope and take its workshops with it. Sixteen interior berths, a bespoke moorage lattice, and layered point-defense rings make the Vault-Citadel the anchor point around which whole Guild expeditions are measured."
+    },
+    {
+      "id": "cg-crucible-monolith-ark",
+      "name": "The Crucible Monolith",
+      "speciesTaxon": "Crucible Guild Citadel-Ark, Eternal Crucible Pattern",
+      "massScale": "titan",
+      "roleTags": [
+        "flagship",
+        "moorage",
+        "drydock",
+        "combat",
+        "carrier",
+        "refinery"
+      ],
+      "dockClass": "none",
+      "baySlots": 20,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 6500,
+      "commandWeight": 60,
+      "hardpoints": {
+        "S": 18,
+        "M": 10,
+        "L": 8,
+        "X": 4,
+        "U": 2
+      },
+      "unlockedByTechId": "cg-t5-ark-hull",
+      "desc": "The apotheosis of Guild doctrine: a titan ark that carries its own drydock, refinery, vaults, furnace clergy, and point-defense lattice into the same jump envelope. It is not a warship with a home port; the port, the foundry, the treasury, and the war are the same uninterrupted hull."
+    }
+  ],
+  "tranches": [
+    {
+      "index": 1,
+      "name": "Cinder Proving Yards",
+      "theme": "Cold-starting museum arks, re-learning bulk intake, slag plating, and the first clean jump envelope.",
+      "logReset": {
+        "baseMultiplier": 1,
+        "logK": 0.9
+      }
+    },
+    {
+      "index": 2,
+      "name": "Furnace-Monolith Ascendancy",
+      "theme": "Class drydock cradles, laminated furnace armor, and capital-scale X-lances brought online under fire.",
+      "logReset": {
+        "baseMultiplier": 1.05,
+        "logK": 0.82
+      }
+    },
+    {
+      "index": 3,
+      "name": "The Grand Exchange Locks",
+      "theme": "Sovereign exchange arks, deep-core mining, piggyback jump envelopes, and beacon-seeded trade routes.",
+      "logReset": {
+        "baseMultiplier": 1.12,
+        "logK": 0.75
+      }
+    },
+    {
+      "index": 4,
+      "name": "Solar-Scale Smelters",
+      "theme": "Leviathan harvesters, exotic salvage, bespoke hull refits, and gravitic keel propulsion.",
+      "logReset": {
+        "baseMultiplier": 1.2,
+        "logK": 0.68
+      }
+    },
+    {
+      "index": 5,
+      "name": "Crucible Eternal",
+      "theme": "Vault-Citadels and the Eternal Crucible Ark: wormhole gates, alien integration, and self-sustaining titan fleets.",
+      "logReset": {
+        "baseMultiplier": 1.3,
+        "logK": 0.6
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cg-t1-gate",
+      "name": "Ignition of the First Cinder",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 50,
+        "silicates": 65,
+        "metals": 55,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 100,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 1,
+          "newK": 0.9
+        }
+      ],
+      "desc": "Wake the cold reactors in the proving yards and reset the Guild jump-envelope curve; every anchor, auction and asteroid claim begins here."
+    },
+    {
+      "id": "cg-t1-barge-frames",
+      "name": "Riveted Bulkhead & Interior Bay Frame",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate"
+      ],
+      "cost": {
+        "volatiles": 49,
+        "silicates": 65,
+        "metals": 59,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 91,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg-bulkhead_interior_bay_frame_mk1",
+          "name": "Riveted Bulkhead & Interior Bay Frame"
+        }
+      ],
+      "desc": "Deep-ribbed keel frames and interior bay partitions let legacy exchange hulls mount sheltered cargo, bay modules and armored bulkheads."
+    },
+    {
+      "id": "cg-t1-thermal-scrubbers",
+      "name": "Thermal Scrubber Radiator Walls",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate"
+      ],
+      "cost": {
+        "volatiles": 53,
+        "silicates": 70,
+        "metals": 63,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 97,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_radiator_scrubber_wall_mk1",
+          "name": "Thermal Scrubber Radiator Walls"
+        }
+      ],
+      "desc": "Ceramic heat-sink walls and sodium boiler loops bleed waste heat from reactor galleries, countering incoming heat effects and keeping crews alive."
+    },
+    {
+      "id": "cg-t1-exchange-drives",
+      "name": "Exchange-Tuned Bulk Drive",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate"
+      ],
+      "cost": {
+        "volatiles": 57,
+        "silicates": 75,
+        "metals": 67,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 103,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cg_exchange_jump_drive_mk1",
+          "name": "Exchange-Tuned Bulk Drive"
+        }
+      ],
+      "desc": "Re-shimmed trade drives for military tolerances: slow to accelerate, but stable under load with a healthier jump reserve."
+    },
+    {
+      "id": "cg-t1-skim-intake",
+      "name": "Volatile Skimmer Intakes",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t1-gate"
+      ],
+      "cost": {
+        "volatiles": 61,
+        "silicates": 80,
+        "metals": 71,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 109,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "volatiles_skimming"
+        }
+      ],
+      "desc": "Cryogenic intake ramps and slush-separation baffles let Guild hulls skim volatile ices from gas-giant rims and comet wakes."
+    },
+    {
+      "id": "cg-t1-kiln-hull",
+      "name": "Kiln-Harvester Hull",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-barge-frames",
+        "cg-t1-skim-intake"
+      ],
+      "cost": {
+        "volatiles": 65,
+        "silicates": 85,
+        "metals": 75,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 115,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-kiln-harvester"
+        }
+      ],
+      "desc": "Commission the Kiln-Harvester: a heavy intake cathedral with scouring cyclones, pressure vaults and a furnace credit ledger instead of a bridge."
+    },
+    {
+      "id": "cg-t1-pd-baseline",
+      "name": "Ember Point-Defense Lattice Mk I",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-barge-frames",
+        "cg-t1-thermal-scrubbers"
+      ],
+      "cost": {
+        "volatiles": 69,
+        "silicates": 90,
+        "metals": 79,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 121,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cg-pd-lattice-mk1",
+          "name": "Ember Point-Defense Lattice Mk I"
+        }
+      ],
+      "desc": "S-class point-defense and flak lattice stitches a tracer curtain that intercepts ballistic munitions and strike craft around heavy hulls."
+    },
+    {
+      "id": "cg-t1-gyro-stabilizers",
+      "name": "Cinder Gyro-Keel",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-exchange-drives"
+      ],
+      "cost": {
+        "volatiles": 73,
+        "silicates": 95,
+        "metals": 83,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 127,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cg-gyro-keel",
+          "name": "Cinder Gyro-Keel"
+        }
+      ],
+      "desc": "A driven gyro-keel stabilizes monumental hulls during slow turns and spinal-lance alignment without wasting reaction mass."
+    },
+    {
+      "id": "cg-t1-slag-plating",
+      "name": "Slag-Laminate Belt Plating",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-barge-frames",
+        "cg-t1-thermal-scrubbers"
+      ],
+      "cost": {
+        "volatiles": 77,
+        "silicates": 100,
+        "metals": 87,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 133,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_slag_laminate_armor_mk1",
+          "name": "Slag-Laminate Belt Plating"
+        }
+      ],
+      "desc": "Pour molten slag between double hull belts and anneal under vacuum: heavy armor plating that resists kinetic and shrapnel damage but cooks under sustained thermal fire."
+    },
+    {
+      "id": "cg-t1-optical-array",
+      "name": "Long-Baseline Optical Mast Trim",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-exchange-drives"
+      ],
+      "cost": {
+        "volatiles": 81,
+        "silicates": 105,
+        "metals": 91,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 124,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "lidar_range",
+          "scope": "crucible_guild",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow optical mast calibration improves passive and active detection range; bounded logarithmic tuning."
+    },
+    {
+      "id": "cg-t1-kiln-maw",
+      "name": "Wide-Maw Intake Refit",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-kiln-hull"
+      ],
+      "cost": {
+        "volatiles": 85,
+        "silicates": 110,
+        "metals": 95,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 145,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cg-kiln-harvester",
+          "variantName": "Wide-Maw Intake",
+          "delta": {
+            "S": 2,
+            "L": -1,
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Trade one heavy exterior turret ring for an expanded intake throat and a dorsal U-class crusher mount; the harvester eats faster but needs escort screening."
+    },
+    {
+      "id": "cg-t1-ore-cyclotron",
+      "name": "Ore Cyclotron Centrifuge",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-kiln-hull",
+        "cg-t1-skim-intake"
+      ],
+      "cost": {
+        "volatiles": 89,
+        "silicates": 115,
+        "metals": 99,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 151,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_ore_cyclotron_centrifuge_mk1",
+          "name": "Ore Cyclotron Centrifuge"
+        }
+      ],
+      "desc": "Magnetic cyclotrons pre-sort dust and fractured ore before it enters the kilns, improving refinery throughput without changing hull geometry."
+    },
+    {
+      "id": "cg-t1-comet-scoop-rig",
+      "name": "Comet-Scoop Rig",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-kiln-hull",
+        "cg-t1-skim-intake"
+      ],
+      "cost": {
+        "volatiles": 93,
+        "silicates": 120,
+        "metals": 103,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 157,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "comet_harvesting"
+        }
+      ],
+      "desc": "Deployable intake maws and volatile traps harvest ice directly from comet tails into pressure vaults."
+    },
+    {
+      "id": "cg-t1-bulk-conveyance",
+      "name": "Bulk-Conveyance Envelope Coupler",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-exchange-drives",
+        "cg-t1-kiln-hull"
+      ],
+      "cost": {
+        "volatiles": 97,
+        "silicates": 125,
+        "metals": 107,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 163,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cg_bulk_envelope_coupler_mk1",
+          "name": "Bulk-Conveyance Envelope Coupler"
+        }
+      ],
+      "desc": "Reinforced envelope couplers let slow ark hulls haul bulk cargo and tenders through long jumps with less drift."
+    },
+    {
+      "id": "cg-t1-cargo-vaults",
+      "name": "Cargo Vault Packing Trim",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-kiln-hull",
+        "cg-t1-slag-plating"
+      ],
+      "cost": {
+        "volatiles": 101,
+        "silicates": 130,
+        "metals": 111,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 154,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "command_capacity",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hangar_capacity",
+          "scope": "crucible_guild",
+          "value": 1.05
+        }
+      ],
+      "desc": "Bounded packing and vault-ledger refinement for bulk carriers and bay stores; no new hull capability."
+    },
+    {
+      "id": "cg-t2-gate",
+      "name": "Furnace-Monolith Ascendancy Gate",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cg-t1-gate",
+        "cg-t1-kiln-hull",
+        "cg-t1-comet-scoop-rig"
+      ],
+      "cost": {
+        "volatiles": 75,
+        "silicates": 90,
+        "metals": 80,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 170,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1.05,
+          "newK": 0.82
+        }
+      ],
+      "desc": "Class drydock cradles, laminated furnace armor and capital-scale X-lances come online under fire."
+    },
+    {
+      "id": "cg-t2-burn-through",
+      "name": "Burnthrough ECCM Overdrive",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t1-optical-array"
+      ],
+      "cost": {
+        "volatiles": 74,
+        "silicates": 90,
+        "metals": 84,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 161,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "eccm_burnthrough"
+        }
+      ],
+      "desc": "High-power burnthrough waveforms punch through enemy jamming and lock-fracture fields so furnace batteries keep their firing solution."
+    },
+    {
+      "id": "cg-t2-armor-laminate",
+      "name": "Laminated Furnace Armor Belts",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t1-slag-plating"
+      ],
+      "cost": {
+        "volatiles": 78,
+        "silicates": 95,
+        "metals": 88,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 167,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_laminated_furnace_armor_mk2",
+          "name": "Laminated Furnace Armor Belts"
+        }
+      ],
+      "desc": "Multi-layer slag-glass and ceramic armor belts absorb kinetic and shrapnel strikes; thermal and explosive hits still blister the laminate."
+    },
+    {
+      "id": "cg-t2-reactor-cascade",
+      "name": "Cascade Reactor Thermal Manifold",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t1-thermal-scrubbers"
+      ],
+      "cost": {
+        "volatiles": 82,
+        "silicates": 100,
+        "metals": 92,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 173,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "cg_cascade_reactor_manifold_mk2",
+          "name": "Cascade Reactor Thermal Manifold"
+        }
+      ],
+      "desc": "Cascade heat exchangers route reactor output through radiator walls, powering heavy lances and PD lattices while keeping galleries stable."
+    },
+    {
+      "id": "cg-t2-pd-lattice",
+      "name": "Layered PD & Flak Lattice",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t1-pd-baseline"
+      ],
+      "cost": {
+        "volatiles": 86,
+        "silicates": 105,
+        "metals": 96,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 179,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cg_layered_pd_flak_lattice_mk2",
+          "name": "Layered PD & Flak Lattice"
+        }
+      ],
+      "desc": "Second-generation point-defense and flak emplacements overlap fire arcs, intercepting ballistic shells, missiles and strike craft around capital hulls."
+    },
+    {
+      "id": "cg-t2-furnace-hull",
+      "name": "Furnace-Monolith Hull",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-armor-laminate",
+        "cg-t2-reactor-cascade"
+      ],
+      "cost": {
+        "volatiles": 90,
+        "silicates": 110,
+        "metals": 100,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 185,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-furnace-monolith"
+        }
+      ],
+      "desc": "Commission the Furnace-Monolith: a capital smelter with laminated slag-glass armor, kiln firing lane and PD lattice sockets."
+    },
+    {
+      "id": "cg-t2-vault-hull",
+      "name": "Vault-Tender Hull",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-armor-laminate",
+        "cg-t2-pd-lattice"
+      ],
+      "cost": {
+        "volatiles": 94,
+        "silicates": 115,
+        "metals": 104,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 191,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-vault-tender"
+        }
+      ],
+      "desc": "Commission the Vault-Tender: six moorage clamp cradles and a class-rated drydock cradle for holding a mobile industrial demesne together."
+    },
+    {
+      "id": "cg-t2-moorage-clamps",
+      "name": "Bespoke Moorage Clamp Array",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-pd-lattice",
+        "cg-t2-armor-laminate"
+      ],
+      "cost": {
+        "volatiles": 98,
+        "silicates": 120,
+        "metals": 108,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 197,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg-moorage-clamp-array",
+          "name": "Bespoke Moorage Clamp Array"
+        }
+      ],
+      "desc": "Heavy clamp cradles and umbilical rings grip mismatched hulls in interior moorage, enabling field repair and module transfer."
+    },
+    {
+      "id": "cg-t2-ore-furnaces",
+      "name": "Anchored Moonlet Ore Furnace",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-reactor-cascade",
+        "cg-t2-armor-laminate"
+      ],
+      "cost": {
+        "volatiles": 102,
+        "silicates": 125,
+        "metals": 112,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 203,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_moonlet_ore_furnace_mk2",
+          "name": "Anchored Moonlet Ore Furnace"
+        }
+      ],
+      "desc": "Anchored asteroid/moonlet resource-extraction building: clamps onto a rock, feeds crushers and smelters, and pours refined ingots into vault barges."
+    },
+    {
+      "id": "cg-t2-sensor-mast",
+      "name": "Foundry-Grade Lidar Mast",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-burn-through",
+        "cg-t1-optical-array"
+      ],
+      "cost": {
+        "volatiles": 106,
+        "silicates": 130,
+        "metals": 116,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 209,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "cg_foundry_lidar_mast_mk2",
+          "name": "Foundry-Grade Lidar Mast"
+        }
+      ],
+      "desc": "Armored U-class lidar mast and passive optical drums survive foundry heat and provide firing-grade bearings for spinal weapons."
+    },
+    {
+      "id": "cg-t2-furnace-lance",
+      "name": "Furnace X-Lance Spinal Cradle",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-furnace-hull",
+        "cg-t2-sensor-mast"
+      ],
+      "cost": {
+        "volatiles": 110,
+        "silicates": 135,
+        "metals": 120,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 215,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cg-furnace-monolith",
+          "variantName": "Furnace X-Lance Spinal Cradle",
+          "delta": {
+            "X": 1
+          }
+        }
+      ],
+      "desc": "Opens a hull-axis X-class spinal cradle forward of the kiln aperture, trading broadside utility for a capital-scale energetic lance."
+    },
+    {
+      "id": "cg-t2-drydock-refit",
+      "name": "Class Drydock Refit Cradle",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-vault-hull",
+        "cg-t2-moorage-clamps"
+      ],
+      "cost": {
+        "volatiles": 114,
+        "silicates": 140,
+        "metals": 124,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 221,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "class_drydock_refit"
+        }
+      ],
+      "desc": "Vault-Tender clamp arrays and internal gantries mature into a class-rated drydock capable of refitting heavy hulls in the field."
+    },
+    {
+      "id": "cg-t2-jump-coils",
+      "name": "Envelope Jump Coil Winder",
+      "tranche": 2,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-furnace-hull",
+        "cg-t2-reactor-cascade"
+      ],
+      "cost": {
+        "volatiles": 118,
+        "silicates": 145,
+        "metals": 128,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 227,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cg_jump_coil_winder_mk2",
+          "name": "Envelope Jump Coil Winder"
+        }
+      ],
+      "desc": "Heavy coil winders compress and stabilize capital jump envelopes so furnace-monoliths arrive intact at the terminus."
+    },
+    {
+      "id": "cg-t2-weapon-range",
+      "name": "Lance Bore-Sight Calibration",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-furnace-hull",
+        "cg-t2-burn-through"
+      ],
+      "cost": {
+        "volatiles": 122,
+        "silicates": 150,
+        "metals": 132,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 218,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "crucible_guild",
+          "value": 1.06
+        }
+      ],
+      "desc": "Narrow bore-sight and fire-control calibration for kiln lances; bounded logarithmic tuning."
+    },
+    {
+      "id": "cg-t2-hull-hp",
+      "name": "Vault Rib Reinforcement Trim",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-vault-hull",
+        "cg-t2-pd-lattice"
+      ],
+      "cost": {
+        "volatiles": 126,
+        "silicates": 155,
+        "metals": 136,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 224,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "crucible_guild",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded structural rib reinforcement for vault and furnace hulls; no new defense layer."
+    },
+    {
+      "id": "cg-t3-gate",
+      "name": "Grand Exchange Locks Gate",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cg-t2-gate",
+        "cg-t2-drydock-refit",
+        "cg-t2-jump-coils"
+      ],
+      "cost": {
+        "volatiles": 105,
+        "silicates": 125,
+        "metals": 115,
+        "heavies": 25,
+        "exotics": 2
+      },
+      "researchSeconds": 240,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "mining",
+          "newBase": 1.12,
+          "newK": 0.75
+        }
+      ],
+      "desc": "Sovereign exchange arks, deep-core mining, piggyback envelopes and beacon-seeded trade routes reshape Guild logistics."
+    },
+    {
+      "id": "cg-t3-deep-core",
+      "name": "Deep-Core Moonlet Mining",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t2-ore-furnaces"
+      ],
+      "cost": {
+        "volatiles": 104,
+        "silicates": 125,
+        "metals": 119,
+        "heavies": 27,
+        "exotics": 2
+      },
+      "researchSeconds": 231,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "deep_core_mining"
+        }
+      ],
+      "desc": "Deep-core drills and core-sampling rigs crack asteroid and moonlet interiors for heavies and exotic pockets."
+    },
+    {
+      "id": "cg-t3-piggyback",
+      "name": "Envelope Piggyback Locks",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t2-jump-coils"
+      ],
+      "cost": {
+        "volatiles": 108,
+        "silicates": 130,
+        "metals": 123,
+        "heavies": 29,
+        "exotics": 2
+      },
+      "researchSeconds": 237,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "jump_envelope_piggyback"
+        }
+      ],
+      "desc": "Envelope couplers and beacon locks let smaller contractor hulls ride a Vault-Tender or Exchange-Ark jump envelope."
+    },
+    {
+      "id": "cg-t3-armor",
+      "name": "Furnace-Laminate Reactive Armor",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t2-armor-laminate"
+      ],
+      "cost": {
+        "volatiles": 112,
+        "silicates": 135,
+        "metals": 127,
+        "heavies": 31,
+        "exotics": 2
+      },
+      "researchSeconds": 243,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_furnace_laminate_reactive_armor_mk3",
+          "name": "Furnace-Laminate Reactive Armor"
+        }
+      ],
+      "desc": "Reactive slag-ceramic armor cells detonate outward against kinetic and shrapnel impacts while shedding thermal loads through radiator channels."
+    },
+    {
+      "id": "cg-t3-beacon-network",
+      "name": "Exchange Beacon Network",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t2-sensor-mast"
+      ],
+      "cost": {
+        "volatiles": 116,
+        "silicates": 140,
+        "metals": 131,
+        "heavies": 33,
+        "exotics": 2
+      },
+      "researchSeconds": 249,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "nav_beacon_network"
+        }
+      ],
+      "desc": "Deployable trade beacons and sensor buoys seed sovereign exchange lanes with navigation, telemetry and toll anchors."
+    },
+    {
+      "id": "cg-t3-exchange-hull",
+      "name": "Grand Exchange-Ark",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-beacon-network",
+        "cg-t3-piggyback"
+      ],
+      "cost": {
+        "volatiles": 120,
+        "silicates": 145,
+        "metals": 135,
+        "heavies": 35,
+        "exotics": 2
+      },
+      "researchSeconds": 255,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-exchange-ark"
+        }
+      ],
+      "desc": "Commission the Grand Exchange-Ark: a city-sized trade ark with bespoke moorage gantries, vault decks and triple-shift foundries."
+    },
+    {
+      "id": "cg-t3-basilica-hull",
+      "name": "Basilica Furnace-Monolith",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-armor",
+        "cg-t3-deep-core"
+      ],
+      "cost": {
+        "volatiles": 124,
+        "silicates": 150,
+        "metals": 139,
+        "heavies": 37,
+        "exotics": 2
+      },
+      "researchSeconds": 261,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-basilica-monolith"
+        }
+      ],
+      "desc": "Commission the Basilica Furnace-Monolith: twin X-lance bastions and five L-class kiln batteries built around a vertical nave of crucibles."
+    },
+    {
+      "id": "cg-t3-reactor-subsystem",
+      "name": "Fusion Crucible Core",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-deep-core",
+        "cg-t3-armor"
+      ],
+      "cost": {
+        "volatiles": 128,
+        "silicates": 155,
+        "metals": 143,
+        "heavies": 39,
+        "exotics": 2
+      },
+      "researchSeconds": 267,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "cg-fusion-crucible-core",
+          "name": "Fusion Crucible Core"
+        }
+      ],
+      "desc": "Core-slot fusion crucible feeds capital lances, foundries and shield pumps from a single armored reactor nave."
+    },
+    {
+      "id": "cg-t3-ew-subsystem",
+      "name": "Spectral Decoy Foundry",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-beacon-network",
+        "cg-t3-armor"
+      ],
+      "cost": {
+        "volatiles": 132,
+        "silicates": 160,
+        "metals": 147,
+        "heavies": 41,
+        "exotics": 2
+      },
+      "researchSeconds": 273,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "cg-spectral-foundry",
+          "name": "Spectral Decoy Foundry"
+        }
+      ],
+      "desc": "U-class spectral decoy foundry manufactures false drive plumes, fake beacon traffic and jam-resistant ECCM chirps in the field."
+    },
+    {
+      "id": "cg-t3-mining",
+      "name": "Anchored Moonlet Heliostat Collector",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-deep-core",
+        "cg-t3-beacon-network"
+      ],
+      "cost": {
+        "volatiles": 136,
+        "silicates": 165,
+        "metals": 151,
+        "heavies": 43,
+        "exotics": 2
+      },
+      "researchSeconds": 279,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_moonlet_heliostat_collector_mk3",
+          "name": "Anchored Moonlet Heliostat Collector"
+        }
+      ],
+      "desc": "Anchored moonlet energy-collection building: a mirror array focuses stellar flux into boiler kettles, bottling power cells for smelters and jump gates."
+    },
+    {
+      "id": "cg-t3-basilica-broadside",
+      "name": "Basilica Broadside Kiln Cassettes",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-basilica-hull",
+        "cg-t3-reactor-subsystem"
+      ],
+      "cost": {
+        "volatiles": 140,
+        "silicates": 170,
+        "metals": 155,
+        "heavies": 45,
+        "exotics": 2
+      },
+      "researchSeconds": 285,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cg-basilica-monolith",
+          "variantName": "Basilica Broadside Kiln Cassettes",
+          "delta": {
+            "L": 1,
+            "X": 1
+          }
+        }
+      ],
+      "desc": "Bolts an extra L-class kiln cassette broadside and a second X-class spinal bastion onto the Basilica exterior hardpoints."
+    },
+    {
+      "id": "cg-t3-exchange-gantries",
+      "name": "Interior Bespoke Moorage Gantries",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-exchange-hull",
+        "cg-t3-ew-subsystem"
+      ],
+      "cost": {
+        "volatiles": 144,
+        "silicates": 175,
+        "metals": 159,
+        "heavies": 47,
+        "exotics": 2
+      },
+      "researchSeconds": 291,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cg-exchange-ark",
+          "variantName": "Interior Bespoke Moorage Gantries",
+          "delta": {
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Threads a U-class interior moorage gantry through the Exchange-Ark so mismatched contractor hulls can dock inside its armored envelope."
+    },
+    {
+      "id": "cg-t3-capital-construction",
+      "name": "Capital Keel Construction",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-exchange-hull",
+        "cg-t3-deep-core"
+      ],
+      "cost": {
+        "volatiles": 148,
+        "silicates": 180,
+        "metals": 163,
+        "heavies": 49,
+        "exotics": 2
+      },
+      "researchSeconds": 297,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "capital_construction"
+        }
+      ],
+      "desc": "Swarmed gantries and orbital slip cradles lay down capital keels from refined moonlet feedstock and Dyson-fed power."
+    },
+    {
+      "id": "cg-t3-jump",
+      "name": "Exchange Jump Locks Calibration",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-piggyback",
+        "cg-t3-exchange-hull"
+      ],
+      "cost": {
+        "volatiles": 152,
+        "silicates": 185,
+        "metals": 167,
+        "heavies": 51,
+        "exotics": 2
+      },
+      "researchSeconds": 288,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "jump_envelope",
+          "scope": "crucible_guild",
+          "value": 1.06
+        }
+      ],
+      "desc": "Narrow calibration of exchange jump locks and envelope couplers; bounded logarithmic tuning."
+    },
+    {
+      "id": "cg-t3-dps",
+      "name": "Kiln Battery Cycle Trim",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-basilica-hull",
+        "cg-t3-ew-subsystem"
+      ],
+      "cost": {
+        "volatiles": 156,
+        "silicates": 190,
+        "metals": 171,
+        "heavies": 53,
+        "exotics": 2
+      },
+      "researchSeconds": 294,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "crucible_guild",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded kiln-crucible cycling refinement for broadside batteries; no new weapon effect."
+    },
+    {
+      "id": "cg-t4-gate",
+      "name": "Solar-Scale Smelters Gate",
+      "tranche": 4,
+      "branch": "propulsion",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cg-t3-gate",
+        "cg-t3-capital-construction",
+        "cg-t3-piggyback"
+      ],
+      "cost": {
+        "volatiles": 155,
+        "silicates": 180,
+        "metals": 175,
+        "heavies": 50,
+        "exotics": 8
+      },
+      "researchSeconds": 310,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1.2,
+          "newK": 0.68
+        }
+      ],
+      "desc": "Leviathan harvesters, exotic salvage, bespoke hull refits and gravitic keels bring solar-scale industrial power online."
+    },
+    {
+      "id": "cg-t4-exotic-salvage",
+      "name": "Exotic Wreckage Salvage",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t3-deep-core"
+      ],
+      "cost": {
+        "volatiles": 154,
+        "silicates": 180,
+        "metals": 179,
+        "heavies": 52,
+        "exotics": 8
+      },
+      "researchSeconds": 301,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "exotic_salvage"
+        }
+      ],
+      "desc": "Furnace crews crack dead-void wrecks and exotic-bearing moonlet seams for rare isotopes, alien alloys and research clues."
+    },
+    {
+      "id": "cg-t4-active-lidar",
+      "name": "Active Lidar Ping",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t3-beacon-network"
+      ],
+      "cost": {
+        "volatiles": 158,
+        "silicates": 185,
+        "metals": 183,
+        "heavies": 54,
+        "exotics": 8
+      },
+      "researchSeconds": 307,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "active_lidar_ping"
+        }
+      ],
+      "desc": "High-power active lidar sweeps map dust-shrouded debris fields and resolve cloaked contacts, at the cost of a loud return pulse."
+    },
+    {
+      "id": "cg-t4-armor",
+      "name": "Furnace-Laminate Shield & Armor",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t3-armor"
+      ],
+      "cost": {
+        "volatiles": 162,
+        "silicates": 190,
+        "metals": 187,
+        "heavies": 56,
+        "exotics": 8
+      },
+      "researchSeconds": 313,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_furnace_shield_armor_crucible_mk4",
+          "name": "Furnace-Laminate Shield & Armor"
+        }
+      ],
+      "desc": "Layers reactive armor over a furnace-pumped shield envelope: armor blunts kinetic and shrapnel, shields absorb energetic fire, while shock collapses the field."
+    },
+    {
+      "id": "cg-t4-reactor-subsystem",
+      "name": "Helium-3 Pinch Annulus",
+      "tranche": 4,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t3-reactor-subsystem"
+      ],
+      "cost": {
+        "volatiles": 166,
+        "silicates": 195,
+        "metals": 191,
+        "heavies": 58,
+        "exotics": 9
+      },
+      "researchSeconds": 319,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "cg-he3-pinch-annulus",
+          "name": "Helium-3 Pinch Annulus"
+        }
+      ],
+      "desc": "A helium-3 pinch annulus core-slot reactor delivers capital-grade output for gravitic keels, X-lances and orbital dockyard tugs."
+    },
+    {
+      "id": "cg-t4-leviathan-hull",
+      "name": "Kiln-Harvester Leviathan",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-exotic-salvage",
+        "cg-t4-reactor-subsystem"
+      ],
+      "cost": {
+        "volatiles": 170,
+        "silicates": 200,
+        "metals": 195,
+        "heavies": 60,
+        "exotics": 9
+      },
+      "researchSeconds": 325,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-kiln-leviathan"
+        }
+      ],
+      "desc": "Commission the Kiln-Harvester Leviathan: a kilometre-long intake spine wrapped around a capital smelter with bespoke moorage clamps for crawlers and drones."
+    },
+    {
+      "id": "cg-t4-drive-subsystem",
+      "name": "Gravitic Keel Drive",
+      "tranche": 4,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-reactor-subsystem",
+        "cg-t4-armor"
+      ],
+      "cost": {
+        "volatiles": 174,
+        "silicates": 205,
+        "metals": 199,
+        "heavies": 62,
+        "exotics": 9
+      },
+      "researchSeconds": 331,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cg-gravitic-keel",
+          "name": "Gravitic Keel Drive"
+        }
+      ],
+      "desc": "Gravitic keel plates push monumental hulls without vast propellant plumes, improving capital maneuver and jump alignment."
+    },
+    {
+      "id": "cg-t4-weapon-subsystem",
+      "name": "Magma-Spool X-Lance",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-reactor-subsystem",
+        "cg-t4-active-lidar"
+      ],
+      "cost": {
+        "volatiles": 178,
+        "silicates": 210,
+        "metals": 203,
+        "heavies": 64,
+        "exotics": 9
+      },
+      "researchSeconds": 337,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cg-magma-spool-lance",
+          "name": "Magma-Spool X-Lance"
+        }
+      ],
+      "desc": "X-class spinal magma-spool lance hurls a molten slug along the hull axis; requires alignment and delivers explosive and heat effects on impact."
+    },
+    {
+      "id": "cg-t4-hull-hp",
+      "name": "Crucible Orbital Dockyard",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-exotic-salvage",
+        "cg-t4-reactor-subsystem"
+      ],
+      "cost": {
+        "volatiles": 182,
+        "silicates": 215,
+        "metals": 207,
+        "heavies": 66,
+        "exotics": 10
+      },
+      "researchSeconds": 343,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_orbital_dockyard_crucible_mk4",
+          "name": "Crucible Orbital Dockyard"
+        }
+      ],
+      "desc": "Orbital Dockyard superstructure: a free-space or asteroid-anchored construction complex with capital/titan slip cradles, foundry bays and shield-grid power trunks."
+    },
+    {
+      "id": "cg-t4-mining",
+      "name": "Dyson Crucible Heliostat Array",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-reactor-subsystem",
+        "cg-t4-armor"
+      ],
+      "cost": {
+        "volatiles": 186,
+        "silicates": 220,
+        "metals": 211,
+        "heavies": 68,
+        "exotics": 10
+      },
+      "researchSeconds": 349,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_dyson_crucible_heliostat_mk4",
+          "name": "Dyson Crucible Heliostat Array"
+        }
+      ],
+      "desc": "Dyson-style stellar energy array superstructure: concentric heliostat rings focus starlight into crucible boilers, powering dockyards, gates and exotic smelters."
+    },
+    {
+      "id": "cg-t4-leviathan-maw",
+      "name": "Leviathan Wide-Maw & Interior Crusher Bays",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-leviathan-hull",
+        "cg-t4-weapon-subsystem"
+      ],
+      "cost": {
+        "volatiles": 190,
+        "silicates": 225,
+        "metals": 215,
+        "heavies": 70,
+        "exotics": 10
+      },
+      "researchSeconds": 355,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cg-kiln-leviathan",
+          "variantName": "Leviathan Wide-Maw & Interior Crusher Bays",
+          "delta": {
+            "S": 2,
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Expands the Leviathan intake maw and carves an interior crusher bay and exterior utility hardpoint for harvest drones."
+    },
+    {
+      "id": "cg-t4-bespoke-refit",
+      "name": "Bespoke Leviathan Refit",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-leviathan-hull",
+        "cg-t4-hull-hp"
+      ],
+      "cost": {
+        "volatiles": 194,
+        "silicates": 230,
+        "metals": 219,
+        "heavies": 72,
+        "exotics": 10
+      },
+      "researchSeconds": 361,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "bespoke_hull_refit"
+        }
+      ],
+      "desc": "Orbital Dockyard and Leviathan gantries tailor internal bays, mounts and armor for a captain-specific capital loadout."
+    },
+    {
+      "id": "cg-t4-jump-envelope",
+      "name": "Leviathan Envelope Tuning",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-drive-subsystem",
+        "cg-t4-hull-hp"
+      ],
+      "cost": {
+        "volatiles": 198,
+        "silicates": 235,
+        "metals": 223,
+        "heavies": 74,
+        "exotics": 11
+      },
+      "researchSeconds": 352,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_envelope",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "crucible_guild",
+          "value": 1.05
+        }
+      ],
+      "desc": "Bounded gravitic-keel and envelope coupling calibration for capital transits."
+    },
+    {
+      "id": "cg-t4-range",
+      "name": "X-Lance Bore Calibration",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-weapon-subsystem",
+        "cg-t4-active-lidar"
+      ],
+      "cost": {
+        "volatiles": 202,
+        "silicates": 240,
+        "metals": 227,
+        "heavies": 76,
+        "exotics": 11
+      },
+      "researchSeconds": 358,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "crucible_guild",
+          "value": 1.06
+        }
+      ],
+      "desc": "Narrow fire-control and bore-sight refinement for X-class lances; bounded tuning."
+    },
+    {
+      "id": "cg-t4-command",
+      "name": "Dockyard Command Choir Trim",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-hull-hp",
+        "cg-t4-armor"
+      ],
+      "cost": {
+        "volatiles": 206,
+        "silicates": 245,
+        "metals": 231,
+        "heavies": 78,
+        "exotics": 11
+      },
+      "researchSeconds": 364,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "command_capacity",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hangar_capacity",
+          "scope": "crucible_guild",
+          "value": 1.05
+        }
+      ],
+      "desc": "Bounded command-choir and bay scheduling refinement for dockyard fleets."
+    },
+    {
+      "id": "cg-t5-gate",
+      "name": "Crucible Eternal Gate",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "cg-t4-gate",
+        "cg-t4-bespoke-refit",
+        "cg-t4-exotic-salvage"
+      ],
+      "cost": {
+        "volatiles": 215,
+        "silicates": 245,
+        "metals": 250,
+        "heavies": 85,
+        "exotics": 18
+      },
+      "researchSeconds": 380,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.3,
+          "newK": 0.6
+        }
+      ],
+      "desc": "Vault-Citadels and the Eternal Crucible Ark: wormhole gates, alien integration and self-sustaining titan fleets."
+    },
+    {
+      "id": "cg-t5-citadel-hull",
+      "name": "Vault-Citadel Hull",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t4-bespoke-refit",
+        "cg-t4-hull-hp"
+      ],
+      "cost": {
+        "volatiles": 214,
+        "silicates": 245,
+        "metals": 254,
+        "heavies": 87,
+        "exotics": 18
+      },
+      "researchSeconds": 371,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-vault-citadel"
+        }
+      ],
+      "desc": "Commission the Vault-Citadel: a titan orbital fortress with sixteen interior berths, bespoke moorage lattice and layered PD rings."
+    },
+    {
+      "id": "cg-t5-wormhole",
+      "name": "Eternal Wormhole Gate",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t4-drive-subsystem",
+        "cg-t4-jump-envelope"
+      ],
+      "cost": {
+        "volatiles": 218,
+        "silicates": 250,
+        "metals": 258,
+        "heavies": 89,
+        "exotics": 18
+      },
+      "researchSeconds": 377,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "wormhole_gate_construction"
+        }
+      ],
+      "desc": "Construct a permanent wormhole gate powered by Dyson heliostat arrays and anchored to a moonlet or stellar-orbit frame."
+    },
+    {
+      "id": "cg-t5-eternal-armor",
+      "name": "Eternal Slag-Glass Armor Trim",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t4-armor"
+      ],
+      "cost": {
+        "volatiles": 222,
+        "silicates": 255,
+        "metals": 262,
+        "heavies": 91,
+        "exotics": 18
+      },
+      "researchSeconds": 368,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "crucible_guild",
+          "value": 1.05
+        }
+      ],
+      "desc": "Bounded trim of slag-glass laminate and structural belts for titan hulls."
+    },
+    {
+      "id": "cg-t5-eternal-hull",
+      "name": "Eternal Crucible Mega-Extractor",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t4-mining",
+        "cg-t4-exotic-salvage"
+      ],
+      "cost": {
+        "volatiles": 226,
+        "silicates": 260,
+        "metals": 266,
+        "heavies": 93,
+        "exotics": 19
+      },
+      "researchSeconds": 389,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "cg_eternal_mega_extractor_mk5",
+          "name": "Eternal Crucible Mega-Extractor"
+        }
+      ],
+      "desc": "Mega-extractor superstructure: a moonlet-anchored planetary crusher and exotic smelter fed by Dyson heliostats, pouring titan keels continuously."
+    },
+    {
+      "id": "cg-t5-ark-hull",
+      "name": "The Crucible Monolith Ark",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-citadel-hull",
+        "cg-t4-leviathan-hull"
+      ],
+      "cost": {
+        "volatiles": 230,
+        "silicates": 265,
+        "metals": 270,
+        "heavies": 95,
+        "exotics": 19
+      },
+      "researchSeconds": 395,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cg-crucible-monolith-ark"
+        }
+      ],
+      "desc": "Commission The Crucible Monolith: a titan ark carrying its own drydock, refinery, vaults, furnace clergy and PD lattice in one jump envelope."
+    },
+    {
+      "id": "cg-t5-alien-integration",
+      "name": "Alien Integration Under Crucible",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-wormhole",
+        "cg-t5-eternal-hull"
+      ],
+      "cost": {
+        "volatiles": 234,
+        "silicates": 270,
+        "metals": 274,
+        "heavies": 97,
+        "exotics": 19
+      },
+      "researchSeconds": 401,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "alien_tech_integration"
+        }
+      ],
+      "desc": "Contained forge-altars integrate alien reactors, fields and alloys into Guild hulls and superstructures without stalling the foundry cycle."
+    },
+    {
+      "id": "cg-t5-reactor-subsystem",
+      "name": "Zero-Point Crucible",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-eternal-hull",
+        "cg-t5-eternal-armor"
+      ],
+      "cost": {
+        "volatiles": 238,
+        "silicates": 275,
+        "metals": 278,
+        "heavies": 99,
+        "exotics": 19
+      },
+      "researchSeconds": 407,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "cg-zero-point-crucible",
+          "name": "Zero-Point Crucible"
+        }
+      ],
+      "desc": "Core-slot zero-point crucible powers titan shields, Dyson links and spinal batteries from a contained vacuum-energy hearth."
+    },
+    {
+      "id": "cg-t5-weapon-subsystem",
+      "name": "Apocalypse Kiln Battery",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-eternal-armor",
+        "cg-t5-citadel-hull"
+      ],
+      "cost": {
+        "volatiles": 242,
+        "silicates": 280,
+        "metals": 282,
+        "heavies": 101,
+        "exotics": 20
+      },
+      "researchSeconds": 413,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "cg-apocalypse-kiln-battery",
+          "name": "Apocalypse Kiln Battery"
+        }
+      ],
+      "desc": "XL-class spinal kiln battery fires superheated slag-glass shells with explosive and heat effects; hull alignment is mandatory."
+    },
+    {
+      "id": "cg-t5-ew-subsystem",
+      "name": "Omniscient Choir Array",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-wormhole",
+        "cg-t5-citadel-hull"
+      ],
+      "cost": {
+        "volatiles": 246,
+        "silicates": 285,
+        "metals": 286,
+        "heavies": 103,
+        "exotics": 20
+      },
+      "researchSeconds": 419,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "cg-omniscient-choir",
+          "name": "Omniscient Choir Array"
+        }
+      ],
+      "desc": "Distributed U-class sensor and ECCM choir fuses fleet telemetry, burns through enemy jamming and coordinates titan spinal fire."
+    },
+    {
+      "id": "cg-t5-ark-hardpoints",
+      "name": "Ark Twin-Spine Kiln Hardpoints",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-ark-hull",
+        "cg-t5-weapon-subsystem"
+      ],
+      "cost": {
+        "volatiles": 250,
+        "silicates": 290,
+        "metals": 290,
+        "heavies": 105,
+        "exotics": 20
+      },
+      "researchSeconds": 425,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cg-crucible-monolith-ark",
+          "variantName": "Ark Twin-Spine Kiln Hardpoints",
+          "delta": {
+            "X": 2,
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Fits two additional hull-axis X-class spinal hardpoints and an L-class broadside cassette along the Ark spine."
+    },
+    {
+      "id": "cg-t5-citadel-hardpoints",
+      "name": "Citadel Interior Moorage & Shield Hardpoints",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-alien-integration",
+        "cg-t5-citadel-hull"
+      ],
+      "cost": {
+        "volatiles": 254,
+        "silicates": 295,
+        "metals": 294,
+        "heavies": 107,
+        "exotics": 20
+      },
+      "researchSeconds": 431,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cg-vault-citadel",
+          "variantName": "Citadel Interior Moorage & Shield Hardpoints",
+          "delta": {
+            "U": 1,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Adds a U-class interior moorage/shield hardpoint and an M-class defensive battery to the Vault-Citadel citadel lattice."
+    },
+    {
+      "id": "cg-t5-drive-subsystem",
+      "name": "Envelope Folding Keel",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-reactor-subsystem",
+        "cg-t5-ark-hull"
+      ],
+      "cost": {
+        "volatiles": 258,
+        "silicates": 300,
+        "metals": 298,
+        "heavies": 109,
+        "exotics": 21
+      },
+      "researchSeconds": 437,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "cg-envelope-folding-keel",
+          "name": "Envelope Folding Keel"
+        }
+      ],
+      "desc": "Envelope-folding keel compresses titan jump envelopes so monumental arks can fold long routes without shedding escort or dockyard mass."
+    },
+    {
+      "id": "cg-t5-jump",
+      "name": "Eternal Envelope Fold Trim",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-wormhole",
+        "cg-t5-alien-integration"
+      ],
+      "cost": {
+        "volatiles": 262,
+        "silicates": 305,
+        "metals": 302,
+        "heavies": 111,
+        "exotics": 21
+      },
+      "researchSeconds": 428,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_envelope",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "crucible_guild",
+          "value": 1.05
+        }
+      ],
+      "desc": "Bounded fold-keel and wormhole alignment trimming; no new strategic capability."
+    },
+    {
+      "id": "cg-t5-command",
+      "name": "Titan Fleet Command Trim",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "multiplier",
+      "prereqs": [
+        "cg-t5-gate",
+        "cg-t5-ark-hull",
+        "cg-t5-eternal-armor"
+      ],
+      "cost": {
+        "volatiles": 266,
+        "silicates": 310,
+        "metals": 306,
+        "heavies": 113,
+        "exotics": 21
+      },
+      "researchSeconds": 434,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "command_capacity",
+          "scope": "crucible_guild",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hangar_capacity",
+          "scope": "crucible_guild",
+          "value": 1.05
+        }
+      ],
+      "desc": "Bounded command-choir and bay management tuning for titan-led fleets."
+    }
+  ]
+}

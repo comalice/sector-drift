@@ -1,0 +1,2467 @@
+{
+  "speciesId": "weld-clans",
+  "speciesName": "The Rust-Belt Weld-Clans",
+  "epithet": "Bolted Spines & Salvaged Firepower",
+  "accentColor": "#e87848",
+  "doctrineSummary": "The Weld-Clans do not build pristine warships; they bolt fleets together out of whatever the belt will surrender. Their shipyards are drifting scaffolds, their armor is layered scrap and cast-off furnace plate, and their weapons are salvaged guns clamped onto improvised hardpoint cages. They fight as modular scavenger fleets: utility tugs haul derelicts and volatile ices, bare spine-frames carry interchangeable bolt-on modules, gun-barges and salvage-claw cutters close in with absurd jury-rigged batteries, and refinery and drydock hulks turn the battlefield itself into a supply line. Every hull is a work in progress, and every skipper expects to rebuild it around the next wreck.",
+  "taxonomyNotes": "Weld-Clan hull taxonomy rejects the clean frigate-and-cruiser ladder of settled navies. Utility Tugs are short-range haulers and volatile skimmers; Bare Spine-Frames are open truss keels that carry bolted modular payloads; Bolted Gun-Barges are freighters slabbed with armor and gun cages; Salvage-Claw Cutters mount hydraulic jaws and shear arms for stripping both derelicts and live targets; Slag-Refinery Hulks carry smelters and ore silos into the belt; Field-Welder Drydocks are mobile gantry ships that refit squadrons on site; and Scrapyard-Moorage Hulks are titanic drifting yards that serve as flagship, shipyard, and capital. Hardpoint variant refits are the central design language: standardized bolt-on cages let a clan swap weapon fits, salvage rigs, and armor kits between hulls without a drydock.",
+  "hulls": [
+    {
+      "id": "scab-tug",
+      "name": "Scab-Class Utility Tug",
+      "speciesTaxon": "Utility Tug",
+      "massScale": "light",
+      "roleTags": [
+        "scout",
+        "harvester"
+      ],
+      "dockClass": "light",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 180,
+      "commandWeight": 4,
+      "hardpoints": {
+        "S": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "The cheapest pressurized box that can still answer a throttle. A patchwork utility tug welded together from cargo-pod scrap, tramp-freighter ribs, and whatever thruster bells a yard boss could haggle loose. Its single virtue is that it exists in enormous numbers and can be rebuilt by a one-eyed welder with a hand torch."
+    },
+    {
+      "id": "rib-spine",
+      "name": "Rib-Class Bare Spine-Frame",
+      "speciesTaxon": "Bare Spine-Frame",
+      "massScale": "light",
+      "roleTags": [
+        "combat",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 220,
+      "commandWeight": 6,
+      "hardpoints": {
+        "S": 1,
+        "M": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "A naked keel-truss with engines bolted to one end and a cockpit pod clamped to the other. No armor skin, no pretension, no comfort. Every plate, tank, and gun mount is an aftermarket scab added by its skipper, which makes the Rib the purest expression of Weld-Clan doctrine: a working spine that carries whatever hardware the scrapyard provides."
+    },
+    {
+      "id": "mule-tug",
+      "name": "Mule-Block Utility Tug",
+      "speciesTaxon": "Utility Tug",
+      "massScale": "light",
+      "roleTags": [
+        "harvester",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 3,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 260,
+      "commandWeight": 8,
+      "hardpoints": {
+        "S": 3
+      },
+      "unlockedByTechId": "t1_mule_tug_unlock",
+      "desc": "A doubled-up Scab tug with a bolted-on ore hopper, a magnetic salvage clamp, and a spare reactor strapped to the dorsal truss. Slow, ugly, and built to drag derelicts home through the belt. Its crew brags that a Mule can lose half its hull and still deliver its tow."
+    },
+    {
+      "id": "keel-spine",
+      "name": "Keelback Bare Spine-Frame",
+      "speciesTaxon": "Bare Spine-Frame",
+      "massScale": "medium",
+      "roleTags": [
+        "combat",
+        "artillery"
+      ],
+      "dockClass": "medium",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 340,
+      "commandWeight": 12,
+      "hardpoints": {
+        "S": 2,
+        "M": 2
+      },
+      "unlockedByTechId": "t1_keel_spine_unlock",
+      "desc": "A heavier spine-frame with twin reactor saddles and broad open trusses for bolted weapon pods. Clan shipwrights favor it because every module bolts to the same standardized gantry rail, letting a crew strip a wrecked Keelback and re-arm a fresh one in a single shift."
+    },
+    {
+      "id": "claw-cutter",
+      "name": "Claw-Class Salvage-Claw Cutter",
+      "speciesTaxon": "Salvage-Claw Cutter",
+      "massScale": "light",
+      "roleTags": [
+        "harvester",
+        "combat"
+      ],
+      "dockClass": "light",
+      "baySlots": 1,
+      "maxDockClass": "micro",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 240,
+      "commandWeight": 7,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t1_claw_cutter_unlock",
+      "desc": "A short-range cutter built around a pair of hydraulic salvage jaws and cutting torches. It carves hull plates from dead ships and can just as easily peel the armor off a living one. The Claw is the Weld-Clans' first true warship in practice: a workboat with teeth."
+    },
+    {
+      "id": "bolted-barge",
+      "name": "Bolted-Class Gun-Barge",
+      "speciesTaxon": "Bolted Gun-Barge",
+      "massScale": "medium",
+      "roleTags": [
+        "combat",
+        "artillery"
+      ],
+      "dockClass": "medium",
+      "baySlots": 1,
+      "maxDockClass": "light",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 300,
+      "commandWeight": 16,
+      "hardpoints": {
+        "S": 2,
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "t2_bolted_barge_unlock",
+      "desc": "A slab-sided gun platform grown from a salvaged bulk freighter and a forest of bolted-on gun cages. The barge is built around its broadside, with welded blast shields and exposed ammunition feeds that terrify safety inspectors and enemy boarding parties alike."
+    },
+    {
+      "id": "torch-tug",
+      "name": "Torch-Class Utility Tug",
+      "speciesTaxon": "Utility Tug",
+      "massScale": "medium",
+      "roleTags": [
+        "harvester",
+        "scout"
+      ],
+      "dockClass": "medium",
+      "baySlots": 3,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 360,
+      "commandWeight": 10,
+      "hardpoints": {
+        "S": 4
+      },
+      "unlockedByTechId": "t2_torch_tug_unlock",
+      "desc": "A tug built for the long burn: oversized slag-torch drives, radiator fins scavenged from a wrecked liner, and a reinforced tow yoke. Torch crews run volatile skimming routes and derelict recovery missions far beyond the scrapyard moorings, often for months at a time."
+    },
+    {
+      "id": "ripper-cutter",
+      "name": "Ripper-Class Salvage-Claw Cutter",
+      "speciesTaxon": "Salvage-Claw Cutter",
+      "massScale": "medium",
+      "roleTags": [
+        "harvester",
+        "combat"
+      ],
+      "dockClass": "medium",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 320,
+      "commandWeight": 13,
+      "hardpoints": {
+        "S": 3,
+        "M": 2
+      },
+      "unlockedByTechId": "t3_ripper_cutter_unlock",
+      "desc": "The Claw's meaner cousin: a medium cutter with three hydraulic shear arms, reinforced prow rams, and enough hardpoint rail space to bolt on a mixed battery of scrap guns. Ripper crews specialize in taking apart fortified derelicts and lightly defended convoy stragglers."
+    },
+    {
+      "id": "slag-hulk",
+      "name": "Slag-Class Refinery Hulk",
+      "speciesTaxon": "Slag-Refinery Hulk",
+      "massScale": "heavy",
+      "roleTags": [
+        "refinery",
+        "harvester"
+      ],
+      "dockClass": "medium",
+      "baySlots": 4,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 410,
+      "commandWeight": 24,
+      "hardpoints": {
+        "S": 3,
+        "M": 1
+      },
+      "unlockedByTechId": "t3_slag_hull_unlock",
+      "desc": "A mobile smelting works built into the gutted hull of an ore carrier. Its induction furnaces, slag centrifuges, and ore silos let a clan fleet refine what it scraps in the field rather than hauling raw rock home. The hulk is slow and lightly armed, but its cargo of processed metal is worth a small flotilla."
+    },
+    {
+      "id": "field-welder",
+      "name": "Field-Welder Class Drydock",
+      "speciesTaxon": "Field-Welder Drydock",
+      "massScale": "heavy",
+      "roleTags": [
+        "drydock",
+        "refinery"
+      ],
+      "dockClass": "medium",
+      "baySlots": 6,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 460,
+      "commandWeight": 30,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t4_field_welder_unlock",
+      "desc": "A skeletal gantry ship with folding welding arms, mobile slip cradles, and a foundry deck for casting armor patches on site. The Field-Welder turns any quiet rock into a forward refit yard, letting Weld-Clan squadrons rebuild hulls and swap hardpoint kits between battles."
+    },
+    {
+      "id": "cinder-refinery",
+      "name": "Cinder-Class Refinery Hulk",
+      "speciesTaxon": "Slag-Refinery Hulk",
+      "massScale": "capital",
+      "roleTags": [
+        "refinery",
+        "harvester"
+      ],
+      "dockClass": "medium",
+      "baySlots": 4,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 520,
+      "commandWeight": 42,
+      "hardpoints": {
+        "S": 4,
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "t4_cinder_refinery_unlock",
+      "desc": "A capital-scale refinery hulk wrapped around a captured exotic-matter furnace. Cinder hulls crack heavy ores and strip salvage down to rare isotopes, venting glowing slag plumes that paint their flanks orange. They are the industrial heart of any serious Weld-Clan expedition."
+    },
+    {
+      "id": "scrapyard-moorage",
+      "name": "Scrapyard-Moorage Class Hulk",
+      "speciesTaxon": "Scrapyard-Moorage Hulk",
+      "massScale": "titan",
+      "roleTags": [
+        "moorage",
+        "drydock",
+        "flagship"
+      ],
+      "dockClass": "medium",
+      "baySlots": 8,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 600,
+      "commandWeight": 70,
+      "hardpoints": {
+        "S": 4,
+        "M": 3,
+        "L": 2,
+        "X": 1
+      },
+      "unlockedByTechId": "t5_scrapyard_moorage_unlock",
+      "desc": "A drifting city of scaffolds, cranes, and bolted-on habitat blocks around the spine of a dead superfreighter. The Scrapyard-Moorage is at once flagship, shipyard, salvage market, and clan capital. Fleets gather in its shadow to refit, trade, and launch raids under a haze of welding sparks."
+    }
+  ],
+  "tranches": [
+    {
+      "index": 1,
+      "name": "Scrap-Pit Foundations",
+      "theme": "Bolting together the first utility tugs, bare spine-frames, and salvage cutters from belt scrap.",
+      "logReset": {
+        "baseMultiplier": 1.18,
+        "logK": 0.82
+      }
+    },
+    {
+      "index": 2,
+      "name": "Bolt-On Armadas",
+      "theme": "Standardized hardpoint cages, welded gun-barges, and overclocked torch tugs turn workboats into a fighting fleet.",
+      "logReset": {
+        "baseMultiplier": 1.24,
+        "logK": 0.78
+      }
+    },
+    {
+      "index": 3,
+      "name": "Slag Lines & Deep Scrapping",
+      "theme": "Field smelting, deep-core mining, and heavy salvage cutters feed the clan war machine with refined metal.",
+      "logReset": {
+        "baseMultiplier": 1.3,
+        "logK": 0.74
+      }
+    },
+    {
+      "index": 4,
+      "name": "Welder Fleets & Exotic Refit",
+      "theme": "Mobile drydocks, bespoke hull refits, and exotic salvage furnaces let clans rebuild fleets in the deep dark.",
+      "logReset": {
+        "baseMultiplier": 1.36,
+        "logK": 0.7
+      }
+    },
+    {
+      "index": 5,
+      "name": "Moorage Empires & Scrapyard Thrones",
+      "theme": "Titanic moorage hulks, wormhole gates, and alien-tech integration crown the scrapyard empire.",
+      "logReset": {
+        "baseMultiplier": 1.42,
+        "logK": 0.66
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t1_armor_gate",
+      "name": "Scrap-Pit Foundations Charter",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 50,
+        "silicates": 65,
+        "metals": 55,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 100,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1.18,
+          "newK": 0.82
+        }
+      ],
+      "desc": "Establish the scrap-pit baseline: bolt together utility tugs, bare spine-frames and salvage cutters from belt scrap."
+    },
+    {
+      "id": "t1_scab_plating",
+      "name": "Scab-Patch Layered Armor",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_armor_gate"
+      ],
+      "cost": {
+        "volatiles": 49,
+        "silicates": 65,
+        "metals": 59,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 91,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_scab_patch_armor_mk1",
+          "name": "Scab-Patch Layered Armor"
+        }
+      ],
+      "desc": "Overlapping scrap plates tack-welded over structural ribs spread kinetic and shrapnel impacts across the hull; thermal fire still cuts through."
+    },
+    {
+      "id": "t1_salvage_magnet",
+      "name": "Scrap-Pit Magnetic Clamp",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_armor_gate"
+      ],
+      "cost": {
+        "volatiles": 53,
+        "silicates": 70,
+        "metals": 63,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 97,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "t1_mag_clamp",
+          "name": "Scrap-Pit Magnetic Clamp"
+        }
+      ],
+      "desc": "U-class magnetic clamp grabs wrecks, ore chunks and volatile ice blocks for towing home or feeding the cutter jaws."
+    },
+    {
+      "id": "t1_patch_optics",
+      "name": "Patchwork Optical Sensor Cluster",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_armor_gate"
+      ],
+      "cost": {
+        "volatiles": 57,
+        "silicates": 75,
+        "metals": 67,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 103,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "weld_patchwork_optical_cluster_mk1",
+          "name": "Patchwork Optical Sensor Cluster"
+        }
+      ],
+      "desc": "Salvaged lenses and mismatched sensors wired into a working passive optical cluster for spotting derelicts and rock silhouettes."
+    },
+    {
+      "id": "t1_burn_barrels",
+      "name": "Burn-Barrel Torch Drive",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_armor_gate"
+      ],
+      "cost": {
+        "volatiles": 61,
+        "silicates": 80,
+        "metals": 71,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 109,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "weld_burn_barrel_torch_mk1",
+          "name": "Burn-Barrel Torch Drive"
+        }
+      ],
+      "desc": "Cut-down thruster bells and overpressure fuel barrels give tugs a crude but reliable torch drive."
+    },
+    {
+      "id": "t1_rivet_racks",
+      "name": "Rivet-Bank Exterior Hardpoint Cage",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_scab_plating"
+      ],
+      "cost": {
+        "volatiles": 65,
+        "silicates": 85,
+        "metals": 75,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 115,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_rivet_rib_hardpoint_cage_mk1",
+          "name": "Rivet-Bank Exterior Hardpoint Cage"
+        }
+      ],
+      "desc": "Open external hardpoint cages and rivet-bank ribs let crews bolt standardized gun pods, salvage arms and armor kits onto any truss."
+    },
+    {
+      "id": "t1_ash_thrusters",
+      "name": "Ash-Thruster Vector Trim",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_burn_barrels"
+      ],
+      "cost": {
+        "volatiles": 69,
+        "silicates": 90,
+        "metals": 79,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 106,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "accel",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded calibration of ash-thruster injector timing for slightly quicker throttle response."
+    },
+    {
+      "id": "t1_hood_welding",
+      "name": "Hood-Welded Armor Cowl",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_scab_plating",
+        "t1_patch_optics"
+      ],
+      "cost": {
+        "volatiles": 73,
+        "silicates": 95,
+        "metals": 83,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 127,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "scab-tug",
+          "variantName": "Hood-Welded Armor Cowl",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Welds a sloped scrap cowl across the tug bow and adds an exterior S-class hardpoint for a rivet gun or cutter torch."
+    },
+    {
+      "id": "t1_rivet_gun",
+      "name": "Rivet-Spitting Autocannon",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_salvage_magnet",
+        "t1_burn_barrels"
+      ],
+      "cost": {
+        "volatiles": 77,
+        "silicates": 100,
+        "metals": 87,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 133,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "t1_rivet_autocannon",
+          "name": "Rivet-Spitting Autocannon"
+        }
+      ],
+      "desc": "S-class exterior ballistic autocannon sprays salvaged rivets and scrap shrapnel to strip armor and suppress light targets."
+    },
+    {
+      "id": "t1_slag_skim_cap",
+      "name": "Slag-Skim Volatile Intake",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_salvage_magnet"
+      ],
+      "cost": {
+        "volatiles": 81,
+        "silicates": 105,
+        "metals": 91,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 139,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "volatiles_skimming"
+        }
+      ],
+      "desc": "Crude intake scoops and slush tanks let utility tugs skim volatile ices from comet tails and gas-giant rims."
+    },
+    {
+      "id": "t1_mule_tug_unlock",
+      "name": "Mule-Block Utility Tug",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_rivet_racks",
+        "t1_slag_skim_cap"
+      ],
+      "cost": {
+        "volatiles": 85,
+        "silicates": 110,
+        "metals": 95,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 145,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mule-tug"
+        }
+      ],
+      "desc": "Commission the Mule-Block tug: a doubled Scab with bolted ore hopper, magnetic clamp and spare dorsal reactor for hauling derelicts."
+    },
+    {
+      "id": "t1_keel_spine_unlock",
+      "name": "Keelback Bare Spine-Frame",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_rivet_racks",
+        "t1_hood_welding"
+      ],
+      "cost": {
+        "volatiles": 89,
+        "silicates": 115,
+        "metals": 99,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 151,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "keel-spine"
+        }
+      ],
+      "desc": "Commission the Keelback: a medium bare spine-frame with twin reactor saddles and open gantry rails for interchangeable bolt-on pods."
+    },
+    {
+      "id": "t1_claw_cutter_unlock",
+      "name": "Claw-Class Salvage-Claw Cutter",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_salvage_magnet",
+        "t1_slag_skim_cap"
+      ],
+      "cost": {
+        "volatiles": 93,
+        "silicates": 120,
+        "metals": 103,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 157,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "claw-cutter"
+        }
+      ],
+      "desc": "Commission the Claw cutter: hydraulic salvage jaws and cutting torches that peel dead hulls and live armor alike."
+    },
+    {
+      "id": "t1_scrap_ram",
+      "name": "Scrap-Ram Prow Hardpoint",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_hood_welding",
+        "t1_rivet_racks"
+      ],
+      "cost": {
+        "volatiles": 97,
+        "silicates": 125,
+        "metals": 107,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 163,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rib-spine",
+          "variantName": "Scrap-Ram Prow Hardpoint",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Bolts a reinforced scrap-ram prow and an extra exterior S-class hardpoint to the bare rib spine for close workboat brawls."
+    },
+    {
+      "id": "t1_patrol_ledger",
+      "name": "Patrol Ledger IFF Library Trim",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_patch_optics",
+        "t1_hood_welding"
+      ],
+      "cost": {
+        "volatiles": 101,
+        "silicates": 130,
+        "metals": 111,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 154,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "lidar_range",
+          "scope": "weld_clan_fleet",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "weld_clan_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow tuning of salvaged IFF ledgers and lens matching; bounded logarithmic sensor tuning."
+    },
+    {
+      "id": "t2_weapon_gate",
+      "name": "Bolt-On Armada Weapons Gate",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t1_armor_gate",
+        "t1_keel_spine_unlock",
+        "t1_claw_cutter_unlock"
+      ],
+      "cost": {
+        "volatiles": 75,
+        "silicates": 90,
+        "metals": 80,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 170,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.24,
+          "newK": 0.78
+        }
+      ],
+      "desc": "Standardized hardpoint cages, welded gun-barges and overclocked torch tugs turn workboats into a fighting fleet."
+    },
+    {
+      "id": "t2_scrap_sheathing",
+      "name": "Anchored Asteroid Scrap-Strip Extractor",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t1_salvage_magnet"
+      ],
+      "cost": {
+        "volatiles": 74,
+        "silicates": 90,
+        "metals": 84,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 161,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_asteroid_scrap_strip_extractor_mk2",
+          "name": "Anchored Asteroid Scrap-Strip Extractor"
+        }
+      ],
+      "desc": "Anchored asteroid/moonlet resource-extraction building: clamps onto a rock and strips metals and silicates into bolt-on hoppers."
+    },
+    {
+      "id": "t2_spaced_plating",
+      "name": "Whipple Spaced Plating & Radiator Fins",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t1_scab_plating"
+      ],
+      "cost": {
+        "volatiles": 78,
+        "silicates": 95,
+        "metals": 88,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 167,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_whipple_radiator_plating_mk2",
+          "name": "Whipple Spaced Plating & Radiator Fins"
+        }
+      ],
+      "desc": "Spaced Whipple armor layers defeat kinetic and shrapnel hits while welded radiator fins dump weapon and reactor heat."
+    },
+    {
+      "id": "t2_lidar_array",
+      "name": "Weld-Frame Lidar Array",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t1_patch_optics"
+      ],
+      "cost": {
+        "volatiles": 82,
+        "silicates": 100,
+        "metals": 92,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 173,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "weld_frame_lidar_array_mk2",
+          "name": "Weld-Frame Lidar Array"
+        }
+      ],
+      "desc": "A scaffold-mounted U-class lidar array gives crude but reliable range bearings for gun-barge fire control."
+    },
+    {
+      "id": "t2_weld_booster",
+      "name": "Weld-Booster Burn Trim",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t1_ash_thrusters"
+      ],
+      "cost": {
+        "volatiles": 86,
+        "silicates": 105,
+        "metals": 96,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 164,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "accel",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded tuning of booster fuel-air mixing for slightly harder burns; no new drive verb."
+    },
+    {
+      "id": "t2_bolted_barge_unlock",
+      "name": "Bolted-Class Gun-Barge",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_scrap_sheathing",
+        "t2_spaced_plating"
+      ],
+      "cost": {
+        "volatiles": 90,
+        "silicates": 110,
+        "metals": 100,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 185,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "bolted-barge"
+        }
+      ],
+      "desc": "Commission the Bolted gun-barge: a slab-sided freighter hull wrapped around a broadside of welded hardpoint cages and blast shields."
+    },
+    {
+      "id": "t2_salvage_winch",
+      "name": "Powered Salvage Winch",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_scrap_sheathing",
+        "t2_spaced_plating"
+      ],
+      "cost": {
+        "volatiles": 94,
+        "silicates": 115,
+        "metals": 104,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 191,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "t2_salvage_winch",
+          "name": "Powered Salvage Winch"
+        }
+      ],
+      "desc": "U-class powered winch and tow drum hauls wreckage, asteroid slabs and disabled hulls into the scrapping cradle."
+    },
+    {
+      "id": "t2_redline_ignition",
+      "name": "Cartridge-Fuse Ignition Rack",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_weld_booster"
+      ],
+      "cost": {
+        "volatiles": 98,
+        "silicates": 120,
+        "metals": 108,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 197,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "t2_cartridge_igniter",
+          "name": "Cartridge-Fuse Ignition Rack"
+        }
+      ],
+      "desc": "Cartridge-fuse ignition rack lets torch tugs redline their burn chambers for short violent sprints."
+    },
+    {
+      "id": "t2_sweep_ping",
+      "name": "Sweep-Ping Active Lidar",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_lidar_array"
+      ],
+      "cost": {
+        "volatiles": 102,
+        "silicates": 125,
+        "metals": 112,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 203,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "active_lidar_ping"
+        }
+      ],
+      "desc": "A hard active sweep ping maps debris, hidden contacts and rock strata; loud enough to announce the clan fleet to everyone nearby."
+    },
+    {
+      "id": "t2_claw_shear_refit",
+      "name": "Hydraulic Shear-Arm Hardpoint Refit",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_spaced_plating",
+        "t1_claw_cutter_unlock"
+      ],
+      "cost": {
+        "volatiles": 106,
+        "silicates": 130,
+        "metals": 116,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 209,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "claw-cutter",
+          "variantName": "Hydraulic Shear-Arm Hardpoint Refit",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Adds an M-class exterior shear-arm hardpoint to the Claw cutter for tearing armor plates and salvage hull frames."
+    },
+    {
+      "id": "t2_torch_tug_unlock",
+      "name": "Torch-Class Utility Tug",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_redline_ignition",
+        "t2_salvage_winch"
+      ],
+      "cost": {
+        "volatiles": 110,
+        "silicates": 135,
+        "metals": 120,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 215,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "torch-tug"
+        }
+      ],
+      "desc": "Commission the Torch-Class tug: oversized slag-torch drives, scavenged radiator fins and a reinforced tow yoke for long volatile routes."
+    },
+    {
+      "id": "t2_barge_gun_cages",
+      "name": "Standardized Bolt-On Gun Cages",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_bolted_barge_unlock",
+        "t2_sweep_ping"
+      ],
+      "cost": {
+        "volatiles": 114,
+        "silicates": 140,
+        "metals": 124,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 221,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bolted-barge",
+          "variantName": "Standardized Bolt-On Gun Cages",
+          "delta": {
+            "M": 1,
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Bolts an additional M-class and L-class exterior gun cage to the barge flank, turning the broadside into a proper gun line."
+    },
+    {
+      "id": "t2_junk_flak",
+      "name": "Junk-Flak Scattergun",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_bolted_barge_unlock",
+        "t2_claw_shear_refit"
+      ],
+      "cost": {
+        "volatiles": 118,
+        "silicates": 145,
+        "metals": 128,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 227,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "t2_junk_flak",
+          "name": "Junk-Flak Scattergun"
+        }
+      ],
+      "desc": "S-class junk-flak scattergun throws shredded scrap and shrapnel at incoming ballistic munitions and strike craft as a crude PD layer."
+    },
+    {
+      "id": "t2_ecm_jammer",
+      "name": "Tin-Foil Chaff Belcher",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_sweep_ping",
+        "t2_salvage_winch"
+      ],
+      "cost": {
+        "volatiles": 122,
+        "silicates": 150,
+        "metals": 132,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 233,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "t2_chaff_belcher",
+          "name": "Tin-Foil Chaff Belcher"
+        }
+      ],
+      "desc": "U-class chaff belcher and noise jammer seeds false sensor echoes and breaks enemy locks with cheap metal cloud."
+    },
+    {
+      "id": "t2_tug_overclock",
+      "name": "Overclocked Torch Tug Trim",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_redline_ignition",
+        "t2_sweep_ping"
+      ],
+      "cost": {
+        "volatiles": 126,
+        "silicates": 155,
+        "metals": 136,
+        "heavies": 10,
+        "exotics": 0
+      },
+      "researchSeconds": 224,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "speed",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded overclocking of torch tug fuel governors for slightly higher top speed."
+    },
+    {
+      "id": "t3_mining_gate",
+      "name": "Slag Lines & Deep Scrapping Gate",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t2_weapon_gate",
+        "t2_bolted_barge_unlock",
+        "t2_torch_tug_unlock"
+      ],
+      "cost": {
+        "volatiles": 105,
+        "silicates": 125,
+        "metals": 115,
+        "heavies": 25,
+        "exotics": 2
+      },
+      "researchSeconds": 240,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "mining",
+          "newBase": 1.3,
+          "newK": 0.74
+        }
+      ],
+      "desc": "Field smelting, deep-core mining and heavy salvage cutters feed the clan war machine with refined metal."
+    },
+    {
+      "id": "t3_deep_core_drills",
+      "name": "Deep-Core Asteroid Drills",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_mining_gate",
+        "t2_scrap_sheathing"
+      ],
+      "cost": {
+        "volatiles": 104,
+        "silicates": 125,
+        "metals": 119,
+        "heavies": 27,
+        "exotics": 2
+      },
+      "researchSeconds": 231,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "deep_core_mining"
+        }
+      ],
+      "desc": "Long-shaft drills and thermal lance heads bore into asteroid and moonlet cores for heavies and buried metal veins."
+    },
+    {
+      "id": "t3_heavy_plating",
+      "name": "Heavy Weld-Laminate Armor",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t2_spaced_plating"
+      ],
+      "cost": {
+        "volatiles": 108,
+        "silicates": 130,
+        "metals": 123,
+        "heavies": 29,
+        "exotics": 2
+      },
+      "researchSeconds": 237,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_heavy_weld_laminate_armor_mk3",
+          "name": "Heavy Weld-Laminate Armor"
+        }
+      ],
+      "desc": "Thick cast-off furnace plate welded over Whipple spacers forms a heavy armor layer against kinetic and shrapnel fire."
+    },
+    {
+      "id": "t3_long_range_scope",
+      "name": "Long-Range Scope Lens Trim",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "t3_mining_gate",
+        "t2_lidar_array"
+      ],
+      "cost": {
+        "volatiles": 112,
+        "silicates": 135,
+        "metals": 127,
+        "heavies": 31,
+        "exotics": 2
+      },
+      "researchSeconds": 228,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Narrow polishing and alignment of salvaged scope lenses; bounded logarithmic optical tuning."
+    },
+    {
+      "id": "t3_slag_furnace",
+      "name": "Induction Slag Furnace",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t2_scrap_sheathing",
+        "t2_spaced_plating"
+      ],
+      "cost": {
+        "volatiles": 116,
+        "silicates": 140,
+        "metals": 131,
+        "heavies": 33,
+        "exotics": 2
+      },
+      "researchSeconds": 249,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "t3_slag_furnace",
+          "name": "Induction Slag Furnace"
+        }
+      ],
+      "desc": "U-class induction furnace melts scrap and ore in the field, casting armor patches and separating refinery slag."
+    },
+    {
+      "id": "t3_slag_hull_unlock",
+      "name": "Slag-Class Refinery Hulk",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_deep_core_drills",
+        "t3_heavy_plating"
+      ],
+      "cost": {
+        "volatiles": 120,
+        "silicates": 145,
+        "metals": 135,
+        "heavies": 35,
+        "exotics": 2
+      },
+      "researchSeconds": 255,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "slag-hulk"
+        }
+      ],
+      "desc": "Commission the Slag refinery hulk: a gutted ore carrier rebuilt around induction furnaces, slag centrifuges and armored ore silos."
+    },
+    {
+      "id": "t3_ripper_cutter_unlock",
+      "name": "Ripper-Class Salvage-Claw Cutter",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_slag_furnace",
+        "t2_claw_shear_refit"
+      ],
+      "cost": {
+        "volatiles": 124,
+        "silicates": 150,
+        "metals": 139,
+        "heavies": 37,
+        "exotics": 2
+      },
+      "researchSeconds": 261,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "ripper-cutter"
+        }
+      ],
+      "desc": "Commission the Ripper cutter: a medium hull with three hydraulic shear arms, prow rams and rail space for a mixed scrap battery."
+    },
+    {
+      "id": "t3_rib_brace",
+      "name": "Anchored Solar Kettle Collector Array",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_deep_core_drills",
+        "t3_slag_furnace"
+      ],
+      "cost": {
+        "volatiles": 128,
+        "silicates": 155,
+        "metals": 143,
+        "heavies": 39,
+        "exotics": 2
+      },
+      "researchSeconds": 267,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_anchored_solar_kettle_collector_mk3",
+          "name": "Anchored Solar Kettle Collector Array"
+        }
+      ],
+      "desc": "Anchored moonlet energy-collection building: mirror kettles focus starlight into molten-salt boilers, bottling power cells for furnaces and jump coils."
+    },
+    {
+      "id": "t3_fusion_furnace",
+      "name": "Scrap-Core Fusion Furnace",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_slag_furnace",
+        "t3_deep_core_drills"
+      ],
+      "cost": {
+        "volatiles": 132,
+        "silicates": 160,
+        "metals": 147,
+        "heavies": 41,
+        "exotics": 2
+      },
+      "researchSeconds": 273,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "t3_scrap_fusion",
+          "name": "Scrap-Core Fusion Furnace"
+        }
+      ],
+      "desc": "Core-slot fusion furnace burns salvaged fuel slugs and scrap isotopes to power heavy cutters, furnaces and torch drives."
+    },
+    {
+      "id": "t3_slag_skim_rig",
+      "name": "Slag-Skim Exotic Salvage Rig",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_deep_core_drills",
+        "t3_long_range_scope"
+      ],
+      "cost": {
+        "volatiles": 136,
+        "silicates": 165,
+        "metals": 151,
+        "heavies": 43,
+        "exotics": 2
+      },
+      "researchSeconds": 279,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "exotic_salvage"
+        }
+      ],
+      "desc": "Slag-skim separators and sealed scrap pods recover exotic isotopes and alien fragments from wrecks and deep-core slag."
+    },
+    {
+      "id": "t3_cutter_claw_bank",
+      "name": "Twin Hydraulic Claw Bank & Interior Salvage Bay",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_ripper_cutter_unlock",
+        "t3_heavy_plating"
+      ],
+      "cost": {
+        "volatiles": 140,
+        "silicates": 170,
+        "metals": 155,
+        "heavies": 45,
+        "exotics": 2
+      },
+      "researchSeconds": 285,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "ripper-cutter",
+          "variantName": "Twin Hydraulic Claw Bank & Interior Salvage Bay",
+          "delta": {
+            "S": 2,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Mounts a twin exterior claw bank, extra S/M hardpoints and an interior salvage bay for stripping wrecks under fire."
+    },
+    {
+      "id": "t3_hulk_ore_silos",
+      "name": "Bolt-On Ore Silos & Exterior Conveyors",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_slag_hull_unlock",
+        "t3_rib_brace"
+      ],
+      "cost": {
+        "volatiles": 144,
+        "silicates": 175,
+        "metals": 159,
+        "heavies": 47,
+        "exotics": 2
+      },
+      "researchSeconds": 291,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "slag-hulk",
+          "variantName": "Bolt-On Ore Silos & Exterior Conveyors",
+          "delta": {
+            "S": 2,
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Bolts armored ore silos, exterior conveyor arms and a utility hardpoint onto the Slag hulk for continuous field refining."
+    },
+    {
+      "id": "t3_melt_cannon",
+      "name": "Slag-Melt Projector",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_fusion_furnace",
+        "t3_slag_furnace"
+      ],
+      "cost": {
+        "volatiles": 148,
+        "silicates": 180,
+        "metals": 163,
+        "heavies": 49,
+        "exotics": 2
+      },
+      "researchSeconds": 297,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "t3_melt_cannon",
+          "name": "Slag-Melt Projector"
+        }
+      ],
+      "desc": "L-class energetic slag-melt projector sprays superheated slag, applying heat and explosive splash damage to armor and structures."
+    },
+    {
+      "id": "t3_phased_vane",
+      "name": "Phased-Vane ECCM & Jammer Array",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_slag_skim_rig",
+        "t3_long_range_scope"
+      ],
+      "cost": {
+        "volatiles": 152,
+        "silicates": 185,
+        "metals": 167,
+        "heavies": 51,
+        "exotics": 2
+      },
+      "researchSeconds": 303,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "weld_phased_vane_eccm_mk3",
+          "name": "Phased-Vane ECCM & Jammer Array"
+        }
+      ],
+      "desc": "Patchwork phased-vane U-class array jams enemy locks and burns through hostile ECM, keeping crude gun batteries on target."
+    },
+    {
+      "id": "t3_slag_slug",
+      "name": "Slag-Slug Ballistics Trim",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_fusion_furnace",
+        "t3_slag_skim_rig"
+      ],
+      "cost": {
+        "volatiles": 156,
+        "silicates": 190,
+        "metals": 171,
+        "heavies": 53,
+        "exotics": 2
+      },
+      "researchSeconds": 294,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded trim of slag-slug casting and propellant charges; no new weapon effect."
+    },
+    {
+      "id": "t4_jump_gate",
+      "name": "Welder Fleets & Exotic Refit Gate",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t3_mining_gate",
+        "t3_slag_hull_unlock",
+        "t3_slag_skim_rig"
+      ],
+      "cost": {
+        "volatiles": 155,
+        "silicates": 180,
+        "metals": 175,
+        "heavies": 50,
+        "exotics": 8
+      },
+      "researchSeconds": 310,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 1.36,
+          "newK": 0.7
+        }
+      ],
+      "desc": "Mobile drydocks, bespoke hull refits and exotic salvage furnaces let clans rebuild fleets in the deep dark."
+    },
+    {
+      "id": "t4_class_drydock_cap",
+      "name": "Field Drydock Class Refit",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_jump_gate",
+        "t3_slag_hull_unlock"
+      ],
+      "cost": {
+        "volatiles": 154,
+        "silicates": 180,
+        "metals": 179,
+        "heavies": 52,
+        "exotics": 8
+      },
+      "researchSeconds": 301,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "class_drydock_refit"
+        }
+      ],
+      "desc": "Mobile gantry ships and clamp cradles mature into a class-rated field drydock capable of heavy hull refits away from home moorage."
+    },
+    {
+      "id": "t4_rivet_missile_racks",
+      "name": "Rivet-Rack Missile Pods",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_jump_gate",
+        "t3_slag_hull_unlock",
+        "t3_melt_cannon"
+      ],
+      "cost": {
+        "volatiles": 158,
+        "silicates": 185,
+        "metals": 183,
+        "heavies": 54,
+        "exotics": 8
+      },
+      "researchSeconds": 307,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "t4_rivet_missiles",
+          "name": "Rivet-Rack Missile Pods"
+        }
+      ],
+      "desc": "L-class exterior missile pods ripple-fire scrap-frag warheads with explosive and shrapnel effects; devastating against exposed hulls."
+    },
+    {
+      "id": "t4_burnthrough",
+      "name": "Burnthrough ECCM Overclock",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_jump_gate",
+        "t3_phased_vane"
+      ],
+      "cost": {
+        "volatiles": 162,
+        "silicates": 190,
+        "metals": 187,
+        "heavies": 56,
+        "exotics": 8
+      },
+      "researchSeconds": 313,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "eccm_burnthrough"
+        }
+      ],
+      "desc": "Overclocked phased vanes punch through enemy jamming and lock-fracture fields, restoring salvaged gun and missile solutions."
+    },
+    {
+      "id": "t4_armor_lattice",
+      "name": "Scrap-Armor Lattice Trim",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t4_jump_gate",
+        "t3_heavy_plating"
+      ],
+      "cost": {
+        "volatiles": 166,
+        "silicates": 195,
+        "metals": 191,
+        "heavies": 58,
+        "exotics": 9
+      },
+      "researchSeconds": 304,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded refinements to scrap-lattice welding patterns and plate overlaps."
+    },
+    {
+      "id": "t4_field_welder_unlock",
+      "name": "Field-Welder Class Drydock",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_class_drydock_cap",
+        "t4_armor_lattice"
+      ],
+      "cost": {
+        "volatiles": 170,
+        "silicates": 200,
+        "metals": 195,
+        "heavies": 60,
+        "exotics": 9
+      },
+      "researchSeconds": 325,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "field-welder"
+        }
+      ],
+      "desc": "Commission the Field-Welder: a skeletal gantry ship with folding welding arms, mobile slip cradles and a foundry deck for on-site armor casting."
+    },
+    {
+      "id": "t4_cinder_refinery_unlock",
+      "name": "Cinder-Class Refinery Hulk",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_rivet_missile_racks",
+        "t4_class_drydock_cap"
+      ],
+      "cost": {
+        "volatiles": 174,
+        "silicates": 205,
+        "metals": 199,
+        "heavies": 62,
+        "exotics": 9
+      },
+      "researchSeconds": 331,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "cinder-refinery"
+        }
+      ],
+      "desc": "Commission the Cinder refinery hulk: a capital hull wrapped around an exotic-matter furnace that cracks heavy ores and strips salvage to rare isotopes."
+    },
+    {
+      "id": "t4_lattice_hull_weave",
+      "name": "Orbital Scrapyard Dockyard",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_class_drydock_cap",
+        "t4_armor_lattice"
+      ],
+      "cost": {
+        "volatiles": 178,
+        "silicates": 210,
+        "metals": 203,
+        "heavies": 64,
+        "exotics": 9
+      },
+      "researchSeconds": 337,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_orbital_scrapyard_dockyard_mk4",
+          "name": "Orbital Scrapyard Dockyard"
+        }
+      ],
+      "desc": "Orbital Dockyard superstructure: a free-space or asteroid-anchored lattice of gantries, foundry bays and clamp cradles for capital fabrication and fleet refit."
+    },
+    {
+      "id": "t4_jump_coupler",
+      "name": "Jump Coupler Winding Trim",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_burnthrough",
+        "t4_class_drydock_cap"
+      ],
+      "cost": {
+        "volatiles": 182,
+        "silicates": 215,
+        "metals": 207,
+        "heavies": 66,
+        "exotics": 10
+      },
+      "researchSeconds": 328,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Narrow coil-winding refinement for salvaged jump couplers; bounded logarithmic tuning."
+    },
+    {
+      "id": "t4_slag_torch_drive",
+      "name": "Slag-Torch Drive Trim",
+      "tranche": 4,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_armor_lattice",
+        "t4_rivet_missile_racks"
+      ],
+      "cost": {
+        "volatiles": 186,
+        "silicates": 220,
+        "metals": 211,
+        "heavies": 68,
+        "exotics": 10
+      },
+      "researchSeconds": 334,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "speed",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded tuning of slag-torch injector pressure and nozzle wear for slightly higher speed."
+    },
+    {
+      "id": "t4_refinery_exotic_bay",
+      "name": "Exotic Refinery Bay & Interior Vault",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_cinder_refinery_unlock",
+        "t4_rivet_missile_racks"
+      ],
+      "cost": {
+        "volatiles": 190,
+        "silicates": 225,
+        "metals": 215,
+        "heavies": 70,
+        "exotics": 10
+      },
+      "researchSeconds": 355,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "cinder-refinery",
+          "variantName": "Exotic Refinery Bay & Interior Vault",
+          "delta": {
+            "S": 1,
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Carves an interior exotic-refinery vault and exterior S/U hardpoints into the Cinder hull for on-site exotic processing."
+    },
+    {
+      "id": "t4_welder_gantry_refit",
+      "name": "Folding Welder Gantry & Interior Drydock Bay",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_field_welder_unlock",
+        "t4_lattice_hull_weave"
+      ],
+      "cost": {
+        "volatiles": 194,
+        "silicates": 230,
+        "metals": 219,
+        "heavies": 72,
+        "exotics": 10
+      },
+      "researchSeconds": 361,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "field-welder",
+          "variantName": "Folding Welder Gantry & Interior Drydock Bay",
+          "delta": {
+            "U": 1,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Adds a folding interior drydock bay and an exterior M-class gantry hardpoint to the Field-Welder for forward squadron refits."
+    },
+    {
+      "id": "t4_bespoke_refit_cap",
+      "name": "Bespoke Scrapyard Refit",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_lattice_hull_weave",
+        "t4_field_welder_unlock"
+      ],
+      "cost": {
+        "volatiles": 198,
+        "silicates": 235,
+        "metals": 223,
+        "heavies": 74,
+        "exotics": 11
+      },
+      "researchSeconds": 367,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "bespoke_hull_refit"
+        }
+      ],
+      "desc": "Clan shipwrights tailor individual hull bays, bolt-on mounts and armor kits around a captain-specific loadout in the scrapyard dockyard."
+    },
+    {
+      "id": "t4_piggyback_cage",
+      "name": "Piggyback Envelope Cage",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_jump_coupler",
+        "t4_lattice_hull_weave"
+      ],
+      "cost": {
+        "volatiles": 202,
+        "silicates": 240,
+        "metals": 227,
+        "heavies": 76,
+        "exotics": 11
+      },
+      "researchSeconds": 373,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "jump_envelope_piggyback"
+        }
+      ],
+      "desc": "External cage couplers let light cutters and tugs ride a Field-Welder or Cinder jump envelope between scattered clan moorages."
+    },
+    {
+      "id": "t4_swarm_mount",
+      "name": "Swarm-Mount Missile Cages",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_field_welder_unlock",
+        "t4_rivet_missile_racks"
+      ],
+      "cost": {
+        "volatiles": 206,
+        "silicates": 245,
+        "metals": 231,
+        "heavies": 78,
+        "exotics": 11
+      },
+      "researchSeconds": 379,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "bolted-barge",
+          "variantName": "Swarm-Mount Missile Cages",
+          "delta": {
+            "M": 1,
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Bolts clustered swarm-missile cages onto the barge exterior, adding M/L hardpoints for ripple-fire shrapnel barrages."
+    },
+    {
+      "id": "t5_propulsion_gate",
+      "name": "Moorage Empires Gate",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t4_jump_gate",
+        "t4_bespoke_refit_cap",
+        "t4_piggyback_cage"
+      ],
+      "cost": {
+        "volatiles": 215,
+        "silicates": 245,
+        "metals": 250,
+        "heavies": 85,
+        "exotics": 18
+      },
+      "researchSeconds": 380,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1.42,
+          "newK": 0.66
+        }
+      ],
+      "desc": "Titanic moorage hulks, wormhole gates and alien-tech integration crown the scrapyard empire."
+    },
+    {
+      "id": "t5_scrapyard_moorage_unlock",
+      "name": "Scrapyard-Moorage Class Hulk",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t4_bespoke_refit_cap",
+        "t4_lattice_hull_weave"
+      ],
+      "cost": {
+        "volatiles": 214,
+        "silicates": 245,
+        "metals": 254,
+        "heavies": 87,
+        "exotics": 18
+      },
+      "researchSeconds": 371,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "scrapyard-moorage"
+        }
+      ],
+      "desc": "Commission the Scrapyard-Moorage: a drifting city of scaffolds, cranes and habitat blocks around a dead superfreighter spine; flagship, shipyard and clan capital."
+    },
+    {
+      "id": "t5_capital_keel_launch",
+      "name": "Capital Keel Launch",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t4_bespoke_refit_cap",
+        "t4_lattice_hull_weave"
+      ],
+      "cost": {
+        "volatiles": 218,
+        "silicates": 250,
+        "metals": 258,
+        "heavies": 89,
+        "exotics": 18
+      },
+      "researchSeconds": 377,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "capital_construction"
+        }
+      ],
+      "desc": "Orbital Scrapyard Dockyard slip cradles and induction furnaces lay down capital keels from moonlet ore and salvaged plates."
+    },
+    {
+      "id": "t5_micro_blink",
+      "name": "Micro-Blink Combat Burn",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t4_piggyback_cage",
+        "t4_jump_coupler"
+      ],
+      "cost": {
+        "volatiles": 222,
+        "silicates": 255,
+        "metals": 262,
+        "heavies": 91,
+        "exotics": 18
+      },
+      "researchSeconds": 383,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "micro_blink_combat"
+        }
+      ],
+      "desc": "Overcharged jump couplers and torch drives execute short combat micro-blinks, skipping cutters between debris shadows and firing lanes."
+    },
+    {
+      "id": "t5_cinder_overburn",
+      "name": "Cinder Overburn Trim",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t4_slag_torch_drive"
+      ],
+      "cost": {
+        "volatiles": 226,
+        "silicates": 260,
+        "metals": 266,
+        "heavies": 93,
+        "exotics": 19
+      },
+      "researchSeconds": 374,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "speed",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded overburn calibration of slag-torch drives for slightly higher sprint speed."
+    },
+    {
+      "id": "t5_moorage_nav_buoys",
+      "name": "Moorage Nav-Buoy Network",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_scrapyard_moorage_unlock",
+        "t5_micro_blink"
+      ],
+      "cost": {
+        "volatiles": 230,
+        "silicates": 265,
+        "metals": 270,
+        "heavies": 95,
+        "exotics": 19
+      },
+      "researchSeconds": 395,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "nav_beacon_network"
+        }
+      ],
+      "desc": "Scrapyard moorage deploys nav buoys and sensor beacons that mark safe lanes, toll anchors and salvage fields across a clan sector."
+    },
+    {
+      "id": "t5_wormhole_gate",
+      "name": "Scrapyard Wormhole Gate",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_capital_keel_launch",
+        "t5_micro_blink"
+      ],
+      "cost": {
+        "volatiles": 234,
+        "silicates": 270,
+        "metals": 274,
+        "heavies": 97,
+        "exotics": 19
+      },
+      "researchSeconds": 401,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "wormhole_gate_construction"
+        }
+      ],
+      "desc": "A framework of salvaged gate rings and Dyson-fed capacitors anchors a permanent wormhole gate between scrapyard empires."
+    },
+    {
+      "id": "t5_void_smelter",
+      "name": "Scrapyard Mega-Extractor",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_scrapyard_moorage_unlock",
+        "t5_capital_keel_launch"
+      ],
+      "cost": {
+        "volatiles": 238,
+        "silicates": 275,
+        "metals": 278,
+        "heavies": 99,
+        "exotics": 19
+      },
+      "researchSeconds": 407,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_mega_extractor_scrapyard_mk5",
+          "name": "Scrapyard Mega-Extractor"
+        }
+      ],
+      "desc": "Mega-extractor superstructure: an asteroid/moonlet-anchored crusher-crawler and continuous smelter that consumes rock and wreckage for titan slips."
+    },
+    {
+      "id": "t5_jump_tank_racks",
+      "name": "Dyson Salvage-Ring Energy Array",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_capital_keel_launch",
+        "t5_cinder_overburn"
+      ],
+      "cost": {
+        "volatiles": 242,
+        "silicates": 280,
+        "metals": 282,
+        "heavies": 101,
+        "exotics": 20
+      },
+      "researchSeconds": 413,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "weld_dyson_salvage_ring_mk5",
+          "name": "Dyson Salvage-Ring Energy Array"
+        }
+      ],
+      "desc": "Dyson-style stellar energy array superstructure: a ragged ring of salvaged mirrors and thermovoltaic panels beams power to moorage yards, gates and mega-extractors."
+    },
+    {
+      "id": "t5_titan_tug_vectoring",
+      "name": "Titan Tug Vectoring Trim",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_cinder_overburn",
+        "t5_scrapyard_moorage_unlock"
+      ],
+      "cost": {
+        "volatiles": 246,
+        "silicates": 285,
+        "metals": 286,
+        "heavies": 103,
+        "exotics": 20
+      },
+      "researchSeconds": 404,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "turn_rate",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        }
+      ],
+      "desc": "Bounded vectoring and thruster-gimbal trim for titan tugs and moorage hulks."
+    },
+    {
+      "id": "t5_alien_integration",
+      "name": "Alien Scrap Integration",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_wormhole_gate",
+        "t5_void_smelter"
+      ],
+      "cost": {
+        "volatiles": 250,
+        "silicates": 290,
+        "metals": 290,
+        "heavies": 105,
+        "exotics": 20
+      },
+      "researchSeconds": 425,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "alien_tech_integration"
+        }
+      ],
+      "desc": "Clan smiths bolt quarantine-shielded alien systems onto hulls and superstructures, extracting useful physics from unmarked wreckage."
+    },
+    {
+      "id": "t5_moorage_claw_bank",
+      "name": "Moorage Claw Bank & Interior Scrapyard Bays",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_moorage_nav_buoys",
+        "t5_scrapyard_moorage_unlock"
+      ],
+      "cost": {
+        "volatiles": 254,
+        "silicates": 295,
+        "metals": 294,
+        "heavies": 107,
+        "exotics": 20
+      },
+      "researchSeconds": 431,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "scrapyard-moorage",
+          "variantName": "Moorage Claw Bank & Interior Scrapyard Bays",
+          "delta": {
+            "M": 2,
+            "U": 1
+          }
+        }
+      ],
+      "desc": "Adds a bank of M-class exterior moorage claws, a U-class support hardpoint and expanded interior scrapyard bays to the titan hulk."
+    },
+    {
+      "id": "t5_field_welder_drone_bay",
+      "name": "Interior Welder Drone Bay",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_void_smelter",
+        "t5_moorage_nav_buoys"
+      ],
+      "cost": {
+        "volatiles": 258,
+        "silicates": 300,
+        "metals": 298,
+        "heavies": 109,
+        "exotics": 21
+      },
+      "researchSeconds": 437,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "field-welder",
+          "variantName": "Interior Welder Drone Bay",
+          "delta": {
+            "U": 2
+          }
+        }
+      ],
+      "desc": "Carves twin U-class interior drone bays into the Field-Welder for repair, salvage and welding drones that extend its gantry reach."
+    },
+    {
+      "id": "t5_scrap_broadside",
+      "name": "Spinal Scrap-Broadside Cannon (XL)",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_void_smelter",
+        "t5_capital_keel_launch"
+      ],
+      "cost": {
+        "volatiles": 262,
+        "silicates": 305,
+        "metals": 302,
+        "heavies": 111,
+        "exotics": 21
+      },
+      "researchSeconds": 443,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "weld_spinal_scrap_broadside_xl_mk5",
+          "name": "Spinal Scrap-Broadside Cannon (XL)"
+        }
+      ],
+      "desc": "XL-class hull-axis spinal cannon fires a dense scrap-and-explosive slug with shrapnel cone; requires ship alignment and massive recoil bracing."
+    },
+    {
+      "id": "t5_armor_final",
+      "name": "Scrapyard Throne Armor Trim",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_propulsion_gate",
+        "t5_moorage_nav_buoys",
+        "t5_jump_tank_racks"
+      ],
+      "cost": {
+        "volatiles": 266,
+        "silicates": 310,
+        "metals": 306,
+        "heavies": 113,
+        "exotics": 21
+      },
+      "researchSeconds": 434,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "weld_clan_fleet",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "weld_clan_fleet",
+          "value": 1.05
+        }
+      ],
+      "desc": "Final bounded trim of armor lattice overlap and structural bracing across the scrapyard fleet."
+    }
+  ]
+}

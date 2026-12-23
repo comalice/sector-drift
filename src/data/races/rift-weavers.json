@@ -1,0 +1,2488 @@
+{
+  "speciesId": "rift-weavers",
+  "speciesName": "The Rift-Weavers",
+  "epithet": "Space Is Just an Index",
+  "accentColor": "#50f0d8",
+  "doctrineSummary": "Jump-physics and hyperspace-geometry nomads who treat realspace as a sparse address space and every star system as a cache line. Rift-Weaver fleets do not occupy sectors so much as thread them: Blink-Darters snap-flit between index points, Envelope-Projectors fold escorts into their wake, Phase-Skimmers graze volatile seams during transit, Manifold-Cruisers fold armor across impossible angles, Anchor-Moorages retune jump coils in the dark, and early Wormhole Gate-Weavers stitch persistent throat-links between sectors. Their warfighting style is hit-and-fold: piggyback whole formations through a projector's jump envelope, micro-blink out of weapon arcs mid-engagement, mask transit transients with coil phase noise, and leave a chain of humming wormhole gates as a permanent road through the void.",
+  "taxonomyNotes": "Field taxonomy of the Rift-Weaver diaspora: Blink-Darters are light, short-coil dart hulls built around rapid micro-blink capacitors and raked weapon rails; Envelope-Projectors are medium-to-capital carriers whose open lattice cradles drag smaller craft through oversized jump envelopes; Phase-Skimmers are light and medium volatile-grazing hulls with phase-slip wedges and low-signature thermal trim; Manifold-Cruisers are heavy-to-titan folded-plate gun cruisers that keep fighting while jump geometry is collapsing around them; Anchor-Moorages are mobile bespoke jump-coil tuning yards and drydocks, never true shipyards, built to rewind, recoat, and rewind coils in deep vacuum; Wormhole Gate-Weavers are capital-and-titan throat-stitching hulls carrying loom pylons, capacitor banks, and persistent gate anchors. Hull registry uses the rw_ prefix; every hull is designed to run cold, jump masked, and refit at a moorage rather than a fixed planet.",
+  "hulls": [
+    {
+      "id": "rw_cinder_needle",
+      "name": "Cinder-Needle Blink Darter",
+      "speciesTaxon": "Blink-Darters",
+      "massScale": "light",
+      "roleTags": [
+        "scout",
+        "combat"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 18,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "A welded spine of scrap titanium and hand-wound coil wire with a cockpit bolted on like an afterthought. The Cinder-Needle is the Rift-Weaver starter dart: twitchy, cheap to blink, and capable of short in-system hops before its coils cook."
+    },
+    {
+      "id": "rw_weft_skimmer",
+      "name": "Weft-Prospector Phase Skimmer",
+      "speciesTaxon": "Phase-Skimmers",
+      "massScale": "light",
+      "roleTags": [
+        "skimmer",
+        "harvester",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 22,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "A skeletal volatile skimmer with phase-slip vanes, magnetic intake whiskers, and a patched cryo-mantle that hisses when it crosses a comet tail. Built for nomad families who strip volatile ices on the drift."
+    },
+    {
+      "id": "rw_anchor_tender",
+      "name": "Bare-Wire Anchor Tender",
+      "speciesTaxon": "Anchor-Moorages",
+      "massScale": "medium",
+      "roleTags": [
+        "drydock",
+        "moorage",
+        "carrier"
+      ],
+      "dockClass": "none",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 35,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 1,
+        "M": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "A starter moorage barge: exposed coil gantries, two cramped light-bay cradles, and a field crane that swings like a gallows. It can tune a darter's coils and patch hull plate, but capital work is beyond its frame."
+    },
+    {
+      "id": "rw_lantern_projector",
+      "name": "Lantern-Class Envelope Projector",
+      "speciesTaxon": "Envelope-Projectors",
+      "massScale": "medium",
+      "roleTags": [
+        "carrier",
+        "gate_layer",
+        "combat"
+      ],
+      "dockClass": "none",
+      "baySlots": 4,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 90,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 2,
+        "M": 2
+      },
+      "unlockedByTechId": "t2_02",
+      "desc": "An open-framework envelope projector with four hanging light cradles and a ring of field-focusing lanterns. Its jump envelope swallows a darter pack whole, dragging escorts through the index in formation."
+    },
+    {
+      "id": "rw_hook_darter",
+      "name": "Grapple-Hook Blink Darter",
+      "speciesTaxon": "Blink-Darters",
+      "massScale": "light",
+      "roleTags": [
+        "combat",
+        "stealth",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 25,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 3,
+        "M": 1
+      },
+      "unlockedByTechId": "t2_03",
+      "desc": "A second-generation Darter with grapple hooks, cold-seam baffles, and a micro-blink capacitor bank. It folds out of a fight and snaps back onto an enemy's blind quarter before the transient even fades."
+    },
+    {
+      "id": "rw_phase_corsair",
+      "name": "Slipstream Phase Skimmer",
+      "speciesTaxon": "Phase-Skimmers",
+      "massScale": "medium",
+      "roleTags": [
+        "skimmer",
+        "combat",
+        "stealth"
+      ],
+      "dockClass": "light",
+      "baySlots": 1,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 55,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 2,
+        "M": 2
+      },
+      "unlockedByTechId": "t3_02",
+      "desc": "A medium phase hull with broad slipstream vanes and a nested one-craft bay. Its phase wedge lets it skim a comet's volatile plume while staying cold enough to vanish from passive arrays."
+    },
+    {
+      "id": "rw_manifold_cruiser",
+      "name": "Seam-Weld Manifold Cruiser",
+      "speciesTaxon": "Manifold-Cruisers",
+      "massScale": "heavy",
+      "roleTags": [
+        "combat",
+        "artillery"
+      ],
+      "dockClass": "none",
+      "baySlots": 2,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 110,
+      "commandWeight": 4,
+      "hardpoints": {
+        "S": 2,
+        "M": 3,
+        "L": 1
+      },
+      "unlockedByTechId": "t3_03",
+      "desc": "A heavy folded-plate cruiser whose seams are welded around jump-coil channels. It carries broadside rails and a class drydock cradle, designed to brawl while its manifold geometry holds the line."
+    },
+    {
+      "id": "rw_anchor_moorage",
+      "name": "Deep-Coil Anchor Moorage",
+      "speciesTaxon": "Anchor-Moorages",
+      "massScale": "capital",
+      "roleTags": [
+        "moorage",
+        "drydock",
+        "carrier"
+      ],
+      "dockClass": "none",
+      "baySlots": 6,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 140,
+      "commandWeight": 6,
+      "hardpoints": {
+        "S": 2,
+        "M": 2,
+        "L": 2
+      },
+      "unlockedByTechId": "t4_02",
+      "desc": "A capital mobile moorage built around six deep jump-coil wells and a bespoke slipway gantry. It rethreads, recoats, and retunes individual hulls in the black, no fixed yard required."
+    },
+    {
+      "id": "rw_wormhole_gate_weaver",
+      "name": "Loom-Class Wormhole Gate-Weaver",
+      "speciesTaxon": "Wormhole Gate-Weavers",
+      "massScale": "capital",
+      "roleTags": [
+        "gate_layer",
+        "carrier",
+        "combat"
+      ],
+      "dockClass": "none",
+      "baySlots": 4,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 200,
+      "commandWeight": 7,
+      "hardpoints": {
+        "S": 2,
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "t4_03",
+      "desc": "An early wormhole gate-weaver: a capital hull wrapped around loom pylons, throat capacitors, and a hot-spine projector. It can anchor a persistent sector-to-sector gate and hold it open under fire."
+    },
+    {
+      "id": "rw_envelope_carrier",
+      "name": "Cathedral Envelope Projector",
+      "speciesTaxon": "Envelope-Projectors",
+      "massScale": "capital",
+      "roleTags": [
+        "carrier",
+        "flagship",
+        "gate_layer"
+      ],
+      "dockClass": "none",
+      "baySlots": 8,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 260,
+      "commandWeight": 9,
+      "hardpoints": {
+        "S": 2,
+        "M": 3,
+        "L": 2
+      },
+      "unlockedByTechId": "t5_02",
+      "desc": "A capital envelope cathedral whose arched projector ribs can carry eight medium hulls and a cloud of darters in one piggyback fold. Its command lattice turns a nomad swarm into a single indexed formation."
+    },
+    {
+      "id": "rw_titan_manifold",
+      "name": "Black-Seam Manifold Titan",
+      "speciesTaxon": "Manifold-Cruisers",
+      "massScale": "titan",
+      "roleTags": [
+        "flagship",
+        "combat",
+        "artillery"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "none",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 320,
+      "commandWeight": 14,
+      "hardpoints": {
+        "S": 2,
+        "M": 4,
+        "L": 3,
+        "X": 1
+      },
+      "unlockedByTechId": "t5_03",
+      "desc": "A titan-scale folded-armor brawler with black-seam ablatives and nested X-bore batteries. It is slow to turn, impossible to ignore, and engineered to keep firing while its jump manifold tears itself apart."
+    },
+    {
+      "id": "rw_gate_titan",
+      "name": "Span-Anchor Gate Loom",
+      "speciesTaxon": "Wormhole Gate-Weavers",
+      "massScale": "titan",
+      "roleTags": [
+        "gate_layer",
+        "flagship",
+        "carrier"
+      ],
+      "dockClass": "none",
+      "baySlots": 8,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 380,
+      "commandWeight": 16,
+      "hardpoints": {
+        "S": 2,
+        "M": 3,
+        "L": 2,
+        "X": 2
+      },
+      "unlockedByTechId": "t5_04",
+      "desc": "The Rift-Weaver endgame: a titan loom that stamps persistent wormhole gates across sectors and anchors them with twin pylon arrays. Where it passes, the void acquires a maintained index road."
+    }
+  ],
+  "tranches": [
+    {
+      "index": 1,
+      "name": "Drift-Knot Calibration",
+      "theme": "Hand-wound coils, scavenged plating, and the first index marks scratched into vacuum.",
+      "logReset": {
+        "baseMultiplier": 1,
+        "logK": 0.35
+      }
+    },
+    {
+      "index": 2,
+      "name": "Envelope Lattice",
+      "theme": "Piggybacking escort packs, basic micro-blinks, and cold transient masking.",
+      "logReset": {
+        "baseMultiplier": 1.18,
+        "logK": 0.32
+      }
+    },
+    {
+      "index": 3,
+      "name": "Phase-Slip Manifolds",
+      "theme": "Folded hull geometry, heavy coil weaving, and skimmer combat in the fold.",
+      "logReset": {
+        "baseMultiplier": 1.36,
+        "logK": 0.3
+      }
+    },
+    {
+      "index": 4,
+      "name": "Wormhole Loom & Moorage",
+      "theme": "Bespoke anchor moorages, persistent wormhole throat weaving, and exotic capacitor banks.",
+      "logReset": {
+        "baseMultiplier": 1.55,
+        "logK": 0.28
+      }
+    },
+    {
+      "index": 5,
+      "name": "Index of All Roads",
+      "theme": "Capital-envelope cathedrals, titan looms, and a permanent gate road through the sector lattice.",
+      "logReset": {
+        "baseMultiplier": 1.75,
+        "logK": 0.26
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t1_15",
+      "name": "Tranche I Gate: Coil-to-Index Reset",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 180,
+        "silicates": 140,
+        "metals": 90,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 150,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 1.15,
+          "newK": 0.34
+        }
+      ],
+      "desc": "Collapse scratch-built coil tables into the first formal index mark. The Rift-Weaver research ledger opens and the jump curve resets around the drift-knot baseline."
+    },
+    {
+      "id": "t1_01",
+      "name": "S Coil-Wound Drift-Knot Drive",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_15"
+      ],
+      "cost": {
+        "volatiles": 60,
+        "silicates": 45,
+        "metals": 30,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 45,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_s_drift_knot_drive",
+          "name": "S Coil-Wound Drift-Knot Drive"
+        }
+      ],
+      "desc": "Rewind salvaged jump wire to a standard pole count in an S drive socket. The drift-knot coil stops fighting adjacent hulls and gives light darters a clean fold pulse."
+    },
+    {
+      "id": "t1_02",
+      "name": "S/M Scrap-Forged Armor Vane & Radiator Cassette",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_15"
+      ],
+      "cost": {
+        "volatiles": 70,
+        "silicates": 60,
+        "metals": 25,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 55,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_sm_scrap_armor_radiator",
+          "name": "S/M Scrap-Forged Armor Vane & Radiator Cassette (Kinetic/Heat)"
+        }
+      ],
+      "desc": "Cut vanes from wreck plate and bolt them over reactor housings as an S/M armor cassette with integral radiator fins. Resists kinetic hits and dissipates weapon heat."
+    },
+    {
+      "id": "t1_04",
+      "name": "S Cold-Seam Passive Sensor Array",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_15"
+      ],
+      "cost": {
+        "volatiles": 90,
+        "silicates": 75,
+        "metals": 50,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 85,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "rw_s_cold_seam_sensor_array",
+          "name": "S Cold-Seam Passive Optical/Lidar Array"
+        }
+      ],
+      "desc": "Patch passive arrays with cold-seam insulation and strip the running lights. The S interior sensor bay sees farther while lowering the hull signature."
+    },
+    {
+      "id": "t1_03",
+      "name": "Cinder-Needle Exterior S Triple-Spark Rack",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_01"
+      ],
+      "cost": {
+        "volatiles": 85,
+        "silicates": 70,
+        "metals": 45,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 75,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_cinder_needle",
+          "variantName": "Exterior S Triple-Spark Darter Rack",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Weld a triple-rail exterior rack under the Cinder-Needle nose, adding one S spark-hardpoint at the cost of a clean sensor profile."
+    },
+    {
+      "id": "t1_06",
+      "name": "Volatile Siphon Vanes",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_02",
+        "t1_01"
+      ],
+      "cost": {
+        "volatiles": 100,
+        "silicates": 90,
+        "metals": 50,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 100,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "volatiles_skimming"
+        }
+      ],
+      "desc": "Fit magnetic whisker vanes and cryo-siphon throats so Phase-Skimmers can graze volatile ice directly from comet tails and feed nomad fuel bunkers."
+    },
+    {
+      "id": "t1_07",
+      "name": "S Salvage-Bus Reactor Governor",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_02"
+      ],
+      "cost": {
+        "volatiles": 110,
+        "silicates": 95,
+        "metals": 55,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 105,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "rw_s_reactor_salvage_bus",
+          "name": "S Salvage-Bus Reactor Governor"
+        }
+      ],
+      "desc": "A scavenger bus reactor governor that lets mismatched fuel cells and half-dead capacitors run without tripping every breaker on a light hull."
+    },
+    {
+      "id": "t1_05",
+      "name": "Drift-Math Cartography",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_04"
+      ],
+      "cost": {
+        "volatiles": 105,
+        "silicates": 85,
+        "metals": 55,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 95,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "nav_beacon_network"
+        }
+      ],
+      "desc": "Scratch drift equations onto bulkheads and seed cheap nav beacons so fleets can index a sector without a central chart office."
+    },
+    {
+      "id": "t1_08",
+      "name": "Weft-Prospector Exterior S Twin-Siphon Mounts",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_06"
+      ],
+      "cost": {
+        "volatiles": 120,
+        "silicates": 100,
+        "metals": 60,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 110,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_weft_skimmer",
+          "variantName": "Exterior S Twin-Siphon Intake Mounts",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Bolt a second exterior S siphon mount to the Weft-Prospector intake boom so it can strip a volatile seam before the comet turns."
+    },
+    {
+      "id": "t1_11",
+      "name": "S Bare-Wire Moorage Clamp Rig",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_07",
+        "t1_06"
+      ],
+      "cost": {
+        "volatiles": 140,
+        "silicates": 120,
+        "metals": 75,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 125,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_s_moorage_clamp_rig",
+          "name": "S Bare-Wire Moorage Clamp & Tender Cradle"
+        }
+      ],
+      "desc": "Standardize clamp lugs and tensioning arms so an Anchor-Tender can hold a docked hull steady in a bad jump wake while field repairs proceed."
+    },
+    {
+      "id": "t1_12",
+      "name": "Envelope Whisper Discipline",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_05",
+        "t1_06"
+      ],
+      "cost": {
+        "volatiles": 155,
+        "silicates": 125,
+        "metals": 85,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 135,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "jump_envelope_piggyback"
+        }
+      ],
+      "desc": "First Rift-Weaver rite of passage: learn to ride another hull's jump envelope without shearing the formation or arriving as paste."
+    },
+    {
+      "id": "t1_10",
+      "name": "S Short-Blink Kinetic Autocannon",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_03",
+        "t1_04"
+      ],
+      "cost": {
+        "volatiles": 130,
+        "silicates": 110,
+        "metals": 70,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 120,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "rw_s_short_blink_autocannon",
+          "name": "S Short-Blink Kinetic Autocannon (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "Train pair-gunners to fire during the white-out of a short blink. The S exterior autocannon throws kinetic shrapnel at point-blank range while the transient still hides the muzzle flash."
+    },
+    {
+      "id": "t1_09",
+      "name": "Static-Charge Hull Tuning",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t1_08",
+        "t1_10"
+      ],
+      "cost": {
+        "volatiles": 115,
+        "silicates": 105,
+        "metals": 65,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 115,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "all",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "all",
+          "value": 1.04
+        }
+      ],
+      "desc": "Narrow optional tuning: ground every hull frame to a sacrificial static-charge skin that eats the first micrometeorite of a transit. Bounded logarithmic armor and hull gains."
+    },
+    {
+      "id": "t1_13",
+      "name": "Phase-Skimmer Thermal Trim",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t1_11"
+      ],
+      "cost": {
+        "volatiles": 150,
+        "silicates": 130,
+        "metals": 80,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 130,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "turn_rate",
+          "scope": "phase-skimmers",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "accel",
+          "scope": "phase-skimmers",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow optional tuning: trim phase vanes and rebalance the thermal mantle so a skimmer carves a comet plume without cooking its intake. Bounded turn and acceleration gains."
+    },
+    {
+      "id": "t1_14",
+      "name": "S Low-Wake Anchor-Coil Drive",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_11",
+        "t1_12"
+      ],
+      "cost": {
+        "volatiles": 165,
+        "silicates": 145,
+        "metals": 90,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 145,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_s_low_wake_anchor_drive",
+          "name": "S Low-Wake Anchor-Coil Drive"
+        }
+      ],
+      "desc": "Replace a tender's stock drive with a low-wake anchor coil that keeps station-keeping jitter from spooking nearby skimmers and skimmer crews."
+    },
+    {
+      "id": "t2_15",
+      "name": "Tranche II Gate: Envelope Lock",
+      "tranche": 2,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t1_12",
+        "t1_14",
+        "t1_15"
+      ],
+      "cost": {
+        "volatiles": 520,
+        "silicates": 360,
+        "metals": 280,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 360,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1.32,
+          "newK": 0.31
+        }
+      ],
+      "desc": "Lock the envelope lattice into a stable fold index. Escort groups can now be carried as one indexed mass instead of a loose swarm, and propulsion curves reset."
+    },
+    {
+      "id": "t2_01",
+      "name": "M Piggyback Lattice Envelope Coil",
+      "tranche": 2,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_15",
+        "t1_12"
+      ],
+      "cost": {
+        "volatiles": 220,
+        "silicates": 150,
+        "metals": 110,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 180,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_m_piggyback_envelope_coil",
+          "name": "M Piggyback Lattice Envelope Coil"
+        }
+      ],
+      "desc": "Model nested standing waves of a piggyback fold and build them into an M drive coil so escorts ride an envelope without widening its transient signature."
+    },
+    {
+      "id": "t2_03",
+      "name": "Grapple-Hook Blink Darter Hull",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_15",
+        "t1_10"
+      ],
+      "cost": {
+        "volatiles": 260,
+        "silicates": 190,
+        "metals": 130,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 210,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_hook_darter"
+        }
+      ],
+      "desc": "A second-generation light Blink-Darter with grapple hooks, cold-seam baffles, and a micro-blink capacitor bank. It folds out of a fight and snaps onto an enemy blind quarter."
+    },
+    {
+      "id": "t2_10",
+      "name": "Siphon-Weft Harvest Grid & Asteroid Extractor",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_15",
+        "t1_06"
+      ],
+      "cost": {
+        "volatiles": 340,
+        "silicates": 250,
+        "metals": 180,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 265,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "comet_harvesting"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_bld_asteroid_phase_extractor",
+          "name": "Anchored Asteroid Phase-Siphon Extraction Building (Metals/Silicates)"
+        }
+      ],
+      "desc": "Link skimmer intakes into a shared harvest grid and anchor a phase-siphon extraction building on a large asteroid or moonlet, stripping comet tails and surface metals before ice sublimates."
+    },
+    {
+      "id": "t2_02",
+      "name": "Lantern Envelope Projector Hull",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_01",
+        "t2_03"
+      ],
+      "cost": {
+        "volatiles": 300,
+        "silicates": 220,
+        "metals": 160,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 240,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_lantern_projector"
+        }
+      ],
+      "desc": "Lay down the open cradle frame of the Lantern-Class Envelope Projector, the first dedicated medium Rift-Weaver piggyback carrier with four light cradles."
+    },
+    {
+      "id": "t2_04",
+      "name": "Coil-Pitch Micro-Blink",
+      "tranche": 2,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_03",
+        "t2_01"
+      ],
+      "cost": {
+        "volatiles": 280,
+        "silicates": 200,
+        "metals": 140,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 230,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "micro_blink_combat"
+        }
+      ],
+      "desc": "Tune coil pitch for sub-second field collapse so darters snap out of a weapon arc mid-combat and reappear on the enemy quarter."
+    },
+    {
+      "id": "t2_11",
+      "name": "Blink Transient Masking",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_03",
+        "t2_10"
+      ],
+      "cost": {
+        "volatiles": 360,
+        "silicates": 270,
+        "metals": 190,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 280,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "cold_running_stealth"
+        }
+      ],
+      "desc": "Fire a counter-phase pulse into the jump transient so the inverse-cube spike reads as background static instead of a fleet arrival."
+    },
+    {
+      "id": "t2_12",
+      "name": "M Coil-Coupled Peaker Core",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_01"
+      ],
+      "cost": {
+        "volatiles": 370,
+        "silicates": 275,
+        "metals": 195,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 290,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "rw_m_coil_coupler_core",
+          "name": "M Coil-Coupled Peaker Core"
+        }
+      ],
+      "desc": "Couple jump-coil charge banks directly to the reactor peaker loop in an M reactor socket, accepting ugly harmonics for faster envelope recharge."
+    },
+    {
+      "id": "t2_05",
+      "name": "Lantern Interior Envelope Cradle & Exterior M Hardpoint",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t2_02"
+      ],
+      "cost": {
+        "volatiles": 320,
+        "silicates": 230,
+        "metals": 170,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 250,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_lantern_projector",
+          "variantName": "Interior Nested Envelope Cradle + Exterior M Hardpoint",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Add an interior nested midship cradle and an exterior M hardpoint so the Lantern's envelope ring can hold a heavier escort without collapsing the outer fold."
+    },
+    {
+      "id": "t2_06",
+      "name": "Hook-Darter Exterior M Twin-Rail Blink Lance",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t2_04"
+      ],
+      "cost": {
+        "volatiles": 290,
+        "silicates": 210,
+        "metals": 150,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 225,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_hook_darter",
+          "variantName": "Exterior M Twin-Rail Blink Lance (Kinetic/ECCM)",
+          "delta": {
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Weld a twin-rail blink lance into the Hook-Darter dorsal spine, timed to fire exactly as the micro-blink field collapses with ECCM-assisted lock correction."
+    },
+    {
+      "id": "t2_09",
+      "name": "Tender Field Refit",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_02",
+        "t2_12"
+      ],
+      "cost": {
+        "volatiles": 350,
+        "silicates": 260,
+        "metals": 185,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 270,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "class_drydock_refit"
+        }
+      ],
+      "desc": "Turn a Bare-Wire Tender's field cranes into a class-scoped drydock rig capable of structural reactor, drive, and slot-geometry refits."
+    },
+    {
+      "id": "t2_13",
+      "name": "Active Lidar Ping Sweep",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_11"
+      ],
+      "cost": {
+        "volatiles": 330,
+        "silicates": 245,
+        "metals": 175,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 255,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "active_lidar_ping"
+        }
+      ],
+      "desc": "Sweep a wide active lidar fan before a fold. It paints a glowing lighthouse on the map, but knowing what is out there is worth the exposure."
+    },
+    {
+      "id": "t2_07",
+      "name": "M Darter Harness-Noise ECM Pod",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_06"
+      ],
+      "cost": {
+        "volatiles": 300,
+        "silicates": 220,
+        "metals": 155,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 235,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "rw_m_darter_jam_harness",
+          "name": "M Harness-Noise ECM Pod"
+        }
+      ],
+      "desc": "A strap-on M exterior pod broadcasting the sawtooth noise of a bad coil harness, blinding enemy locks with the sound of a dying jump."
+    },
+    {
+      "id": "t2_08",
+      "name": "M Envelope Resonance Shield Emitter",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_02",
+        "t2_09"
+      ],
+      "cost": {
+        "volatiles": 330,
+        "silicates": 245,
+        "metals": 175,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 260,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_m_envelope_shield_emitter",
+          "name": "M Envelope Resonance Shield Emitter (Shields/Shock Weakness)"
+        }
+      ],
+      "desc": "Liner panels tuned to the projector envelope frequency absorb energetic and shrapnel hits as a shield layer, while docked craft avoid shaking apart during piggyback folds. Weak to shock/EMP."
+    },
+    {
+      "id": "t2_14",
+      "name": "Manifold Weld Practice Tuning",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t2_09",
+        "t2_13"
+      ],
+      "cost": {
+        "volatiles": 410,
+        "silicates": 310,
+        "metals": 215,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 310,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "all",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "all",
+          "value": 1.04
+        }
+      ],
+      "desc": "Narrow optional tuning: practice awkward diagonal seam welds that hold a folded-plate hull together when jump geometry pulls it apart. Bounded logarithmic hull and armor gains."
+    },
+    {
+      "id": "t3_15",
+      "name": "Tranche III Gate: Fold Index Reset",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t2_14",
+        "t2_09",
+        "t2_15"
+      ],
+      "cost": {
+        "volatiles": 1400,
+        "silicates": 950,
+        "metals": 700,
+        "heavies": 220,
+        "exotics": 0
+      },
+      "researchSeconds": 850,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "sensors",
+          "newBase": 1.48,
+          "newK": 0.29
+        }
+      ],
+      "desc": "Seal the manifold-fold tables into a new sensor-index baseline. Phase geometry and heavy cruiser hulls become standard, and the sensor curve resets."
+    },
+    {
+      "id": "t3_01",
+      "name": "L Manifold-Fold Jump Keel Drive",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_15",
+        "t2_01"
+      ],
+      "cost": {
+        "volatiles": 650,
+        "silicates": 420,
+        "metals": 320,
+        "heavies": 80,
+        "exotics": 0
+      },
+      "researchSeconds": 480,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_l_manifold_fold_drive",
+          "name": "L Manifold-Fold Jump Keel Drive"
+        }
+      ],
+      "desc": "Fold reactor and coil geometry around a manifold crease in an L drive keel so heavy hulls jump farther without snapping their own keels."
+    },
+    {
+      "id": "t3_02",
+      "name": "Slipstream Phase Skimmer Hull",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_15",
+        "t2_10"
+      ],
+      "cost": {
+        "volatiles": 720,
+        "silicates": 500,
+        "metals": 380,
+        "heavies": 100,
+        "exotics": 0
+      },
+      "researchSeconds": 540,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_phase_corsair"
+        }
+      ],
+      "desc": "A medium Phase Skimmer built around a broad slipstream wedge, a nested light bay, and a cold-running thermal mantle that lets it graze volatile plumes."
+    },
+    {
+      "id": "t3_09",
+      "name": "Deep-Core Ore Sluice & Deep-Core Mining",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_15",
+        "t2_10"
+      ],
+      "cost": {
+        "volatiles": 920,
+        "silicates": 650,
+        "metals": 470,
+        "heavies": 145,
+        "exotics": 0
+      },
+      "researchSeconds": 660,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "deep_core_mining"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_bld_deep_core_sluice",
+          "name": "Anchored Moonlet Deep-Core Sluice Building (Heavies/Metals)"
+        }
+      ],
+      "desc": "Cut a deep-core sluice into a skimmer belly and anchor a moonlet deep-core building to crack nickel-iron planetoids for the metals a growing fleet cannot scavenge."
+    },
+    {
+      "id": "t3_03",
+      "name": "Seam-Weld Manifold Cruiser Hull",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_01",
+        "t3_02"
+      ],
+      "cost": {
+        "volatiles": 900,
+        "silicates": 620,
+        "metals": 460,
+        "heavies": 140,
+        "exotics": 0
+      },
+      "researchSeconds": 640,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_manifold_cruiser"
+        }
+      ],
+      "desc": "Lay down the heavy folded-plate keel of the Seam-Weld Manifold Cruiser, a brawler built to keep firing while its jump manifold screams."
+    },
+    {
+      "id": "t3_04",
+      "name": "Phase Corsair Exterior S/M Talon Blades & Interior Bay",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_02"
+      ],
+      "cost": {
+        "volatiles": 780,
+        "silicates": 540,
+        "metals": 410,
+        "heavies": 110,
+        "exotics": 0
+      },
+      "researchSeconds": 570,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_phase_corsair",
+          "variantName": "Exterior S/M Phase-Talon Blades + Interior Light Bay",
+          "delta": {
+            "S": 1,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Mount raked exterior S/M phase-talon blades along the Corsair slipstream edge and open an interior light bay for a scout craft, useful against comet ice and light hulls."
+    },
+    {
+      "id": "t3_11",
+      "name": "Burnthrough ECCM Arrays",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_01",
+        "t2_13"
+      ],
+      "cost": {
+        "volatiles": 900,
+        "silicates": 630,
+        "metals": 450,
+        "heavies": 135,
+        "exotics": 0
+      },
+      "researchSeconds": 650,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "eccm_burnthrough"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "rw_l_eccm_burnthrough_array",
+          "name": "L Burnthrough ECCM Array (Burn-through)"
+        }
+      ],
+      "desc": "Overdrive the passive array during a burnthrough sweep, punching through enemy jamming at the cost of a very bright self-signature."
+    },
+    {
+      "id": "t3_12",
+      "name": "Anchored Moonlet Phase-Capacitor Energy Collector",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_09"
+      ],
+      "cost": {
+        "volatiles": 860,
+        "silicates": 600,
+        "metals": 440,
+        "heavies": 125,
+        "exotics": 0
+      },
+      "researchSeconds": 620,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_bld_moonlet_phase_collector",
+          "name": "Anchored Moonlet Phase-Capacitor Energy Collector Building (Sector Power)"
+        }
+      ],
+      "desc": "Anchor a phase-capacitor collector on a moonlet building site to harvest stellar and field flux into sector storage, powering extractors, dockyards, and gate throats."
+    },
+    {
+      "id": "t3_05",
+      "name": "Manifold Cruiser Exterior M/L Broadside Rails",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_03"
+      ],
+      "cost": {
+        "volatiles": 980,
+        "silicates": 680,
+        "metals": 500,
+        "heavies": 155,
+        "exotics": 0
+      },
+      "researchSeconds": 690,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_manifold_cruiser",
+          "variantName": "Exterior M/L Seam-Weld Broadside Rails (Kinetic/Shrapnel)",
+          "delta": {
+            "M": 1,
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Weld long exterior M and L broadside rails along the Cruiser folded seams, braced against hull jump-frame torsion to fire kinetic shrapnel salvos."
+    },
+    {
+      "id": "t3_06",
+      "name": "L Phase-Slip Micro-Blink Drive",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_02",
+        "t3_04"
+      ],
+      "cost": {
+        "volatiles": 840,
+        "silicates": 580,
+        "metals": 430,
+        "heavies": 120,
+        "exotics": 0
+      },
+      "researchSeconds": 610,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_l_phase_slip_drive",
+          "name": "L Phase-Slip Micro-Blink Drive"
+        }
+      ],
+      "desc": "A medium-hull micro-blink drive that lets a skimmer slip sideways in phase space instead of wasting time turning to face a threat."
+    },
+    {
+      "id": "t3_07",
+      "name": "L Heavy Coil Anchor-Weave Drive",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_03",
+        "t3_01"
+      ],
+      "cost": {
+        "volatiles": 1000,
+        "silicates": 700,
+        "metals": 520,
+        "heavies": 165,
+        "exotics": 0
+      },
+      "researchSeconds": 710,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_l_anchor_weave_drive",
+          "name": "L Heavy Coil Anchor-Weave Jump Drive"
+        }
+      ],
+      "desc": "Weave heavy coils in an anchor pattern around a Cruiser keel so its mass does not collapse the jump envelope it carries."
+    },
+    {
+      "id": "t3_13",
+      "name": "L Overpressure Salt-Cooled Core",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_03",
+        "t3_11"
+      ],
+      "cost": {
+        "volatiles": 1120,
+        "silicates": 770,
+        "metals": 570,
+        "heavies": 185,
+        "exotics": 0
+      },
+      "researchSeconds": 760,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "rw_l_overpressure_salt_core",
+          "name": "L Overpressure Salt-Cooled Core"
+        }
+      ],
+      "desc": "Run a Cruiser reactor hot under a molten-salt jacket. Coolant lines tick like a clock and coils recharge like a hammer while radiators fight the heat load."
+    },
+    {
+      "id": "t3_08",
+      "name": "Cruiser Exterior M Belted Ablative Sponsons & PD Sockets",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_05"
+      ],
+      "cost": {
+        "volatiles": 960,
+        "silicates": 670,
+        "metals": 490,
+        "heavies": 150,
+        "exotics": 0
+      },
+      "researchSeconds": 675,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_manifold_cruiser",
+          "variantName": "Exterior M Belted Ablative Sponsons + S PD/Radiator Sockets",
+          "delta": {
+            "M": 2,
+            "S": 1
+          }
+        }
+      ],
+      "desc": "Bolt belted ablative M sponsons over the Cruiser midships, adding S point-defense and radiator sockets so gunners have more ports and the reactor more shrapnel cover."
+    },
+    {
+      "id": "t3_10",
+      "name": "Exotic Salvage Claws",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_07",
+        "t3_09"
+      ],
+      "cost": {
+        "volatiles": 1080,
+        "silicates": 740,
+        "metals": 550,
+        "heavies": 175,
+        "exotics": 0
+      },
+      "researchSeconds": 735,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "exotic_salvage"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_bld_exotic_salvage_claws",
+          "name": "Anchored Exotic Salvage Claw & Containment Building (Exotics)"
+        }
+      ],
+      "desc": "Rig shielded recovery claws and containment jars for pulling exotic isotopes from wrecks, anomalies, and dead gate throats, and anchor a salvage containment building at the site."
+    },
+    {
+      "id": "t3_14",
+      "name": "Manifold Gunnery Telemetry Tuning",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "t3_05",
+        "t3_06"
+      ],
+      "cost": {
+        "volatiles": 1050,
+        "silicates": 720,
+        "metals": 540,
+        "heavies": 160,
+        "exotics": 0
+      },
+      "researchSeconds": 720,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "manifold-cruisers",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "manifold-cruisers",
+          "value": 1.04
+        }
+      ],
+      "desc": "Narrow optional tuning: feed folded-space range corrections into fire-control telemetry so broadside rails stay accurate across a collapsing manifold. Bounded logarithmic gains."
+    },
+    {
+      "id": "t4_15",
+      "name": "Tranche IV Gate: Loom Index Reset",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t3_10",
+        "t3_11",
+        "t3_15"
+      ],
+      "cost": {
+        "volatiles": 4800,
+        "silicates": 3300,
+        "metals": 2400,
+        "heavies": 950,
+        "exotics": 220
+      },
+      "researchSeconds": 2200,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "mining",
+          "newBase": 1.66,
+          "newK": 0.27
+        }
+      ],
+      "desc": "Certify the loom tables and reset the index again. Persistent wormhole gates and capital anchor moorages become the new nomad standard."
+    },
+    {
+      "id": "t4_01",
+      "name": "XL Throat-Metric Weave Drive",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_15",
+        "t3_01"
+      ],
+      "cost": {
+        "volatiles": 1900,
+        "silicates": 1300,
+        "metals": 950,
+        "heavies": 380,
+        "exotics": 60
+      },
+      "researchSeconds": 1100,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_xl_throat_metric_weave_drive",
+          "name": "XL Throat-Metric Weave Drive"
+        }
+      ],
+      "desc": "Measure the throat metric of a raw jump and weave a stable index tube through it in an XL drive socket, the engineering root of every Rift-Weaver gate."
+    },
+    {
+      "id": "t4_02",
+      "name": "Deep-Coil Anchor Moorage Hull",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_15",
+        "t3_12"
+      ],
+      "cost": {
+        "volatiles": 2400,
+        "silicates": 1650,
+        "metals": 1200,
+        "heavies": 480,
+        "exotics": 90
+      },
+      "researchSeconds": 1400,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_anchor_moorage"
+        }
+      ],
+      "desc": "Assemble a capital mobile moorage around six deep coil wells and a bespoke slipway gantry that can rethread and refit a hull in open vacuum."
+    },
+    {
+      "id": "t4_03",
+      "name": "Loom-Class Wormhole Gate-Weaver Hull",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_15",
+        "t3_09"
+      ],
+      "cost": {
+        "volatiles": 2700,
+        "silicates": 1900,
+        "metals": 1350,
+        "heavies": 540,
+        "exotics": 110
+      },
+      "researchSeconds": 1550,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_wormhole_gate_weaver"
+        }
+      ],
+      "desc": "Build the first capital gate-weaver: a loom-pylon frame wrapped around throat capacitors and a hot-spine anchor projector."
+    },
+    {
+      "id": "t4_04",
+      "name": "Persistent Wormhole Gates",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_03",
+        "t4_01"
+      ],
+      "cost": {
+        "volatiles": 3200,
+        "silicates": 2200,
+        "metals": 1550,
+        "heavies": 620,
+        "exotics": 150
+      },
+      "researchSeconds": 1800,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "wormhole_gate_construction"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_super_wormhole_gate_anchor",
+          "name": "Wormhole Gate-Anchor Superstructure (Persistent Throat)"
+        }
+      ],
+      "desc": "Anchor a persistent sector-to-sector wormhole gate superstructure that stays open after the loom departs, turning nomad drift routes into maintained index roads."
+    },
+    {
+      "id": "t4_05",
+      "name": "Anchor Moorage Bespoke Slipways & Orbital Dockyard",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_02",
+        "t4_03"
+      ],
+      "cost": {
+        "volatiles": 2800,
+        "silicates": 1950,
+        "metals": 1400,
+        "heavies": 560,
+        "exotics": 100
+      },
+      "researchSeconds": 1600,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "bespoke_hull_refit"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_super_orbital_dockyard",
+          "name": "Orbital Dockyard Superstructure (Capital/Titan Fabrication)"
+        }
+      ],
+      "desc": "Outfit a Deep-Coil Moorage for one-off ship-by-ship modification and anchor an Orbital Dockyard superstructure with slipways for capital and titan hull fabrication."
+    },
+    {
+      "id": "t4_09",
+      "name": "XL Gate-Throat Capacitor Bank",
+      "tranche": 4,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_03",
+        "t4_01"
+      ],
+      "cost": {
+        "volatiles": 3100,
+        "silicates": 2150,
+        "metals": 1500,
+        "heavies": 600,
+        "exotics": 135
+      },
+      "researchSeconds": 1750,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "rw_xl_gate_capacitor_bank",
+          "name": "XL Gate-Throat Capacitor Bank"
+        }
+      ],
+      "desc": "A bank of exotic-dielectric capacitors dumped straight into a gate throat, holding a wormhole open through a firefight."
+    },
+    {
+      "id": "t4_10",
+      "name": "Mega-Extractor Superstructure & Isotope Distillation",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_02",
+        "t3_10"
+      ],
+      "cost": {
+        "volatiles": 2900,
+        "silicates": 2000,
+        "metals": 1420,
+        "heavies": 570,
+        "exotics": 120
+      },
+      "researchSeconds": 1650,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_super_mega_extractor",
+          "name": "Mega-Extractor Superstructure (Asteroid/Moonlet Exotic Isotope)"
+        }
+      ],
+      "desc": "Anchor a mega-extractor superstructure across an asteroid or moonlet to crack recovered exotic sludge into usable isotopes in a rattling vacuum still, stretching scarce T4 feedstock."
+    },
+    {
+      "id": "t4_06",
+      "name": "Anchor Moorage Exterior S/M Spine Cradles",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_02",
+        "t4_05"
+      ],
+      "cost": {
+        "volatiles": 2550,
+        "silicates": 1750,
+        "metals": 1280,
+        "heavies": 510,
+        "exotics": 95
+      },
+      "researchSeconds": 1460,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_anchor_moorage",
+          "variantName": "Exterior S/M Twin-Anchor Spine Cradles + Interior Drydock Bays",
+          "delta": {
+            "S": 1,
+            "M": 2
+          }
+        }
+      ],
+      "desc": "Mount twin exterior anchor-spine cradles along the Moorage dorsal keel and expand interior drydock bays, holding repair gantries and defensive turrets on the same stressed frame."
+    },
+    {
+      "id": "t4_07",
+      "name": "Gate-Weaver Exterior M/L Loom Pylons",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_03",
+        "t4_04"
+      ],
+      "cost": {
+        "volatiles": 3000,
+        "silicates": 2050,
+        "metals": 1450,
+        "heavies": 580,
+        "exotics": 130
+      },
+      "researchSeconds": 1700,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_wormhole_gate_weaver",
+          "variantName": "Exterior M/L Loom-Pylon Gate Anchors",
+          "delta": {
+            "M": 1,
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Fit a second pair of exterior M/L loom pylons to stabilize the gate throat while adding hardpoints for close-in defense of the anchor."
+    },
+    {
+      "id": "t4_08",
+      "name": "L/XL Wormhole Beacon Lattice",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_04"
+      ],
+      "cost": {
+        "volatiles": 3350,
+        "silicates": 2300,
+        "metals": 1600,
+        "heavies": 650,
+        "exotics": 160
+      },
+      "researchSeconds": 1850,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "rw_xl_wormhole_beacon_lattice",
+          "name": "L/XL Wormhole Beacon Lattice"
+        }
+      ],
+      "desc": "String beacon repeaters across a gate throat so fleets on either side can read the far sector index before committing to transit."
+    },
+    {
+      "id": "t4_11",
+      "name": "XL Wormhole Transit Masking Array",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_04",
+        "t4_09"
+      ],
+      "cost": {
+        "volatiles": 3300,
+        "silicates": 2250,
+        "metals": 1580,
+        "heavies": 635,
+        "exotics": 155
+      },
+      "researchSeconds": 1820,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "rw_xl_wormhole_transit_mask",
+          "name": "XL Wormhole Transit Masking Array (ECM/Signature)"
+        }
+      ],
+      "desc": "Phase-cancel the throat flash of a wormhole transit so a gate can be used without broadcasting its exact endpoint to every listening hull."
+    },
+    {
+      "id": "t4_12",
+      "name": "XL Moorage Fleet Command Net",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_05",
+        "t4_06"
+      ],
+      "cost": {
+        "volatiles": 3050,
+        "silicates": 2100,
+        "metals": 1480,
+        "heavies": 590,
+        "exotics": 125
+      },
+      "researchSeconds": 1720,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "rw_xl_moorage_command_net",
+          "name": "XL Moorage Fleet Command Net (Command/Refit Control)"
+        }
+      ],
+      "desc": "Wire a moorage slipways and bays into one XL command net so a nomad clan can coordinate refits and launches from a single keel."
+    },
+    {
+      "id": "t4_13",
+      "name": "XL Spinal Gravitic Throat-Cutter Lance",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_07",
+        "t4_09"
+      ],
+      "cost": {
+        "volatiles": 3450,
+        "silicates": 2350,
+        "metals": 1650,
+        "heavies": 665,
+        "exotics": 170
+      },
+      "researchSeconds": 1900,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "rw_xl_gravitic_throat_lance",
+          "name": "XL Spinal Gravitic Throat-Cutter Lance (Energetic/Explosive)"
+        }
+      ],
+      "desc": "A weaponized gate-throat projector in an XL spinal socket that cuts a narrow gravitic tear across an enemy hull, delivering energetic explosive shock while pinching shut behind it."
+    },
+    {
+      "id": "t4_14",
+      "name": "Deep-Coil Armor Lattice Tuning",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t4_06",
+        "t4_11"
+      ],
+      "cost": {
+        "volatiles": 2750,
+        "silicates": 1900,
+        "metals": 1360,
+        "heavies": 545,
+        "exotics": 105
+      },
+      "researchSeconds": 1580,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "all",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "all",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow optional tuning: braid coil-coolant channels through the outer armor lattice so moorages and gate-weavers shrug off hits while coils stay cold. Bounded logarithmic gains."
+    },
+    {
+      "id": "t5_15",
+      "name": "Tranche V Gate: Space Is Just an Index",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t4_05",
+        "t4_04",
+        "t4_15"
+      ],
+      "cost": {
+        "volatiles": 20000,
+        "silicates": 14000,
+        "metals": 10500,
+        "heavies": 4200,
+        "exotics": 1600
+      },
+      "researchSeconds": 6000,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1.88,
+          "newK": 0.25
+        }
+      ],
+      "desc": "The final Rift-Weaver gate: bind every hull, beacon, and wormhole throat into one addressable field and reset the armor curve one last time. Space is just an index."
+    },
+    {
+      "id": "t5_01",
+      "name": "XL All-Roads Index Algebra Drive",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_15",
+        "t4_01"
+      ],
+      "cost": {
+        "volatiles": 7000,
+        "silicates": 4800,
+        "metals": 3600,
+        "heavies": 1400,
+        "exotics": 420
+      },
+      "researchSeconds": 3000,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_xl_all_roads_index_drive",
+          "name": "XL All-Roads Index Algebra Drive"
+        }
+      ],
+      "desc": "Collapse every drift route, beacon mark, and gate throat into one address algebra and package it as an XL drive. Space stops being distance and becomes an index lookup."
+    },
+    {
+      "id": "t5_02",
+      "name": "Cathedral Envelope Projector Hull",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t5_15",
+        "t4_02"
+      ],
+      "cost": {
+        "volatiles": 8500,
+        "silicates": 5800,
+        "metals": 4300,
+        "heavies": 1700,
+        "exotics": 520
+      },
+      "researchSeconds": 3600,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_envelope_carrier"
+        }
+      ],
+      "desc": "Raise the arched projector ribs of the Cathedral Envelope Projector, a capital carrier built to fold an entire swarm through one index point with eight medium cradles."
+    },
+    {
+      "id": "t5_04",
+      "name": "Span-Anchor Gate Loom Hull",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t5_15",
+        "t4_04"
+      ],
+      "cost": {
+        "volatiles": 13500,
+        "silicates": 9000,
+        "metals": 6800,
+        "heavies": 2700,
+        "exotics": 900
+      },
+      "researchSeconds": 4800,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_gate_titan"
+        }
+      ],
+      "desc": "Complete the Span-Anchor Gate Loom, a titan that stamps persistent wormhole gates across sectors and anchors them with twin pylon arrays."
+    },
+    {
+      "id": "t5_03",
+      "name": "Black-Seam Manifold Titan Hull",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t5_01",
+        "t5_02"
+      ],
+      "cost": {
+        "volatiles": 11000,
+        "silicates": 7500,
+        "metals": 5600,
+        "heavies": 2200,
+        "exotics": 700
+      },
+      "researchSeconds": 4200,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "rw_titan_manifold"
+        }
+      ],
+      "desc": "Lay the black-seam keel of a titan manifold brawler: folded armor, nested X-bore batteries, and enough mass to defend an index road without folding first."
+    },
+    {
+      "id": "t5_08",
+      "name": "Capital Construction Yards",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_02",
+        "t5_01"
+      ],
+      "cost": {
+        "volatiles": 10000,
+        "silicates": 6800,
+        "metals": 5100,
+        "heavies": 2000,
+        "exotics": 640
+      },
+      "researchSeconds": 4000,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "capital_construction"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_super_titan_dockyard_yard",
+          "name": "Titan Orbital Dockyard Yard (Capital Keel Assembly)"
+        }
+      ],
+      "desc": "Link projector cathedrals, anchor moorages, and a titan-grade orbital dockyard yard into a mobile capital construction complex capable of keel-scale assembly in deep space."
+    },
+    {
+      "id": "t5_09",
+      "name": "Alien Coil Integration",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_01",
+        "t4_10"
+      ],
+      "cost": {
+        "volatiles": 8000,
+        "silicates": 5500,
+        "metals": 4100,
+        "heavies": 1600,
+        "exotics": 650
+      },
+      "researchSeconds": 3400,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "alien_tech_integration"
+        }
+      ],
+      "desc": "Wire recovered alien coil fragments into Rift-Weaver index algebra, accepting non-Euclidean harmonics to squeeze more range and capability from every turn."
+    },
+    {
+      "id": "t5_13",
+      "name": "XL Swarm-Blink Dispatcher",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_02",
+        "t5_04"
+      ],
+      "cost": {
+        "volatiles": 8800,
+        "silicates": 6000,
+        "metals": 4500,
+        "heavies": 1750,
+        "exotics": 540
+      },
+      "researchSeconds": 3750,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "rw_xl_swarm_blink_dispatcher",
+          "name": "XL Swarm-Blink Dispatcher"
+        }
+      ],
+      "desc": "A formation-level jump dispatcher that staggers dozens of micro-blinks into a single rolling transient, letting darters blink out of weapon arcs as one indexed cloud."
+    },
+    {
+      "id": "t5_05",
+      "name": "Cathedral Interior Cradles & Exterior S/M PD Hardpoints",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t5_02",
+        "t5_08"
+      ],
+      "cost": {
+        "volatiles": 9200,
+        "silicates": 6300,
+        "metals": 4700,
+        "heavies": 1850,
+        "exotics": 575
+      },
+      "researchSeconds": 3900,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_envelope_carrier",
+          "variantName": "Interior Cathedral-Arch Cradles + Exterior S/M PD Hardpoints",
+          "delta": {
+            "S": 2,
+            "M": 2
+          }
+        }
+      ],
+      "desc": "Extend the Cathedral rib arches with interior envelope cradles and exterior S/M point-defense sockets so its swarm screen has teeth as well as fold reach."
+    },
+    {
+      "id": "t5_06",
+      "name": "Titan Exterior L/X Black-Seam Batteries",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t5_03"
+      ],
+      "cost": {
+        "volatiles": 12000,
+        "silicates": 8200,
+        "metals": 6100,
+        "heavies": 2400,
+        "exotics": 780
+      },
+      "researchSeconds": 4500,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_titan_manifold",
+          "variantName": "Exterior L/X Black-Seam Nested Batteries (Ballistic/Explosive)",
+          "delta": {
+            "L": 1,
+            "X": 1
+          }
+        }
+      ],
+      "desc": "Sink nested L/X heavy batteries along the Titan black seams, braced to keep firing ballistic explosive salvos while the hull manifold geometry is actively failing."
+    },
+    {
+      "id": "t5_07",
+      "name": "Gate-Loom Titan Exterior L/X Span Pylons",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t5_04",
+        "t5_09"
+      ],
+      "cost": {
+        "volatiles": 14500,
+        "silicates": 9700,
+        "metals": 7300,
+        "heavies": 2900,
+        "exotics": 980
+      },
+      "researchSeconds": 5100,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "rw_gate_titan",
+          "variantName": "Exterior L/X Span-Anchor Pylon Array (Spinal/ECCM)",
+          "delta": {
+            "L": 2,
+            "X": 1
+          }
+        }
+      ],
+      "desc": "Fit outward-spanning L/X anchor pylons to the Gate Loom, holding the throat wider and arming pylon roots with spinal ECCM-hardened batteries against gate-crashers."
+    },
+    {
+      "id": "t5_12",
+      "name": "XL Gate-Weaver Omni-Beacon Net",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_04",
+        "t5_13"
+      ],
+      "cost": {
+        "volatiles": 14000,
+        "silicates": 9400,
+        "metals": 7100,
+        "heavies": 2800,
+        "exotics": 950
+      },
+      "researchSeconds": 4950,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "rw_xl_omni_beacon_net",
+          "name": "XL Gate-Weaver Omni-Beacon Net"
+        }
+      ],
+      "desc": "A titan-scale beacon net indexing every linked gate and active fleet in a sector cluster, turning the Rift-Weaver road into a live map."
+    },
+    {
+      "id": "t5_10",
+      "name": "Dyson-Style Stellar Energy Array",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_05"
+      ],
+      "cost": {
+        "volatiles": 9000,
+        "silicates": 6200,
+        "metals": 4600,
+        "heavies": 1800,
+        "exotics": 555
+      },
+      "researchSeconds": 3800,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "rw_super_dyson_stellar_array",
+          "name": "Dyson-Style Stellar Energy Array (Sector Power Grid)"
+        }
+      ],
+      "desc": "A stellar-orbit superstructure of collector mirror petals and phase capacitors. It pours sector-scale power into orbital dockyards, mega-extractors, and persistent wormhole gates while feeding the Cathedral command lattice."
+    },
+    {
+      "id": "t5_11",
+      "name": "Titan Layered Ablatives Tuning",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_06"
+      ],
+      "cost": {
+        "volatiles": 11500,
+        "silicates": 7900,
+        "metals": 5900,
+        "heavies": 2300,
+        "exotics": 740
+      },
+      "researchSeconds": 4350,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "all",
+          "value": 1.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "all",
+          "value": 1.05
+        }
+      ],
+      "desc": "Narrow optional tuning: stack vacuum-sintered ablative layers over a titan folded frame, each scribed with coil relief cuts to spread a hit sideways. Bounded logarithmic gains."
+    },
+    {
+      "id": "t5_14",
+      "name": "Index Algebra Fire-Control Tuning",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_06",
+        "t5_07"
+      ],
+      "cost": {
+        "volatiles": 15000,
+        "silicates": 10100,
+        "metals": 7600,
+        "heavies": 3000,
+        "exotics": 1050
+      },
+      "researchSeconds": 5250,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "all",
+          "value": 1.05
+        },
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "all",
+          "value": 1.04
+        }
+      ],
+      "desc": "Narrow optional tuning: solve firing solutions as index offsets so titan and gate-loom batteries range-correct across folded space. Bounded logarithmic firepower and range gains."
+    }
+  ]
+}

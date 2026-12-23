@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SECTOR DRIFT // TACTICAL FLEET COMMAND</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/ui/hud.css" />
+  </head>
+  <body>
+    <div id="viewport">
+      <canvas id="gl-canvas"></canvas>
+      <canvas id="hud-canvas"></canvas>
+      <div id="hyperspace-flash"></div>
+    </div>
+
+    <!-- NEW DECOUPLED HUD + FULL-SCREEN 6-BRANCH R&D DAG (HudController) -->
+    <div id="hud-root"></div>
+
+    <!-- LIVE GAME PANES MOUNTED INSIDE HudController's F1 NAV & F2 REFIT DRAWER -->
+    <div id="external-cic-panes" style="display: none">
+      <!-- F1: NAV / ASTROMETRICS -->
+      <div id="pane-nav" class="cic-pane">
+        <div class="nav-grid">
+          <div class="slot-card">
+            <div class="slot-title"><span>SECTOR JUMP PLOTTER</span><span class="dim">SHARE KEY == RNG KEY</span></div>
+            <div class="form-row">
+              <label class="field"><span>UNIVERSE KEY</span><input id="input-key" type="text" value="KADESH-09" spellcheck="false" /></label>
+            </div>
+            <div class="form-row">
+              <label class="field coords">
+                <span>COORDS [X,Y,Z]</span>
+                <input id="input-sx" type="number" value="0" step="1" />
+                <input id="input-sy" type="number" value="0" step="1" />
+                <input id="input-sz" type="number" value="0" step="1" />
+              </label>
+              <label class="field">
+                <span>ENTRY RIM</span>
+                <select id="select-entry">
+                  <option value="auto" selected>AUTO (ADJACENT)</option>
+                  <option value="+x">+X RIM</option>
+                  <option value="-x">-X RIM</option>
+                  <option value="+z">+Z RIM</option>
+                  <option value="-z">-Z RIM</option>
+                  <option value="+y">+Y POLAR</option>
+                  <option value="-y">-Y POLAR</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row" style="margin-top: 6px">
+              <button id="btn-jump" class="hud-btn accent">ENGAGE HYPERSPACE JUMP</button>
+              <button id="btn-scan" class="hud-btn">SCAN NEAREST 1% SYSTEM</button>
+              <button id="btn-magnet" class="hud-btn">COPY MAGNET LINK</button>
+            </div>
+            <div class="dim" style="margin-top: 6px; font-size: 9.5px">
+              FRAME ORIGIN: <span id="stat-origin">0, 0, 0 km</span>
+            </div>
+          </div>
+
+          <div class="slot-card">
+            <div class="slot-title">
+              <span>NAV BEACONS / BOOKMARKS</span>
+              <button id="btn-add-beacon" class="hud-btn accent" style="padding: 2px 7px; font-size: 9px">+ MARK CURRENT</button>
+            </div>
+            <div id="beacon-list" class="scroll-list" style="max-height: 220px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F2: REFIT / HANGAR -->
+      <div id="pane-refit" class="cic-pane">
+        <div class="pane-toolbar">
+          <div id="refit-mode-bar" class="lab-tabs">
+            <button id="btn-refit-class" class="hud-btn accent">CLASS BLUEPRINT</button>
+            <button id="btn-refit-bespoke" class="hud-btn" title="Requires Advanced Moorage">BESPOKE HULL [LOCKED]</button>
+          </div>
+          <div class="lab-actions">
+            <button id="btn-deploy-shipyard" class="hud-btn">DEPLOY DRYDOCK (200F/100S)</button>
+            <button id="btn-upgrade-moorage" class="hud-btn">ADV. MOORAGE (350F/200S/120X)</button>
+          </div>
+        </div>
+        <div id="hangar-build-body" class="hangar-build-section"></div>
+        <div id="lab-loadout-body" class="lab-body"></div>
+      </div>
+    </div>
+
+    <!-- FIRST-LAUNCH SPECIES DOCTRINE MODAL -->
+    <div id="species-modal" class="species-modal hidden">
+      <div class="species-modal-card hud-panel">
+        <div class="panel-header">
+          <span>SECTOR DRIFT // SELECT FLEET DOCTRINE</span>
+          <span class="dim">7 ASYMMETRIC SPECIES</span>
+        </div>
+        <div class="species-modal-sub">
+          Choose your nomadic fleet's lineage and Tranche Tech Tree. Each species features bespoke hull classes, doctrine traits, and 75 branching technologies.
+        </div>
+        <div id="species-modal-grid" class="species-modal-grid"></div>
+        <div class="species-modal-footer">
+          <span id="species-modal-picked" class="dim">IRON CONCORD SELECTED</span>
+          <button id="btn-species-launch" class="hud-btn accent">LAUNCH NOMADIC FLEET →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

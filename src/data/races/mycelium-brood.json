@@ -1,0 +1,2539 @@
+{
+  "speciesId": "mycelium-brood",
+  "speciesName": "The Vespera Brood",
+  "epithet": "Chitin Spires & Endless Needles",
+  "accentColor": "#6be596",
+  "doctrineSummary": "The Vespera Brood wins by swarm arithmetic and organic-industrial attrition. Colossal Brood-Spires loiter behind battlespace debris, exhaling clouds of micro Needle-Drones and fast light Wasp-Cutters while Fuel-Leech Ticks drink volatile ices to keep the hive running. Spore-Mine Pods seed approach lanes and choke points, and Cocoon-Tenders serve as living class_drydock and bespoke_moorage yards that wrap ships in resin to mutate and refit them. Individual craft are tiny, cheap, and expected to die; berth counts and command weight are huge, and every engagement is a race to drown the enemy in needles before the brood runs out of biomass and metal.",
+  "taxonomyNotes": "No human naval bucket taxonomy applies. Vespera hulls are classed by biological instar and ecological function: micro dart swarmer (Needle-Drone), micro seed mine (Spore-Mine Pod), light vespid cutter (Wasp-Cutter / Wasp-Cutter Prime), light siphon skimmer (Fuel-Leech Tick / Fuel-Leech Matron), medium/ heavy organic-industrial cocoon tender and moorage (Cocoon-Tender, Cocoon-Moorage Matron), medium open-rack swarm carrier (Dart Swarm-Carrier), and colossal/titan Brood-Spires (Brood-Spire, Greater Brood-Spire). Their dock hierarchy uses class_drydock cocoon tenders for routine mutation and bespoke_moorage spires/moorage matrons for wholesale hull rewrites.",
+  "hulls": [
+    {
+      "id": "mbr-spore-skiff",
+      "name": "Spore-Skiff",
+      "speciesTaxon": "Vespera mycelia — motile spore glider",
+      "massScale": "micro",
+      "roleTags": [
+        "scout",
+        "harvester"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 6,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "A disposable spore-case light glider. Crews of three ride in a resin blister behind a chattering chemical drive, mapping ice seams and dying in droves."
+    },
+    {
+      "id": "mbr-wasp-cutter",
+      "name": "Wasp-Cutter",
+      "speciesTaxon": "Vespera mycelia — vespid chitin cutter",
+      "massScale": "light",
+      "roleTags": [
+        "combat",
+        "scout"
+      ],
+      "dockClass": "light",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 9,
+      "commandWeight": 2,
+      "hardpoints": {
+        "S": 3,
+        "M": 1
+      },
+      "unlockedByTechId": null,
+      "desc": "The brood's ubiquitous light warship: a jagged chitin dart with a wasp-waisted fuselage, four needle racks, and a cockpit that stinks of formic acid."
+    },
+    {
+      "id": "mbr-leech-tick",
+      "name": "Fuel-Leech Tick",
+      "speciesTaxon": "Vespera mycelia — volatile siphon skimmer",
+      "massScale": "light",
+      "roleTags": [
+        "skimmer",
+        "harvester"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 8,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 2
+      },
+      "unlockedByTechId": null,
+      "desc": "A lumpy, blind skimmer that latches onto comets with a ring of siphon needles. Its bladder tanks swell visibly as it drinks methane slush; crews sleep inside the tank walls."
+    },
+    {
+      "id": "mbr-needle-drone",
+      "name": "Needle-Drone",
+      "speciesTaxon": "Vespera mycelia — expendable dart swarmer",
+      "massScale": "micro",
+      "roleTags": [
+        "combat",
+        "scout"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 4,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t1_needle_drone",
+      "desc": "A single-pilot needle of grown chitin and stolen steel, barely larger than a torpedo. Cheap enough to be launched by the hundred and nasty enough to strip a frigate's sensors."
+    },
+    {
+      "id": "mbr-spore-mine-pod",
+      "name": "Spore-Mine Pod",
+      "speciesTaxon": "Vespera mycelia — drifting seed mine",
+      "massScale": "micro",
+      "roleTags": [
+        "gate_layer",
+        "stealth"
+      ],
+      "dockClass": "none",
+      "baySlots": 0,
+      "maxDockClass": "micro",
+      "facilityTier": "none",
+      "jumpEnvelopeKm": 3,
+      "commandWeight": 1,
+      "hardpoints": {
+        "S": 1
+      },
+      "unlockedByTechId": "t1_spore_mines",
+      "desc": "A dormant seed-casing packed with contact fuses, shrapnel needles, and a gas sac for scattering. It looks like ordinary asteroid debris until it blooms."
+    },
+    {
+      "id": "mbr-wasp-cutter-prime",
+      "name": "Wasp-Cutter Prime",
+      "speciesTaxon": "Vespera mycelia — second-instar vespid cutter",
+      "massScale": "light",
+      "roleTags": [
+        "combat",
+        "ew"
+      ],
+      "dockClass": "light",
+      "baySlots": 2,
+      "maxDockClass": "light",
+      "facilityTier": "light_bay",
+      "jumpEnvelopeKm": 12,
+      "commandWeight": 3,
+      "hardpoints": {
+        "S": 3,
+        "M": 2
+      },
+      "unlockedByTechId": "t2_cutter_prime",
+      "desc": "A hardened second-instar Cutter with thick cross-hatched plating, pheromone EW organs, and room for a medium stinger pod. It hunts in packs and preys on isolated escorts."
+    },
+    {
+      "id": "mbr-cocoon-tender",
+      "name": "Cocoon-Tender",
+      "speciesTaxon": "Vespera mycelia — organic-industrial drydock",
+      "massScale": "medium",
+      "roleTags": [
+        "drydock",
+        "harvester"
+      ],
+      "dockClass": "medium",
+      "baySlots": 6,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 14,
+      "commandWeight": 4,
+      "hardpoints": {
+        "S": 2,
+        "M": 1
+      },
+      "unlockedByTechId": "t2_cocoon_tender",
+      "desc": "A ribbed, slow-moving class_drydock that spins resin cocoons around docked craft. Inside, harvested gene-grafts mutate hulls while the crew works in warm darkness."
+    },
+    {
+      "id": "mbr-leech-matron",
+      "name": "Fuel-Leech Matron",
+      "speciesTaxon": "Vespera mycelia — heavy refinery skimmer",
+      "massScale": "heavy",
+      "roleTags": [
+        "skimmer",
+        "refinery",
+        "harvester"
+      ],
+      "dockClass": "light",
+      "baySlots": 4,
+      "maxDockClass": "light",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 16,
+      "commandWeight": 5,
+      "hardpoints": {
+        "S": 4,
+        "M": 2
+      },
+      "unlockedByTechId": "t3_leech_matron",
+      "desc": "A bloated heavy skimmer trailing siphon hoses like a jellyfish. It cracks comet ice into burnable fractions in a catalytic stomach while brood craft queue at its flanks to feed."
+    },
+    {
+      "id": "mbr-dart-swarm-carrier",
+      "name": "Dart Swarm-Carrier",
+      "speciesTaxon": "Vespera mycelia — medium swarm carrier",
+      "massScale": "medium",
+      "roleTags": [
+        "carrier",
+        "combat"
+      ],
+      "dockClass": "medium",
+      "baySlots": 72,
+      "maxDockClass": "medium",
+      "facilityTier": "class_drydock",
+      "jumpEnvelopeKm": 18,
+      "commandWeight": 6,
+      "hardpoints": {
+        "S": 6,
+        "M": 3,
+        "L": 1
+      },
+      "unlockedByTechId": "t3_dart_carrier",
+      "desc": "A medium carrier built around four open dart racks and a ventral cocoon cradle. It hauls whole needle swarms through fold space and spits them out in timed bursts."
+    },
+    {
+      "id": "mbr-brood-spire",
+      "name": "Brood-Spire",
+      "speciesTaxon": "Vespera mycelia — colossal carrier-moorage",
+      "massScale": "capital",
+      "roleTags": [
+        "carrier",
+        "moorage",
+        "drydock",
+        "flagship"
+      ],
+      "dockClass": "medium",
+      "baySlots": 168,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 26,
+      "commandWeight": 12,
+      "hardpoints": {
+        "S": 10,
+        "M": 4,
+        "L": 2,
+        "X": 1
+      },
+      "unlockedByTechId": "t4_brood_spire",
+      "desc": "A colossal chitin tower wrapped around salvaged ore hulls and reactor cores. Its hangar mouths exhale swarms while cocoon galleries swallow whole ships and mutate them."
+    },
+    {
+      "id": "mbr-cocoon-moorage",
+      "name": "Cocoon-Moorage Matron",
+      "speciesTaxon": "Vespera mycelia — heavy bespoke moorage",
+      "massScale": "heavy",
+      "roleTags": [
+        "moorage",
+        "drydock",
+        "refinery"
+      ],
+      "dockClass": "medium",
+      "baySlots": 24,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 22,
+      "commandWeight": 8,
+      "hardpoints": {
+        "S": 5,
+        "M": 2,
+        "L": 1
+      },
+      "unlockedByTechId": "t4_cocoon_moorage",
+      "desc": "A dedicated heavy moorage frame all gantry tendrils and resin sails. It is less a warship than a drifting organic shipyard that rewrites any brood hull unlucky enough to enter its cradle."
+    },
+    {
+      "id": "mbr-greater-brood-spire",
+      "name": "Greater Brood-Spire",
+      "speciesTaxon": "Vespera mycelia — apex titan spire",
+      "massScale": "titan",
+      "roleTags": [
+        "flagship",
+        "carrier",
+        "moorage",
+        "drydock"
+      ],
+      "dockClass": "medium",
+      "baySlots": 320,
+      "maxDockClass": "medium",
+      "facilityTier": "bespoke_moorage",
+      "jumpEnvelopeKm": 38,
+      "commandWeight": 20,
+      "hardpoints": {
+        "S": 18,
+        "M": 8,
+        "L": 4,
+        "X": 2,
+        "U": 1
+      },
+      "unlockedByTechId": "t5_greater_spire",
+      "desc": "A titan-scale flagship-moorage, part cathedral and part hive. Endless launch galleries darken space with needles while cocoon galleries rewrite entire fleets into new mutations."
+    }
+  ],
+  "tranches": [
+    {
+      "index": 1,
+      "name": "Sporefall Vanguard",
+      "theme": "First instar: motile spore gliders, leech skimming, and expendable needle clouds.",
+      "logReset": {
+        "baseMultiplier": 1,
+        "logK": 0.85
+      }
+    },
+    {
+      "index": 2,
+      "name": "Second Instar Molt",
+      "theme": "Hardened cutters, cocoon drydocks, and swarm fire-control chorus.",
+      "logReset": {
+        "baseMultiplier": 1.3,
+        "logK": 0.8
+      }
+    },
+    {
+      "index": 3,
+      "name": "Carrier Instar",
+      "theme": "Dart swarm-carriers, leech matrons, saturation racks, and cold-running stealth.",
+      "logReset": {
+        "baseMultiplier": 1.65,
+        "logK": 0.75
+      }
+    },
+    {
+      "index": 4,
+      "name": "Spire Instar",
+      "theme": "Colossal Brood-Spires, cocoon moorages, bespoke mutation, and capital grafting.",
+      "logReset": {
+        "baseMultiplier": 2.05,
+        "logK": 0.7
+      }
+    },
+    {
+      "index": 5,
+      "name": "Apex Brood",
+      "theme": "Titan Greater Brood-Spire, endless needle tempest, wormhole gates, and alien integration.",
+      "logReset": {
+        "baseMultiplier": 2.55,
+        "logK": 0.65
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t1_first_instar",
+      "name": "First Instar Awakening",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "tranche_gate",
+      "prereqs": [],
+      "cost": {
+        "volatiles": 50,
+        "silicates": 40,
+        "metals": 30,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 45,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1,
+          "newK": 0.85
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1,
+          "newK": 0.85
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1,
+          "newK": 0.85
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "sensors",
+          "newBase": 1,
+          "newK": 0.85
+        }
+      ],
+      "desc": "Dormant Vespera ganglia fire in a cold chondrite seam. The brood wakes, opens its first-instars, and establishes the baseline logarithmic tuning curves for hulls, weapons, sensors, and drive organs."
+    },
+    {
+      "id": "t1_leech_skim",
+      "name": "Volatile Leech Siphons",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_first_instar"
+      ],
+      "cost": {
+        "volatiles": 59,
+        "silicates": 46,
+        "metals": 36,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 54,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "volatiles_skimming"
+        }
+      ],
+      "desc": "Grow extendable siphon needles and bladder tanks on Fuel-Leech Ticks so they can drink methane and ammonia slush directly from comet tails without cracking the crust."
+    },
+    {
+      "id": "t1_chitin_weave",
+      "name": "S/M Chitin-Weave Armor Laminate",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_first_instar"
+      ],
+      "cost": {
+        "volatiles": 53,
+        "silicates": 42,
+        "metals": 32,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 48,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_sm_chitin_weave_armor",
+          "name": "S/M Chitin-Weave Armor Cassette (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "Layered glucosamine plates over salvaged steel ribs form a replaceable S/M exterior armor cassette. It resists kinetic and shrapnel impacts and can be regrown in the field."
+    },
+    {
+      "id": "t1_vespera_drift",
+      "name": "S Drift-Tendril Drive",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_first_instar"
+      ],
+      "cost": {
+        "volatiles": 62,
+        "silicates": 48,
+        "metals": 38,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 57,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "mbr_s_vespera_drift_drive",
+          "name": "S Vespera Drift-Tendril Drive"
+        }
+      ],
+      "desc": "A contractile flagella drive that steers light brood hulls along low-gravity drift arcs, conserving reaction mass while keeping a low thermal profile."
+    },
+    {
+      "id": "t1_spore_sense",
+      "name": "S Spore-Sense Optical/Lidar Array",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_vespera_drift"
+      ],
+      "cost": {
+        "volatiles": 83,
+        "silicates": 62,
+        "metals": 52,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 78,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_s_spore_sense_array",
+          "name": "S Spore-Sense Optical/Lidar Array"
+        }
+      ],
+      "desc": "Cultured photoreceptor veils replace glass optics in an S interior sensor bay. They read drive bloom and asteroid returns through dust-choked infrared."
+    },
+    {
+      "id": "t1_needle_drone",
+      "name": "Needle-Drone Broodline",
+      "tranche": 1,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t1_vespera_drift"
+      ],
+      "cost": {
+        "volatiles": 68,
+        "silicates": 52,
+        "metals": 42,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 63,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-needle-drone"
+        }
+      ],
+      "desc": "Cocoon a single-sortie micro-hull around a stolen-steel needle rack. The Needle-Drone is cheap, expendable, and launchable by the hundred from a Brood-Spire or carrier bay."
+    },
+    {
+      "id": "t1_spore_mines",
+      "name": "Spore-Mine Pod Broodline",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t1_leech_skim",
+        "t1_chitin_weave"
+      ],
+      "cost": {
+        "volatiles": 71,
+        "silicates": 54,
+        "metals": 44,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 66,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-spore-mine-pod"
+        }
+      ],
+      "desc": "Drifting seed-casings rigged with contact fuses, shrapnel needles, and gas sacs. Spore-Mine Pods seed choke points and turn quiet debris fields into lethal nurseries."
+    },
+    {
+      "id": "t1_chitin_mandible",
+      "name": "S Chitin Mandible Autocannon",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_chitin_weave"
+      ],
+      "cost": {
+        "volatiles": 80,
+        "silicates": 60,
+        "metals": 50,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 75,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "mbr_s_chitin_mandible",
+          "name": "S Chitin Mandible Autocannon (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "A paired jaw-cannon grown from meteoric chitin. This S exterior hardpoint module chews ablative plate at close range and scatters shell splinters as secondary shrapnel."
+    },
+    {
+      "id": "t1_needle_racks",
+      "name": "Needle-Drone Exterior S/M Rack Blisters",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_needle_drone"
+      ],
+      "cost": {
+        "volatiles": 77,
+        "silicates": 58,
+        "metals": 48,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 72,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-needle-drone",
+          "variantName": "Exterior S/M Needle-Rack Blisters",
+          "delta": {
+            "S": 2,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Graft two exterior S needle blisters and one centerline M pod onto the Needle-Drone spine, turning a one-way dart into a swarm gunner with heavier hardpoint geometry."
+    },
+    {
+      "id": "t1_mine_scatter",
+      "name": "Spore-Mine Pod Exterior Scatter Rack",
+      "tranche": 1,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t1_spore_mines"
+      ],
+      "cost": {
+        "volatiles": 74,
+        "silicates": 56,
+        "metals": 46,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 69,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-spore-mine-pod",
+          "variantName": "Exterior S Scatter-Rack (Stealth/Shrapnel)",
+          "delta": {
+            "S": 1
+          }
+        }
+      ],
+      "desc": "A compressed-gas exterior scatter rack flings mine pods across a volume in seconds. The pods stay cold-running and passive until their shrapnel fuses bloom."
+    },
+    {
+      "id": "t1_chemical_lure",
+      "name": "S Pheromone Chaff/ECM Emitter",
+      "tranche": 1,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t1_spore_sense"
+      ],
+      "cost": {
+        "volatiles": 86,
+        "silicates": 64,
+        "metals": 54,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 81,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_s_pheromone_chaff_ecm",
+          "name": "S Pheromone Chaff & ECM Cloud Emitter"
+        }
+      ],
+      "desc": "Vent ionized pheromone aerosols and metallic spore dust from an S utility bay. The cloud spoofs targeting returns, disrupting enemy lock solutions like chaff and ECM."
+    },
+    {
+      "id": "t1_vespera_piggyback",
+      "name": "Vespera Piggyback Envelope",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_needle_drone"
+      ],
+      "cost": {
+        "volatiles": 92,
+        "silicates": 68,
+        "metals": 58,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 87,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "jump_envelope_piggyback"
+        }
+      ],
+      "desc": "Chain brood fold sacs to a larger host vessel so micro-hulls ride wake bubbles across a system without carrying their own full jump organs."
+    },
+    {
+      "id": "t1_micro_blink",
+      "name": "Micro-Blink Emergence",
+      "tranche": 1,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t1_vespera_piggyback"
+      ],
+      "cost": {
+        "volatiles": 89,
+        "silicates": 66,
+        "metals": 56,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 84,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "micro_blink_combat"
+        }
+      ],
+      "desc": "Short, violent local folds let micro-hulls blink between debris shadows mid-fight. The transition burns raw spore fluid and leaves a stink of ozone."
+    },
+    {
+      "id": "t1_spore_plating",
+      "name": "Spore-Bloom Micro-Laminate Tuning",
+      "tranche": 1,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t1_chitin_mandible",
+        "t1_chemical_lure"
+      ],
+      "cost": {
+        "volatiles": 56,
+        "silicates": 44,
+        "metals": 34,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 51,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "all_vespera_hulls",
+          "value": 0.08
+        },
+        {
+          "type": "stat_mult",
+          "stat": "signature_reduction",
+          "scope": "needle_drones",
+          "value": 0.04
+        }
+      ],
+      "desc": "Narrow optional tuning: porous spore pockets soak kinetic shock and vent small decoy puffs when breached. Diminishing logarithmic returns; it never replaces armor or slot unlocks."
+    },
+    {
+      "id": "t1_turn_tendrils",
+      "name": "Reaction Tendril Trim",
+      "tranche": 1,
+      "branch": "propulsion",
+      "kind": "multiplier",
+      "prereqs": [
+        "t1_needle_racks",
+        "t1_mine_scatter"
+      ],
+      "cost": {
+        "volatiles": 65,
+        "silicates": 50,
+        "metals": 40,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 60,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "turn_rate",
+          "scope": "all_vespera_hulls",
+          "value": 0.08
+        },
+        {
+          "type": "stat_mult",
+          "stat": "speed",
+          "scope": "micro_hulls",
+          "value": 0.05
+        }
+      ],
+      "desc": "Narrow optional tuning: bundle contractile flagella sideways to snap needle hulls around faster. Bounded logarithmic gains in turn rate and micro-hull speed."
+    },
+    {
+      "id": "t2_instar_molt",
+      "name": "Second Instar Molt",
+      "tranche": 2,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t1_first_instar",
+        "t1_micro_blink",
+        "t1_spore_plating"
+      ],
+      "cost": {
+        "volatiles": 140,
+        "silicates": 120,
+        "metals": 90,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 120,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1.3,
+          "newK": 0.8
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 1.3,
+          "newK": 0.8
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "sensors",
+          "newBase": 1.3,
+          "newK": 0.8
+        }
+      ],
+      "desc": "The brood sheds its brittle first exoskeleton and grows a vascular carapace. Propulsion, weapons, and sensor curves reset for second-instar hulls and modules."
+    },
+    {
+      "id": "t2_fuel_tap",
+      "name": "Comet Fuel-Tap Glands",
+      "tranche": 2,
+      "branch": "propulsion",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_instar_molt",
+        "t1_leech_skim"
+      ],
+      "cost": {
+        "volatiles": 155,
+        "silicates": 132,
+        "metals": 99,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 135,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "comet_harvesting"
+        }
+      ],
+      "desc": "Specialized gland clusters digest dirty cometary ice and separate water, ammonia, and hydrocarbons in one pass, unlocking direct comet harvesting."
+    },
+    {
+      "id": "t2_cocoon_tender",
+      "name": "Cocoon-Tender Broodline",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_instar_molt",
+        "t1_chitin_weave"
+      ],
+      "cost": {
+        "volatiles": 175,
+        "silicates": 148,
+        "metals": 111,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 155,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-cocoon-tender"
+        }
+      ],
+      "desc": "A ribbed organic-industrial medium tender with a class_drydock cradle. It spins resin cocoons around docked craft while gene-grafts mutate their hulls."
+    },
+    {
+      "id": "t2_chitin_lattice",
+      "name": "M Cross-Hatched Chitin Lattice Armor",
+      "tranche": 2,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_instar_molt",
+        "t1_chitin_weave"
+      ],
+      "cost": {
+        "volatiles": 145,
+        "silicates": 124,
+        "metals": 93,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 125,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_m_chitin_lattice_armor",
+          "name": "M Cross-Hatched Chitin Lattice Armor Belt (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "Diagonal chitin struts braced between hull frames form an M exterior armor belt. Sacrificial seams flex under kinetic fire and shed shrapnel spall instead of shattering."
+    },
+    {
+      "id": "t2_needle_bloom",
+      "name": "M Needle Bloom Salvo Pod",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_chitin_lattice"
+      ],
+      "cost": {
+        "volatiles": 160,
+        "silicates": 136,
+        "metals": 102,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 140,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "mbr_m_needle_bloom_pod",
+          "name": "M Needle Bloom Salvo Pod (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "Magazine pods ripen new needles between salvos from internal spore beds. This M hardpoint module turns sustained fire into a continuous metallic cough."
+    },
+    {
+      "id": "t2_echolocation",
+      "name": "Chitin Echolocation Active Lidar",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_chitin_lattice",
+        "t2_fuel_tap"
+      ],
+      "cost": {
+        "volatiles": 195,
+        "silicates": 164,
+        "metals": 123,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 175,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "active_lidar_ping"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_m_chitin_echolocation_lidar",
+          "name": "M Chitin Echolocation Active Lidar Array"
+        }
+      ],
+      "desc": "Piezoelectric chitin plates click across broad frequencies, painting hard returns from asteroids, wrecks, and stealthed hulls and enabling active lidar pings."
+    },
+    {
+      "id": "t2_cocoon_reactor",
+      "name": "M Mycelial Bloom Reactor",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_cocoon_tender"
+      ],
+      "cost": {
+        "volatiles": 190,
+        "silicates": 160,
+        "metals": 120,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 170,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "mbr_m_mycelial_bloom_reactor",
+          "name": "M Mycelial Bloom Reactor"
+        }
+      ],
+      "desc": "A living reactor stack grown in a nutrient bath. Its slow metabolic burn produces reliable megawatts from refinery sludge and powers larger S/M/L module fits."
+    },
+    {
+      "id": "t2_swarm_fire_control",
+      "name": "M Swarm Fire-Control Chorus Node",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_cocoon_tender",
+        "t2_fuel_tap"
+      ],
+      "cost": {
+        "volatiles": 165,
+        "silicates": 140,
+        "metals": 105,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 145,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_m_swarm_fire_control",
+          "name": "M Swarm Fire-Control Chorus (ECCM/Targeting)"
+        }
+      ],
+      "desc": "Interlinked ganglion computers assign targets by pheromone priority. This M interior EW module keeps hundreds of tiny guns on one weak seam while filtering friendly signals."
+    },
+    {
+      "id": "t2_cutter_prime",
+      "name": "Wasp-Cutter Prime Broodline",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t2_needle_bloom",
+        "t2_instar_molt"
+      ],
+      "cost": {
+        "volatiles": 170,
+        "silicates": 144,
+        "metals": 108,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 150,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-wasp-cutter-prime"
+        }
+      ],
+      "desc": "A hardened second-instar light cutter with cross-hatched plating, pheromone EW organs, and room for an M stinger pod. Primes shepherd needle clouds against escorts."
+    },
+    {
+      "id": "t2_drydock_refit",
+      "name": "Cocoon Drydock Refit",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t2_cocoon_reactor",
+        "t2_cocoon_tender"
+      ],
+      "cost": {
+        "volatiles": 180,
+        "silicates": 152,
+        "metals": 114,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 160,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "class_drydock_refit"
+        }
+      ],
+      "desc": "Formalizes the Cocoon-Tender as a mobile class_drydock. Vessels enter wrapped in silk and emerge with refitted hardpoints, reformed armor, and new organ modules."
+    },
+    {
+      "id": "t2_spore_cloud_ew",
+      "name": "M Spore-Cloud ECM & PD Flak Emitter",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_swarm_fire_control"
+      ],
+      "cost": {
+        "volatiles": 200,
+        "silicates": 168,
+        "metals": 126,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 180,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_m_spore_cloud_pd_ecm",
+          "name": "M Spore-Cloud ECM & Point-Defense Flak Emitter"
+        }
+      ],
+      "desc": "Dispersed metallic spore dust reflects radar as ECM while hard spore-flecks intercept ballistic munitions as point-defense flak. One M utility bay, two defensive layers."
+    },
+    {
+      "id": "t2_blink_school",
+      "name": "Blink-School Formation Tuning",
+      "tranche": 2,
+      "branch": "jump_exotics",
+      "kind": "multiplier",
+      "prereqs": [
+        "t2_needle_bloom",
+        "t2_echolocation"
+      ],
+      "cost": {
+        "volatiles": 210,
+        "silicates": 176,
+        "metals": 132,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 190,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "jump_range",
+          "scope": "micro_hulls",
+          "value": 0.06
+        },
+        {
+          "type": "stat_mult",
+          "stat": "accel",
+          "scope": "micro_hulls",
+          "value": 0.05
+        }
+      ],
+      "desc": "Narrow optional tuning: stagger micro-folds so needle schools leapfrog across a battlespace in pulses. Bounded logarithmic gains in jump reach and acceleration."
+    },
+    {
+      "id": "t2_cutter_stinger",
+      "name": "Exterior M Heavy Stinger Pod",
+      "tranche": 2,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t2_cutter_prime"
+      ],
+      "cost": {
+        "volatiles": 185,
+        "silicates": 156,
+        "metals": 117,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 165,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-wasp-cutter-prime",
+          "variantName": "Exterior M Heavy Stinger Pod (Ballistic/Shrapnel)",
+          "delta": {
+            "S": -1,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Trade one exterior S socket for an armored M stinger pod firing bursts of ballistic armor-piercing chitin darts with shrapnel blooms. It turns the Cutter Prime into an escort killer."
+    },
+    {
+      "id": "t2_eccm_pheromone",
+      "name": "M Pheromone Discrimination ECCM",
+      "tranche": 2,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_spore_cloud_ew"
+      ],
+      "cost": {
+        "volatiles": 205,
+        "silicates": 172,
+        "metals": 129,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 185,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_m_eccm_pheromone_filter",
+          "name": "M ECCM Pheromone Discrimination Filter (Burn-through)"
+        }
+      ],
+      "desc": "Crews smell authentic brood signals through enemy jamming. The M ECCM filter isolates friendly pheromone codes and burns through electronic haze without stopping."
+    },
+    {
+      "id": "t2_cocoon_shell",
+      "name": "Anchored Asteroid Spore-Extractor Building",
+      "tranche": 2,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t2_drydock_refit",
+        "t2_cocoon_reactor"
+      ],
+      "cost": {
+        "volatiles": 150,
+        "silicates": 128,
+        "metals": 96,
+        "heavies": 0,
+        "exotics": 0
+      },
+      "researchSeconds": 130,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_bld_asteroid_spore_extractor",
+          "name": "Anchored Asteroid Spore-Extractor Building (Metals/Silicates)"
+        }
+      ],
+      "desc": "Anchor a resin-rooted extractor onto a large asteroid or moonlet surface slot. It drills metals and silicates, refines resin locally, and turns a drifting rock into a persistent brood outpost."
+    },
+    {
+      "id": "t3_instar_gate",
+      "name": "Third Instar Carrier Gate",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t2_instar_molt",
+        "t2_drydock_refit",
+        "t2_cocoon_shell"
+      ],
+      "cost": {
+        "volatiles": 220,
+        "silicates": 190,
+        "metals": 150,
+        "heavies": 55,
+        "exotics": 0
+      },
+      "researchSeconds": 240,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 1.65,
+          "newK": 0.75
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 1.65,
+          "newK": 0.75
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "mining",
+          "newBase": 1.65,
+          "newK": 0.75
+        }
+      ],
+      "desc": "The brood commits to carrier biology. Cocoon-fed reactors swell, hollow berths open, and propulsion, armor, and mining curves reset for the third instar."
+    },
+    {
+      "id": "t3_chitin_carapace",
+      "name": "L Dense Chitin Carapace & Spore-Shield Emitter",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_instar_gate",
+        "t2_chitin_lattice"
+      ],
+      "cost": {
+        "volatiles": 226,
+        "silicates": 195,
+        "metals": 154,
+        "heavies": 59,
+        "exotics": 0
+      },
+      "researchSeconds": 248,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_l_chitin_carapace_shield",
+          "name": "L Dense Chitin Carapace Belt & Spore-Shield Emitter"
+        }
+      ],
+      "desc": "Fused L armor slabs turn medium kinetic fire, while a spore-field shield blister absorbs energetic and shrapnel hits and must be protected against shock/EMP."
+    },
+    {
+      "id": "t3_void_skimmer",
+      "name": "L Void-Skim Intake Veil Drive",
+      "tranche": 3,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_instar_gate",
+        "t2_fuel_tap"
+      ],
+      "cost": {
+        "volatiles": 238,
+        "silicates": 205,
+        "metals": 162,
+        "heavies": 67,
+        "exotics": 0
+      },
+      "researchSeconds": 264,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "mbr_l_void_skim_drive",
+          "name": "L Void-Skim Intake Veil Drive"
+        }
+      ],
+      "desc": "Intake veils scoop rarefied gas and dust along the flight path and feed it into reaction chambers, letting larger brood hulls accelerate through debris fields."
+    },
+    {
+      "id": "t3_leech_matron",
+      "name": "Fuel-Leech Matron",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_instar_gate",
+        "t2_fuel_tap"
+      ],
+      "cost": {
+        "volatiles": 244,
+        "silicates": 210,
+        "metals": 166,
+        "heavies": 71,
+        "exotics": 0
+      },
+      "researchSeconds": 272,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-leech-matron"
+        }
+      ],
+      "desc": "A bloated heavy skimmer-refinery trailing siphon hoses like a jellyfish. It cracks comet ice into burnable fractions on board and feeds the whole brood."
+    },
+    {
+      "id": "t3_leech_refinery",
+      "name": "L Leech Cracking Gland Refinery Module",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_leech_matron"
+      ],
+      "cost": {
+        "volatiles": 250,
+        "silicates": 215,
+        "metals": 170,
+        "heavies": 75,
+        "exotics": 0
+      },
+      "researchSeconds": 280,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_l_leech_cracking_gland",
+          "name": "L Leech Cracking Gland Refinery Module"
+        }
+      ],
+      "desc": "A catalytic stomach organ that cracks heavy volatiles into burnable reaction fractions and leaves tarry residue for armor resin. Fits an L interior utility slot."
+    },
+    {
+      "id": "t3_dart_carrier",
+      "name": "Dart Swarm-Carrier",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t3_void_skimmer",
+        "t2_drydock_refit"
+      ],
+      "cost": {
+        "volatiles": 256,
+        "silicates": 220,
+        "metals": 174,
+        "heavies": 79,
+        "exotics": 0
+      },
+      "researchSeconds": 288,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-dart-swarm-carrier"
+        }
+      ],
+      "desc": "A medium carrier hull built around four open dart racks and a ventral cocoon cradle. It hauls needle swarms through fold space and launches them in timed bursts."
+    },
+    {
+      "id": "t3_hive_telemetry",
+      "name": "L Hive Telemetry Ganglia Relay",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_void_skimmer",
+        "t2_echolocation"
+      ],
+      "cost": {
+        "volatiles": 286,
+        "silicates": 245,
+        "metals": 194,
+        "heavies": 99,
+        "exotics": 0
+      },
+      "researchSeconds": 328,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_l_hive_telemetry_relay",
+          "name": "L Hive Telemetry Ganglia Relay (ECCM/Command)"
+        }
+      ],
+      "desc": "Distributed ganglion relays let a spire coordinate hundreds of tiny craft as one organism, extending lidar-range telemetry and ECCM filtering across the brood net."
+    },
+    {
+      "id": "t3_needle_saturation",
+      "name": "L Needle Saturation Rack Battery",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_chitin_carapace",
+        "t3_void_skimmer"
+      ],
+      "cost": {
+        "volatiles": 268,
+        "silicates": 230,
+        "metals": 182,
+        "heavies": 87,
+        "exotics": 0
+      },
+      "researchSeconds": 304,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "mbr_l_needle_saturation_rack",
+          "name": "L Needle Saturation Rack Battery (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "Every bay empties at once. This L exterior battery fills a target volume with kinetic darts and shrapnel clouds, collapsing shields through sheer hit count."
+    },
+    {
+      "id": "t3_carrier_bay_weave",
+      "name": "Dart Carrier Interior Bay & Exterior Hardpoints",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_dart_carrier"
+      ],
+      "cost": {
+        "volatiles": 262,
+        "silicates": 225,
+        "metals": 178,
+        "heavies": 83,
+        "exotics": 0
+      },
+      "researchSeconds": 296,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-dart-swarm-carrier",
+          "variantName": "Interior Drone-Bay Galleries + Exterior S/M Hardpoints",
+          "delta": {
+            "S": 2,
+            "M": 2
+          }
+        }
+      ],
+      "desc": "Resin lattices divide hangar decks into hundreds of tiny interior drone berths while exterior S/M hardpoints guard the launch mouths. More hulls per cubic meter than rigid racks."
+    },
+    {
+      "id": "t3_needle_swarm_racks",
+      "name": "Needle-Drone Exterior S Swarm Racks",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t3_needle_saturation",
+        "t1_needle_racks"
+      ],
+      "cost": {
+        "volatiles": 274,
+        "silicates": 235,
+        "metals": 186,
+        "heavies": 91,
+        "exotics": 0
+      },
+      "researchSeconds": 312,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-needle-drone",
+          "variantName": "Exterior S Swarm Racks + Interior Micro-Bay",
+          "delta": {
+            "S": 3,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Rebuild the Needle-Drone spine with three extra exterior S racks, an M centerline launcher, and a tiny interior micro-bay. Overstuffed and fragile, but it empties a swarm cell in one pass."
+    },
+    {
+      "id": "t3_spore_molt",
+      "name": "L Thermal Radiator Frond & Cold-Hull Mask",
+      "tranche": 3,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_chitin_carapace",
+        "t3_needle_saturation"
+      ],
+      "cost": {
+        "volatiles": 232,
+        "silicates": 200,
+        "metals": 158,
+        "heavies": 63,
+        "exotics": 0
+      },
+      "researchSeconds": 256,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_l_radiator_cold_mask",
+          "name": "L Thermal Radiator Frond & Cold-Hull Mask"
+        }
+      ],
+      "desc": "Scrape active skin and seal drive blooms under cooled resin masks beside folding radiator fronds. The L utility module vents weapon heat and counters incoming heat effects."
+    },
+    {
+      "id": "t3_beacon_nursery",
+      "name": "Nursery Beacon Network",
+      "tranche": 3,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_hive_telemetry",
+        "t3_leech_refinery"
+      ],
+      "cost": {
+        "volatiles": 298,
+        "silicates": 255,
+        "metals": 202,
+        "heavies": 107,
+        "exotics": 0
+      },
+      "researchSeconds": 344,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "nav_beacon_network"
+        }
+      ],
+      "desc": "Spore buoys grow navigational jump beacons along brood routes. Each half-plant, half-transponder relay extends the navigation network from local dust and trace metals."
+    },
+    {
+      "id": "t3_silent_molt",
+      "name": "Cold-Running Stealth Molt",
+      "tranche": 3,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t3_spore_molt",
+        "t3_hive_telemetry"
+      ],
+      "cost": {
+        "volatiles": 292,
+        "silicates": 250,
+        "metals": 198,
+        "heavies": 103,
+        "exotics": 0
+      },
+      "researchSeconds": 336,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "cold_running_stealth"
+        }
+      ],
+      "desc": "Ships enter torpor during approach, dimming reactors and letting heated tissues cool behind radiator fronds. They drift like dead asteroids until the moment they open fire."
+    },
+    {
+      "id": "t3_acid_spore_warhead",
+      "name": "L Acid-Spore Thermal Warhead",
+      "tranche": 3,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_needle_saturation",
+        "t3_carrier_bay_weave"
+      ],
+      "cost": {
+        "volatiles": 280,
+        "silicates": 240,
+        "metals": 190,
+        "heavies": 95,
+        "exotics": 0
+      },
+      "researchSeconds": 320,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "mbr_l_acid_spore_warhead",
+          "name": "L Acid-Spore Energetic/Heat Warhead Gland"
+        }
+      ],
+      "desc": "An L weapon module carrying digestive exothermic enzymes. Hits apply heat and corrosive shock to armor seams, leaving near-missed plate pitted and structurally weak."
+    },
+    {
+      "id": "t3_jump_bloom",
+      "name": "Anchored Moonlet Spore-Sail Energy Collector",
+      "tranche": 3,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t3_beacon_nursery",
+        "t3_carrier_bay_weave"
+      ],
+      "cost": {
+        "volatiles": 304,
+        "silicates": 260,
+        "metals": 206,
+        "heavies": 111,
+        "exotics": 0
+      },
+      "researchSeconds": 352,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_bld_moonlet_spore_sail_collector",
+          "name": "Anchored Moonlet Spore-Sail Energy Collector Building (Sector Power)"
+        }
+      ],
+      "desc": "Root a wide spore-sail collector across a moonlet-building site to harvest stellar flux and store it in sector capacitors. Powers anchored extractors, dockyards, and gate construction."
+    },
+    {
+      "id": "t4_spire_gate",
+      "name": "Fourth Instar Spire Gate",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t3_instar_gate",
+        "t3_silent_molt",
+        "t3_carrier_bay_weave"
+      ],
+      "cost": {
+        "volatiles": 360,
+        "silicates": 310,
+        "metals": 250,
+        "heavies": 130,
+        "exotics": 45
+      },
+      "researchSeconds": 420,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 2.05,
+          "newK": 0.7
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 2.05,
+          "newK": 0.7
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "sensors",
+          "newBase": 2.05,
+          "newK": 0.7
+        }
+      ],
+      "desc": "The colony begins growing true Brood-Spires: kilometer-scale chitin lattices wrapped around salvaged ore hulls and reactor cores. Armor, weapons, and sensor curves reset for the spire instar."
+    },
+    {
+      "id": "t4_obsidian_chitin",
+      "name": "XL Obsidian Chitin Laminate & Radiator Spine",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_spire_gate",
+        "t3_chitin_carapace"
+      ],
+      "cost": {
+        "volatiles": 368,
+        "silicates": 317,
+        "metals": 255,
+        "heavies": 136,
+        "exotics": 49
+      },
+      "researchSeconds": 430,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_xl_obsidian_chitin_spine",
+          "name": "XL Obsidian Chitin Laminate & Radiator Spine (Armor/Thermal)"
+        }
+      ],
+      "desc": "Mineralized black chitin baked in heavy-metal salts rings like ceramic steel. The XL armor laminate blunts kinetic and energetic hits while an embedded radiator spine vents weapon heat."
+    },
+    {
+      "id": "t4_hive_mind_link",
+      "name": "L/XL Hive-Mind Synaptic Command Link",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_spire_gate",
+        "t3_hive_telemetry"
+      ],
+      "cost": {
+        "volatiles": 448,
+        "silicates": 387,
+        "metals": 305,
+        "heavies": 196,
+        "exotics": 89
+      },
+      "researchSeconds": 530,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_xl_hive_mind_link",
+          "name": "L/XL Hive-Mind Synaptic Command Link (ECCM/Command)"
+        }
+      ],
+      "desc": "Spire ganglia broadcast a shared tactical dream to every brood craft in range, extending command capacity and ECCM burn-through across huge swarms."
+    },
+    {
+      "id": "t4_fold_sac_graft",
+      "name": "XL Capital Fold-Sac Graft Drive",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_spire_gate",
+        "t3_void_skimmer"
+      ],
+      "cost": {
+        "volatiles": 464,
+        "silicates": 401,
+        "metals": 315,
+        "heavies": 208,
+        "exotics": 97
+      },
+      "researchSeconds": 550,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "mbr_xl_capital_fold_sac_drive",
+          "name": "XL Capital Fold-Sac Graft Drive"
+        }
+      ],
+      "desc": "Multiple grown fold sacs run in parallel along a spire spine. The XL drive carries entire broods through longer jumps and must rest between folds."
+    },
+    {
+      "id": "t4_brood_spire",
+      "name": "Brood-Spire Hull",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_obsidian_chitin",
+        "t4_hive_mind_link",
+        "t3_carrier_bay_weave"
+      ],
+      "cost": {
+        "volatiles": 384,
+        "silicates": 331,
+        "metals": 265,
+        "heavies": 148,
+        "exotics": 57
+      },
+      "researchSeconds": 450,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-brood-spire"
+        }
+      ],
+      "desc": "A colossal carrier-moorage: a hollow chitin tower studded with hangar mouths and cocoon bays. It swallows whole cutters, mutates them, and spits them back out."
+    },
+    {
+      "id": "t4_cocoon_moorage",
+      "name": "Cocoon-Moorage Matron",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t4_fold_sac_graft",
+        "t3_carrier_bay_weave"
+      ],
+      "cost": {
+        "volatiles": 392,
+        "silicates": 338,
+        "metals": 270,
+        "heavies": 154,
+        "exotics": 61
+      },
+      "researchSeconds": 460,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-cocoon-moorage"
+        }
+      ],
+      "desc": "A dedicated heavy bespoke_moorage frame covered in gantry tendrils and resin sails. It is a drifting organic shipyard that rewrites any brood hull entering its cradle."
+    },
+    {
+      "id": "t4_needle_lance_burn",
+      "name": "L/XL Spinal Needle-Lance Bore Module",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_obsidian_chitin",
+        "t3_needle_saturation"
+      ],
+      "cost": {
+        "volatiles": 432,
+        "silicates": 373,
+        "metals": 295,
+        "heavies": 184,
+        "exotics": 81
+      },
+      "researchSeconds": 510,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "mbr_xl_needle_lance_bore",
+          "name": "L/XL Spinal Needle-Lance Bore (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "Overcharged spinal lance coils burn through their barrels to shove saboted needles across a battlespace. The spinal mount requires ship alignment but punches through capital armor."
+    },
+    {
+      "id": "t4_exotic_grafting",
+      "name": "Exotic Salvage Grafting",
+      "tranche": 4,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_fold_sac_graft",
+        "t3_leech_refinery"
+      ],
+      "cost": {
+        "volatiles": 472,
+        "silicates": 408,
+        "metals": 320,
+        "heavies": 214,
+        "exotics": 101
+      },
+      "researchSeconds": 560,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "exotic_salvage"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_bld_exotic_salvage_vats",
+          "name": "Anchored Exotic Salvage & Containment Vats (Exotics)"
+        }
+      ],
+      "desc": "Brood tissue accepts alien alloys and unknown isotopes. Salvage crews feed exotic wrecks into anchored containment vats and grow the results into functional ship organs."
+    },
+    {
+      "id": "t4_bespoke_mutation",
+      "name": "Bespoke Cocoon Mutation",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_cocoon_moorage",
+        "t4_brood_spire"
+      ],
+      "cost": {
+        "volatiles": 400,
+        "silicates": 345,
+        "metals": 275,
+        "heavies": 160,
+        "exotics": 65
+      },
+      "researchSeconds": 470,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "bespoke_hull_refit"
+        }
+      ],
+      "desc": "The moorage reads a hull like a genome and rewrites it. Bespoke refits graft organ systems, asymmetric hardpoint geometry, and custom carapace layouts onto any brood craft."
+    },
+    {
+      "id": "t4_capital_graft",
+      "name": "Capital Spire Grafting & Orbital Dockyard",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_brood_spire",
+        "t4_needle_lance_burn"
+      ],
+      "cost": {
+        "volatiles": 408,
+        "silicates": 352,
+        "metals": 280,
+        "heavies": 166,
+        "exotics": 69
+      },
+      "researchSeconds": 480,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "capital_construction"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_super_orbital_dockyard",
+          "name": "Orbital Dockyard Superstructure (Capital/Titan Fabrication)"
+        }
+      ],
+      "desc": "Anchors a free-space Orbital Dockyard superstructure with kilometer-scale chitin gantries and reactor feeds, enabling capital hull construction and spire grafting in orbit."
+    },
+    {
+      "id": "t4_spire_bay_galleries",
+      "name": "Brood-Spire Interior Hangar Galleries",
+      "tranche": 4,
+      "branch": "logistics_hulls",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_brood_spire"
+      ],
+      "cost": {
+        "volatiles": 416,
+        "silicates": 359,
+        "metals": 285,
+        "heavies": 172,
+        "exotics": 73
+      },
+      "researchSeconds": 490,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-brood-spire",
+          "variantName": "Interior Hangar Galleries + Exterior S PD Blisters",
+          "delta": {
+            "S": 4,
+            "M": 1
+          }
+        }
+      ],
+      "desc": "Tiered interior gallery decks open onto separate launch mouths, while exterior S point-defense blisters guard the mouths. Hundreds of needle craft cling to resin perches."
+    },
+    {
+      "id": "t4_spire_needle_lances",
+      "name": "Brood-Spire Exterior S/M/L Lance Galleries",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t4_brood_spire",
+        "t4_needle_lance_burn"
+      ],
+      "cost": {
+        "volatiles": 424,
+        "silicates": 366,
+        "metals": 290,
+        "heavies": 178,
+        "exotics": 77
+      },
+      "researchSeconds": 500,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-brood-spire",
+          "variantName": "Exterior S/M/L Needle-Lance Galleries",
+          "delta": {
+            "S": 4,
+            "M": 2,
+            "L": 1
+          }
+        }
+      ],
+      "desc": "Pierce the spire walls with banks of long needle accelerators in S, M, and L exterior sockets. They fire in sequence, throwing a glowing thread of kinetic darts down a firing lane."
+    },
+    {
+      "id": "t4_burnthrough_pheromone",
+      "name": "Burnthrough Pheromone Override",
+      "tranche": 4,
+      "branch": "sensors_ew",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t4_bespoke_mutation",
+        "t4_hive_mind_link"
+      ],
+      "cost": {
+        "volatiles": 456,
+        "silicates": 394,
+        "metals": 310,
+        "heavies": 202,
+        "exotics": 93
+      },
+      "researchSeconds": 540,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "eccm_burnthrough"
+        }
+      ],
+      "desc": "Override glands flood the sensor net with raw signal, burning through heavy jamming at the cost of briefly blinding friendly receivers. Desperate crews call it screaming."
+    },
+    {
+      "id": "t4_spire_lance_core",
+      "name": "XL Spinal Spire Needle-Lance Core",
+      "tranche": 4,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t4_spire_needle_lances",
+        "t4_capital_graft"
+      ],
+      "cost": {
+        "volatiles": 440,
+        "silicates": 380,
+        "metals": 300,
+        "heavies": 190,
+        "exotics": 85
+      },
+      "researchSeconds": 520,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "mbr_xl_spinal_spire_lance",
+          "name": "XL Spinal Spire Needle-Lance Core (Kinetic/Spinal)"
+        }
+      ],
+      "desc": "A spinal accelerator grown around a live reactor tap in the XL hull-axis socket. It launches a saboted chitin-metal needle that punches through capital armor and keeps going."
+    },
+    {
+      "id": "t4_living_armor_weave",
+      "name": "Living Armor Weave Tuning",
+      "tranche": 4,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t4_obsidian_chitin",
+        "t4_bespoke_mutation"
+      ],
+      "cost": {
+        "volatiles": 376,
+        "silicates": 324,
+        "metals": 260,
+        "heavies": 142,
+        "exotics": 53
+      },
+      "researchSeconds": 440,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "all_vespera_hulls",
+          "value": 0.08
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "all_vespera_hulls",
+          "value": 0.06
+        }
+      ],
+      "desc": "Narrow optional tuning: vascular channels carry repair cells to cracked seams so breached plate slowly knits shut. Bounded logarithmic armor and hull integrity gains."
+    },
+    {
+      "id": "t5_apex_gate",
+      "name": "Fifth Instar Apex Gate",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "tranche_gate",
+      "prereqs": [
+        "t4_spire_gate",
+        "t4_capital_graft",
+        "t4_bespoke_mutation"
+      ],
+      "cost": {
+        "volatiles": 540,
+        "silicates": 450,
+        "metals": 370,
+        "heavies": 220,
+        "exotics": 170
+      },
+      "researchSeconds": 650,
+      "effects": [
+        {
+          "type": "tranche_reset",
+          "discipline": "propulsion",
+          "newBase": 2.55,
+          "newK": 0.65
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "armor",
+          "newBase": 2.55,
+          "newK": 0.65
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "weapons",
+          "newBase": 2.55,
+          "newK": 0.65
+        },
+        {
+          "type": "tranche_reset",
+          "discipline": "jump",
+          "newBase": 2.55,
+          "newK": 0.65
+        }
+      ],
+      "desc": "The brood reaches its apex instar: a self-sustaining industrial ecosystem wrapped around a living flagship. Propulsion, armor, weapons, and jump curves reset one final time."
+    },
+    {
+      "id": "t5_warp_sac_drive",
+      "name": "XL Void-Sac Fold Drive",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_apex_gate",
+        "t4_fold_sac_graft"
+      ],
+      "cost": {
+        "volatiles": 610,
+        "silicates": 506,
+        "metals": 412,
+        "heavies": 269,
+        "exotics": 226
+      },
+      "researchSeconds": 748,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "drive",
+          "moduleId": "mbr_xl_void_sac_fold_drive",
+          "name": "XL Void-Sac Fold Drive"
+        }
+      ],
+      "desc": "A grown XL jump drive that folds space around a whole brood cluster, leaving a trail of cooling spore ash and ammonia. It enables titan-scale fleet folding."
+    },
+    {
+      "id": "t5_swarm_chorus_core",
+      "name": "XL Brood Chorus EW Core",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_apex_gate",
+        "t4_hive_mind_link"
+      ],
+      "cost": {
+        "volatiles": 600,
+        "silicates": 498,
+        "metals": 406,
+        "heavies": 262,
+        "exotics": 218
+      },
+      "researchSeconds": 734,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_xl_brood_chorus_core",
+          "name": "XL Brood Chorus EW Core (ECM/ECCM)"
+        }
+      ],
+      "desc": "A command-grade XL EW ganglion coordinating jamming, spoofing, and burn-through across a swarm. Enemy fleets hear it as low chittering on every channel."
+    },
+    {
+      "id": "t5_spire_heart",
+      "name": "XL Greater Mycelial Heart Reactor",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_apex_gate",
+        "t4_capital_graft"
+      ],
+      "cost": {
+        "volatiles": 590,
+        "silicates": 490,
+        "metals": 400,
+        "heavies": 255,
+        "exotics": 210
+      },
+      "researchSeconds": 720,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "reactor",
+          "moduleId": "mbr_xl_greater_mycelial_heart",
+          "name": "XL Greater Mycelial Heart Reactor"
+        }
+      ],
+      "desc": "A colossal reactor organ grown around salvaged fusion cores. It beats slowly, pushing power to hangars, spinal lances, and cocoon vats with a deep subsonic pulse."
+    },
+    {
+      "id": "t5_greater_spire",
+      "name": "Greater Brood-Spire",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "hull_unlock",
+      "prereqs": [
+        "t5_warp_sac_drive",
+        "t5_spire_heart",
+        "t4_bespoke_mutation"
+      ],
+      "cost": {
+        "volatiles": 550,
+        "silicates": 458,
+        "metals": 376,
+        "heavies": 227,
+        "exotics": 178
+      },
+      "researchSeconds": 664,
+      "effects": [
+        {
+          "type": "unlock_hull",
+          "hullId": "mbr-greater-brood-spire"
+        }
+      ],
+      "desc": "A titan-scale flagship-moorage: part cathedral, part shipyard, part hive. Hangar mouths exhale endless needle swarms while cocoon galleries rewrite whole fleets."
+    },
+    {
+      "id": "t5_endless_needle_doc",
+      "name": "XL Needle Factory & Saturation Batteries",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_swarm_chorus_core",
+        "t4_spire_lance_core"
+      ],
+      "cost": {
+        "volatiles": 570,
+        "silicates": 474,
+        "metals": 388,
+        "heavies": 241,
+        "exotics": 194
+      },
+      "researchSeconds": 692,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "weapon",
+          "moduleId": "mbr_xl_needle_factory_batteries",
+          "name": "XL Needle Factory & Saturation Batteries (Kinetic/Shrapnel)"
+        }
+      ],
+      "desc": "Factory spore beds and recycler guts run continuously, turning ore and wreckage into an endless stream of kinetic needles and shrapnel clouds. Only magazine heat limits the stream."
+    },
+    {
+      "id": "t5_deep_core",
+      "name": "Deep-Core Mining Glands & Mega-Extractor",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_spire_heart",
+        "t4_capital_graft"
+      ],
+      "cost": {
+        "volatiles": 640,
+        "silicates": 530,
+        "metals": 430,
+        "heavies": 290,
+        "exotics": 250
+      },
+      "researchSeconds": 790,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "deep_core_mining"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_super_mega_extractor",
+          "name": "Mega-Extractor Superstructure (Asteroid/Moonlet Deep-Core)"
+        }
+      ],
+      "desc": "Heat-tolerant boring tendrils and a permanent Mega-Extractor superstructure chew into nickel-iron planetoids, pulling heavies and exotics straight into refinery stomachs."
+    },
+    {
+      "id": "t5_gate_spore",
+      "name": "Gate-Spore Construction",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_warp_sac_drive",
+        "t4_exotic_grafting"
+      ],
+      "cost": {
+        "volatiles": 620,
+        "silicates": 514,
+        "metals": 418,
+        "heavies": 276,
+        "exotics": 234
+      },
+      "researchSeconds": 762,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "wormhole_gate_construction"
+        },
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_super_gate_spore_anchor",
+          "name": "Spore Gate-Anchor Superstructure (Wormhole Throat)"
+        }
+      ],
+      "desc": "Grow stable wormhole gates from exotic salts and living scaffold roots. Each anchored superstructure is a permanent, pulsing wound in space tended by tender crews."
+    },
+    {
+      "id": "t5_needle_tempest",
+      "name": "Greater Spire Endless Needle Tempest",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "hardpoint_variant",
+      "prereqs": [
+        "t5_greater_spire",
+        "t5_endless_needle_doc"
+      ],
+      "cost": {
+        "volatiles": 580,
+        "silicates": 482,
+        "metals": 394,
+        "heavies": 248,
+        "exotics": 202
+      },
+      "researchSeconds": 706,
+      "effects": [
+        {
+          "type": "unlock_hardpoint_variant",
+          "hullId": "mbr-greater-brood-spire",
+          "variantName": "Exterior S/M/L Needle Tempest + Interior Launch Bays",
+          "delta": {
+            "S": 8,
+            "M": 4,
+            "L": 2
+          }
+        }
+      ],
+      "desc": "Stud the Greater Spire with launch blisters along its entire length and expand interior launch bays. A full broadside darkens local space with tens of thousands of accelerating needles."
+    },
+    {
+      "id": "t5_spire_choir",
+      "name": "XL Spire Choir Command Net",
+      "tranche": 5,
+      "branch": "logistics_hulls",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_greater_spire",
+        "t5_swarm_chorus_core"
+      ],
+      "cost": {
+        "volatiles": 560,
+        "silicates": 466,
+        "metals": 382,
+        "heavies": 234,
+        "exotics": 186
+      },
+      "researchSeconds": 678,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "ew",
+          "moduleId": "mbr_xl_spire_choir_command",
+          "name": "XL Spire Choir Command Net (Command/ECCM)"
+        }
+      ],
+      "desc": "Trained ganglion choirs sing coordinated command codes down the hive link. One Greater Spire can direct a swarm that would require a human admiralty staff."
+    },
+    {
+      "id": "t5_alien_integration",
+      "name": "Alien Tech Integration",
+      "tranche": 5,
+      "branch": "jump_exotics",
+      "kind": "capability_gate",
+      "prereqs": [
+        "t5_gate_spore",
+        "t5_greater_spire",
+        "t4_exotic_grafting"
+      ],
+      "cost": {
+        "volatiles": 630,
+        "silicates": 522,
+        "metals": 424,
+        "heavies": 283,
+        "exotics": 242
+      },
+      "researchSeconds": 776,
+      "effects": [
+        {
+          "type": "capability_gate",
+          "capability": "alien_tech_integration"
+        }
+      ],
+      "desc": "Brood bio-engineering absorbs recovered alien artifacts whole, folding impossible geometries into chitin hulls and exotic power taps. The resulting ships are neither understood nor entirely sane."
+    },
+    {
+      "id": "t5_hive_reactor",
+      "name": "Dyson-Style Spore-Sail Stellar Energy Array",
+      "tranche": 5,
+      "branch": "propulsion",
+      "kind": "subsystem_unlock",
+      "prereqs": [
+        "t5_spire_heart",
+        "t5_deep_core"
+      ],
+      "cost": {
+        "volatiles": 660,
+        "silicates": 546,
+        "metals": 442,
+        "heavies": 304,
+        "exotics": 266
+      },
+      "researchSeconds": 818,
+      "effects": [
+        {
+          "type": "unlock_subsystem",
+          "slot": "utility",
+          "moduleId": "mbr_super_dyson_spore_sail_array",
+          "name": "Dyson-Style Spore-Sail Stellar Energy Array (Sector Power)"
+        }
+      ],
+      "desc": "A stellar-orbit superstructure of self-growing spore sails and capacitor petals. It harvests stellar flux to power orbital dockyards, mega-extractors, and wormhole gates sector-wide."
+    },
+    {
+      "id": "t5_obsidian_mycelium",
+      "name": "Obsidian Mycelium Armor Tuning",
+      "tranche": 5,
+      "branch": "hull_armor",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_needle_tempest",
+        "t5_alien_integration"
+      ],
+      "cost": {
+        "volatiles": 650,
+        "silicates": 538,
+        "metals": 436,
+        "heavies": 297,
+        "exotics": 258
+      },
+      "researchSeconds": 804,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "armor",
+          "scope": "all_vespera_hulls",
+          "value": 0.1
+        },
+        {
+          "type": "stat_mult",
+          "stat": "hull_hp",
+          "scope": "all_vespera_hulls",
+          "value": 0.08
+        }
+      ],
+      "desc": "Narrow optional tuning: chitin and exotic mineral fibers fuse into a self-sealing composite that thickens where repeatedly hit. Bounded logarithmic armor and hull gains."
+    },
+    {
+      "id": "t5_needle_reach",
+      "name": "Needle Reach Calibration",
+      "tranche": 5,
+      "branch": "ordnance",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_needle_tempest"
+      ],
+      "cost": {
+        "volatiles": 670,
+        "silicates": 554,
+        "metals": 448,
+        "heavies": 311,
+        "exotics": 274
+      },
+      "researchSeconds": 832,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "weapon_range",
+          "scope": "all_vespera_hulls",
+          "value": 0.08
+        },
+        {
+          "type": "stat_mult",
+          "stat": "weapon_dps",
+          "scope": "needle_drones",
+          "value": 0.06
+        }
+      ],
+      "desc": "Narrow optional tuning: gravitic coil and propellant-sac calibration stretches needle flight ranges across a system. Bounded logarithmic range and drone firepower gains."
+    },
+    {
+      "id": "t5_void_sense",
+      "name": "Void-Sense Mycelium Tuning",
+      "tranche": 5,
+      "branch": "sensors_ew",
+      "kind": "multiplier",
+      "prereqs": [
+        "t5_spire_choir",
+        "t5_swarm_chorus_core"
+      ],
+      "cost": {
+        "volatiles": 680,
+        "silicates": 562,
+        "metals": 454,
+        "heavies": 318,
+        "exotics": 282
+      },
+      "researchSeconds": 846,
+      "effects": [
+        {
+          "type": "stat_mult",
+          "stat": "lidar_range",
+          "scope": "all_vespera_hulls",
+          "value": 0.08
+        },
+        {
+          "type": "stat_mult",
+          "stat": "optical_range",
+          "scope": "all_vespera_hulls",
+          "value": 0.06
+        }
+      ],
+      "desc": "Narrow optional tuning: sprawling mycelial sensor mats read gravitational ripples and faint radio ghosts. Bounded logarithmic optical and lidar range gains."
+    }
+  ]
+}

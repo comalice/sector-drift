@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SECTOR DRIFT // HUD DEV SANDBOX</title>
+    <link rel="stylesheet" href="/src/ui/hud.css" />
+  </head>
+  <body>
+    <canvas id="dev-space-canvas"></canvas>
+    <div id="hud-root"></div>
+
+    <!-- DEVELOPER SANDBOX HARNESS (hud-dev.html only) -->
+    <aside id="hud-dev-panel">
+      <div class="dev-head">
+        <span>HUD DEV HARNESS</span>
+        <button id="dev-collapse" class="sd-btn" style="padding:1px 6px">−</button>
+      </div>
+      <div id="dev-body" class="dev-body">
+        <div class="dev-group">
+          <span class="dev-label">SELECTION PRESET</span>
+          <div class="dev-btn-grid">
+            <button class="sd-btn" data-preset="empty">NONE (0)</button>
+            <button class="sd-btn" data-preset="harvester">1 HARVESTER</button>
+            <button class="sd-btn" data-preset="carrier">1 CARRIER</button>
+            <button class="sd-btn active" data-preset="mixed">MIXED (7)</button>
+          </div>
+        </div>
+
+        <div class="dev-group">
+          <span class="dev-label">SCALE, EW &amp; SWARM</span>
+          <div class="dev-btn-grid">
+            <button id="dev-toggle-sensors" class="sd-btn">SENSORS [SPC]</button>
+            <button id="dev-trigger-ping" class="sd-btn cyan">PING TX [P]</button>
+            <button id="dev-cycle-peers" class="sd-btn">PEERS 0 ↔ 4</button>
+            <button id="dev-push-jump" class="sd-btn">+ JUMP ALERT</button>
+          </div>
+        </div>
+
+        <div class="dev-group">
+          <span class="dev-label">R&amp;D TECH TREE (LIVE DATA)</span>
+          <select id="dev-species-select" class="sd-btn" style="width:100%;text-align:left"></select>
+          <div class="dev-btn-grid">
+            <button id="dev-open-rnd" class="sd-btn accent">OPEN F3 R&amp;D</button>
+            <button id="dev-finish-rd" class="sd-btn cyan">INSTANT FINISH</button>
+            <button id="dev-add-res" class="sd-btn">+1000 ALL RES</button>
+            <button id="dev-reset-rd" class="sd-btn danger">RESET TECH</button>
+          </div>
+        </div>
+
+        <div class="dev-group">
+          <span class="dev-label">MACRO TIMERS &amp; COMBAT</span>
+          <div class="dev-btn-grid">
+            <button id="dev-toggle-build" class="sd-btn">BUILD PILL</button>
+            <button id="dev-push-fire" class="sd-btn danger">+ UNDER FIRE</button>
+          </div>
+        </div>
+
+        <div class="dev-group">
+          <span class="dev-label">ACTION CALLBACK LOG</span>
+          <div id="dev-log" class="dev-log"></div>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/ui/hudDev.ts"></script>
+  </body>
+</html>

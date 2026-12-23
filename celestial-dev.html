@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sector Drift — Celestial Lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #030508;
+        color: #d8e7ef;
+        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        user-select: none;
+      }
+      #viewport {
+        position: fixed;
+        inset: 0;
+        cursor: grab;
+      }
+      #viewport:active {
+        cursor: grabbing;
+      }
+      #panel {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        width: 286px;
+        max-height: calc(100vh - 28px);
+        overflow-y: auto;
+        background: rgba(9, 14, 20, 0.86);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(112, 188, 214, 0.34);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 10.5px;
+      }
+      #panel.collapsed .body {
+        display: none;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #f0a848;
+      }
+      .body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .label {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        color: #7b96a6;
+        margin-bottom: 4px;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      button {
+        font-family: inherit;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        padding: 5px 8px;
+        background: rgba(16, 26, 36, 0.9);
+        border: 1px solid rgba(112, 188, 214, 0.32);
+        color: #d8e7ef;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: rgba(114, 214, 245, 0.8);
+      }
+      button.active {
+        background: rgba(240, 168, 72, 0.18);
+        border-color: #f0a848;
+        color: #f8d294;
+      }
+      .slider-row {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .slider-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9.5px;
+        color: #a9c2d1;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: #72d6f5;
+      }
+      .status-pill {
+        padding: 5px 8px;
+        background: rgba(114, 214, 245, 0.08);
+        border: 1px solid rgba(114, 214, 245, 0.28);
+        color: #72d6f5;
+        font-size: 9.5px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .hint {
+        font-size: 9px;
+        color: #7b96a6;
+        border-top: 1px solid rgba(112, 188, 214, 0.18);
+        padding-top: 8px;
+        line-height: 1.5;
+      }
+      kbd {
+        color: #f0a848;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewport"></div>
+    <div id="panel">
+      <div class="head">
+        <span>SECTOR LAB // SKY + LOD</span>
+        <button id="btn-collapse">−</button>
+      </div>
+      <div class="body">
+        <div class="status-pill">
+          <span id="cam-mode">CAM: FOLLOW SHIP</span>
+          <span id="fps-readout">-- FPS</span>
+        </div>
+
+        <div>
+          <div class="label">FULL-SIZE PLANET (TRUE SCALE · LOG DEPTH)</div>
+          <div class="btn-row" id="planet-modes"></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <span>SURFACE ALTITUDE</span>
+            <span id="val-altitude">22,000 km</span>
+          </div>
+          <input id="sl-altitude" type="range" min="2500" max="160000" step="500" value="22000" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <span>ORBITAL PHASE</span>
+            <span id="val-phase">118°</span>
+          </div>
+          <input id="sl-phase" type="range" min="0" max="360" step="1" value="118" />
+        </div>
+
+        <div class="btn-row" id="orbit-speed-btns">
+          <button data-orbit="1" class="active">1× REAL</button>
+          <button data-orbit="86400">1 DAY/s</button>
+          <button data-orbit="864000">10 DAYS/s</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:7px;padding-top:6px;border-top:1px solid rgba(112,188,214,0.18)">
+          <div class="label" style="margin:0">SECTOR STAR (TRUE AU · KEPLER 3RD LAW)</div>
+          <div class="btn-row" id="star-modes"></div>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span>ORBITAL RADIUS</span>
+              <span id="val-stardist">1.00 AU · 365d</span>
+            </div>
+            <input id="sl-stardist" type="range" min="0.15" max="10.0" step="0.05" value="1.00" />
+          </div>
+        </div>
+
+        <div>
+          <div class="label">SKYBOX ARCHETYPE (BAKED CUBE)</div>
+          <div class="btn-row" id="sky-modes"></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-random-seed" style="flex:1">RANDOM SECTOR SEED</button>
+        </div>
+
+        <div>
+          <div class="label">LOCAL DUST PALETTE</div>
+          <div class="btn-row" id="dust-palettes"></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top"><span>DUST DENSITY</span><span id="val-density">1.00</span></div>
+          <input id="sl-density" type="range" min="0" max="2.2" step="0.05" value="1.00" />
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-focus" class="active" style="flex:1">REFOCUS SHIP [F]</button>
+          <button id="btn-pause">PAUSE</button>
+        </div>
+
+        <div class="hint">
+          <span id="lod-readout" style="display:block;margin-bottom:5px;color:#72d6f5"></span>
+          <kbd>DRAG</kbd> Orbit look · <kbd>SCROLL</kbd> Zoom<br />
+          <kbd>WASD</kbd> + <kbd>Q/E</kbd> Free-pan camera origin<br />
+          <kbd>F</kbd> Snap &amp; follow small scout ship
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/render/celestialDev.ts"></script>
+  </body>
+</html>
