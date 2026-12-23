@@ -17,6 +17,7 @@ import {
   SectorBookmark,
   decodeSaveString,
   encodeSaveString,
+  clearNomadicState,
   loadNomadicState,
   saveNomadicState,
 } from './persistence.ts';
@@ -73,6 +74,7 @@ import {
   FormationType,
   HostileDrone,
   PING_COOLDOWN_SEC,
+  SHIP_SPECS,
   ShipClass,
   ShipEntity,
   advancePointInGravityWell,
@@ -200,10 +202,10 @@ let activeCic: CicTab | null = null;
 let refitMode: 'class' | 'bespoke' = 'class';
 let bookmarks: SectorBookmark[] = [];
 let persistedShipStates: NomadicSaveData['ships'] = [];
+let hydrated = false;
 const bodyMeshes = new Map<string, THREE.Object3D>();
 const planetHandles = new Map<string, FullSizePlanetHandle>();
 const starHandles = new Map<string, FullSizeStarHandle>();
-const animatedShaders: Array<{ bodyId: string; mat: THREE.ShaderMaterial }> = [];
 const asteroidMeshes = new Map<
   string,
   { mesh: THREE.Mesh; opticalMat: THREE.MeshStandardMaterial; wireMat: THREE.MeshBasicMaterial }
@@ -296,7 +298,6 @@ function clearSectorScene(): void {
     sectorGroup.remove(child);
   }
   bodyMeshes.clear();
-  animatedShaders.length = 0;
   asteroidMeshes.clear();
   ships = [];
   drones = [];
@@ -539,6 +540,40 @@ function computeArrivalPoint(
   };
 }
 
+/** Applies persisted ship state to the current fleet and re-spawns saved custom-built hulls. */
+function restorePersistedShips(): void {
+  if (persistedShipStates.length === 0) return;
+  const savedMap = new Map(persistedShipStates.map((s) => [s.id, s]));
+  for (const s of ships) {
+    const saved = savedMap.get(s.id);
+    if (saved) {
+      s.loadout = { ...saved.loadout };
+      s.hull = saved.hull;
+      s.dockedInId = saved.dockedInId;
+    }
+  }
+  // Re-spawn custom-built ships that are not part of the starter fleet so they survive jumps & reloads.
+  const starterIds = new Set(ships.map((s) => s.id));
+  const carrier = ships.find((s) => !s.dockedInId && s.stats.baySlots > 0) ?? ships[0];
+  if (!carrier) return;
+  for (const savedShip of persistedShipStates) {
+    if (starterIds.has(savedShip.id)) continue;
+    // Skip legacy/corrupt entries that predate ship-class persistence.
+    if (!savedShip.shipClass || !SHIP_SPECS[savedShip.shipClass]) continue;
+    const built = spawnBuiltShip(
+      sectorGroup,
+      savedShip.shipClass,
+      savedShip.callsign,
+      carrier,
+      savedShip.id,
+    );
+    built.loadout = { ...savedShip.loadout };
+    built.hull = savedShip.hull;
+    built.dockedInId = savedShip.dockedInId;
+    ships.push(built);
+  }
+}
+
 function loadSector(universeKey: string, sx: number, sy: number, sz: number, flash = false): void {
   if (flash) {
     hyperspaceFlash.classList.add('active');
@@ -625,17 +660,7 @@ function loadSector(universeKey: string, sx: number, sy: number, sz: number, fla
 
   // Spawn player's nomadic Homeworld fleet & restore saved loadouts/hull + tech multipliers
   ships = createStarterFleet(arrival.pos, sectorGroup);
-  if (persistedShipStates.length > 0) {
-    const savedMap = new Map(persistedShipStates.map((s) => [s.id, s]));
-    for (const s of ships) {
-      const saved = savedMap.get(s.id);
-      if (saved) {
-        s.loadout = { ...saved.loadout };
-        s.hull = saved.hull;
-        s.dockedInId = saved.dockedInId;
-      }
-    }
-  }
+  restorePersistedShips();
   ships.forEach((s) => recomputeShipStats(s, economy));
   if (ships.length > 0) {
     ships[0].selected = true; // Select Mothership by default
@@ -655,12 +680,16 @@ function loadSector(universeKey: string, sx: number, sy: number, sz: number, fla
   sectorSwarm.joinSector(currentSector.seedHash, arrival.pos, totalMass);
   persistNow();
 
-  showToast(`JUMP COMPLETE: ${currentSector.systemName} [${sx},${sy},${sz}] (${arrival.edgeLabel})`);
+  if (flash) {
+    showToast(`JUMP COMPLETE: ${currentSector.systemName} [${sx},${sy},${sz}] (${arrival.edgeLabel})`);
+  }
 }
 
 function buildSaveSnapshot(): NomadicSaveData {
   persistedShipStates = ships.map((s) => ({
     id: s.id,
+    callsign: s.callsign,
+    shipClass: s.shipClass,
     hull: Math.round(s.hull),
     dockedInId: s.dockedInId,
     loadout: { ...s.loadout },
@@ -680,13 +709,36 @@ function buildSaveSnapshot(): NomadicSaveData {
     shipyardDeployed: economy.shipyardDeployed,
     advancedMoorage: economy.advancedMoorage,
     ships: persistedShipStates,
+    buildQueue: economy.buildQueue.map((job) => ({
+      hull: { ...job.hull },
+      elapsed: job.elapsed,
+      duration: job.duration,
+    })),
     bookmarks: [...bookmarks],
   };
 }
 
 function persistNow(): void {
+  if (!hydrated) return;
   if (!currentSector || ships.length === 0) return;
   void saveNomadicState(buildSaveSnapshot());
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (ch) => {
+    switch (ch) {
+      case '&':
+        return '&amp;';
+      case '<':
+        return '&lt;';
+      case '>':
+        return '&gt;';
+      case '"':
+        return '&quot;';
+      default:
+        return '&#39;';
+    }
+  });
 }
 
 function renderBeaconsList(): void {
@@ -697,7 +749,7 @@ function renderBeaconsList(): void {
   beaconListEl.innerHTML = bookmarks
     .map(
       (b) =>
-        `<div class="list-item" data-beacon="${b.id}"><span>${b.name}</span><span class="tag">[${b.sx},${b.sy},${b.sz}]</span></div>`,
+        `<div class="list-item" data-beacon="${b.id}"><span>${escapeHtml(b.name)}</span><span class="tag">[${b.sx},${b.sy},${b.sz}]</span></div>`,
     )
     .join('');
 
@@ -1264,6 +1316,15 @@ function showFirstLaunchSpeciesModal(): void {
   renderChoices();
   speciesModal.classList.remove('hidden');
   btnSpeciesLaunch.onclick = () => {
+    const hasResearchProgress =
+      economy.speciesTech.researched.size > 0 || economy.speciesTech.active !== null;
+    if (
+      pickedId !== economy.speciesTech.speciesId &&
+      hasResearchProgress &&
+      !window.confirm('Switching species will permanently discard all current species research progress. Continue?')
+    ) {
+      return;
+    }
     economy.speciesTech.setSpecies(pickedId);
     speciesModal.classList.add('hidden');
     persistNow();
@@ -1712,7 +1773,7 @@ window.addEventListener('keydown', (e) => {
   if (document.activeElement?.tagName === 'INPUT') return;
   if (e.key === 'Shift') shiftDown = true;
 
-  tacticalCam.onKeyDown(e.code);
+  const overlayOpen = hudController.isOverlayOpen() || galacticMap.isOpen();
 
   // Control groups: Ctrl+1..9 assign (plain 1..9 recall is handled by HudController)
   if (e.code.startsWith('Digit') && (e.ctrlKey || e.metaKey)) {
@@ -1745,8 +1806,13 @@ window.addEventListener('keydown', (e) => {
     return;
   }
 
+  // Never feed tactical pan keys into the camera while a HUD/menu or star map overlay is active.
+  if (!overlayOpen) {
+    tacticalCam.onKeyDown(e.code);
+  }
+
   // Space, Backspace, Tab, V, F1-F3, ?, M/H/R/O/B/P/G/L/E, 1-9 recall, and overlay ESC are handled by HudController.
-  if (hudController.isOverlayOpen()) {
+  if (overlayOpen) {
     return;
   }
 
@@ -1937,6 +2003,15 @@ hudController = new HudController(
         drones.push(...spawned);
         hudController.toggleMenu(false);
         showToast(`HOSTILE ROGUE DRONE PATROL DETECTED (${spawned.length} CONTACTS)`);
+      } else if (action === 'reset-save') {
+        if (
+          window.confirm(
+            'RESET NOMADIC SAVE? This permanently deletes your local fleet, resources, and research, then reloads from starter defaults.',
+          )
+        ) {
+          await clearNomadicState();
+          window.location.reload();
+        }
       } else if (action === 'new-fleet') {
         hudController.toggleMenu(false);
         showFirstLaunchSpeciesModal();
@@ -2069,6 +2144,11 @@ function applyLoadedSave(saved: NomadicSaveData): void {
   economy.techLevels = { ...saved.techLevels };
   economy.shipyardDeployed = saved.shipyardDeployed;
   economy.advancedMoorage = saved.advancedMoorage ?? false;
+  economy.buildQueue = (saved.buildQueue ?? []).map((job) => ({
+    hull: { ...job.hull },
+    elapsed: job.elapsed,
+    duration: job.duration,
+  }));
   persistedShipStates = saved.ships ?? [];
   bookmarks = saved.bookmarks ?? [];
   renderBeaconsList();
@@ -2082,30 +2162,31 @@ renderControlGroupChips();
 
 // Restore nomadic fleet state from IndexedDB on boot (URL hash coordinates take precedence if shared!)
 const isDemoLaunch = new URLSearchParams(window.location.search).get('demo') === '1';
-void loadNomadicState().then((saved) => {
-  if (!saved) {
-    if (!isDemoLaunch) showFirstLaunchSpeciesModal();
-    return;
-  }
-  applyLoadedSave(saved);
-  if (!hasExplicitHash) {
-    loadSector(saved.universeKey, saved.sector[0], saved.sector[1], saved.sector[2], false);
-  } else {
-    // Apply saved loadouts/tech onto current sector's fleet without overriding shared URL coords
-    const savedMap = new Map(persistedShipStates.map((s) => [s.id, s]));
-    for (const s of ships) {
-      const st = savedMap.get(s.id);
-      if (st) {
-        s.loadout = { ...st.loadout };
-        s.hull = st.hull;
-        s.dockedInId = st.dockedInId;
+void loadNomadicState()
+  .then((saved) => {
+    if (saved) {
+      applyLoadedSave(saved);
+      if (!hasExplicitHash) {
+        loadSector(saved.universeKey, saved.sector[0], saved.sector[1], saved.sector[2], false);
+      } else {
+        // Apply saved loadouts/tech onto current sector's fleet without overriding shared URL coords
+        restorePersistedShips();
+        ships.forEach((s) => recomputeShipStats(s, economy));
+        rebuildRosterLists();
       }
-      recomputeShipStats(s, economy);
+    } else if (!isDemoLaunch) {
+      showFirstLaunchSpeciesModal();
     }
-    rebuildRosterLists();
-  }
-  showToast('NOMADIC FLEET STATE RESTORED FROM LOCAL STORAGE');
-});
+    // Only now is it safe to persist: any existing save has been applied, so starter defaults
+    // can never overwrite a real save with the boot-race write.
+    hydrated = true;
+    persistNow();
+    if (saved) showToast('NOMADIC FLEET STATE RESTORED FROM LOCAL STORAGE');
+  })
+  .catch((err) => {
+    console.warn('[Main] Nomadic state restore failed:', err);
+    // Leave hydrated=false so a failed restore can never overwrite the on-disk save.
+  });
 
 // Periodic nomadic auto-save every 15 seconds
 window.setInterval(() => persistNow(), 15_000);
@@ -2192,7 +2273,7 @@ function animate(now: number): void {
       const seq = ships.length + 1;
       const prefix = builtHull.baseClass.slice(0, 3).toUpperCase();
       const newShip = spawnBuiltShip(
-        scene,
+        sectorGroup,
         builtHull.baseClass,
         `${prefix}-${String(seq).padStart(2, '0')} ${builtHull.name}`,
         mothership,
@@ -2246,23 +2327,6 @@ function animate(now: number): void {
   }
 
   const shaderTime = now * 0.001;
-  for (const entry of animatedShaders) {
-    if (entry.mat.uniforms.uTime) entry.mat.uniforms.uTime.value = shaderTime;
-    if (entry.mat.uniforms.uSunDir) {
-      const b = bodyMap.get(entry.bodyId);
-      if (star && b && b.id !== star.id) {
-        const d = subVec3d(star.position, b.position);
-        const l = lenVec3d(d);
-        if (l > 1) {
-          entry.mat.uniforms.uSunDir.value.set(d.x / l, d.y / l, d.z / l);
-        } else {
-          entry.mat.uniforms.uSunDir.value.copy(sunLight.position);
-        }
-      } else {
-        entry.mat.uniforms.uSunDir.value.copy(sunLight.position);
-      }
-    }
-  }
 
   // 4. Sync all 3D meshes, upgraded film-lit planets, 3D stars & trails to the exact current-frame floating origin
   const tmpBodySunDir = new THREE.Vector3();

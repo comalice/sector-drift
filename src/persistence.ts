@@ -1,10 +1,13 @@
-import { ActiveResearch, ResourcePool, TechId } from './economy.ts';
+import { ActiveResearch, BuildJob, ResourcePool, TechId } from './economy.ts';
 import { ShipLoadout } from './loadout.ts';
 import { ActiveNodeResearch } from './techEngine.ts';
 import { CosmicCost } from './techSchema.ts';
+import type { ShipClass } from './ships.ts';
 
 export interface SavedShipState {
   id: string;
+  callsign: string;
+  shipClass: ShipClass;
   hull: number;
   dockedInId: string | null;
   loadout: ShipLoadout;
@@ -35,6 +38,7 @@ export interface NomadicSaveData {
   shipyardDeployed: boolean;
   advancedMoorage?: boolean;
   ships: SavedShipState[];
+  buildQueue?: BuildJob[];
   bookmarks: SectorBookmark[];
 }
 
@@ -68,6 +72,21 @@ export async function saveNomadicState(data: NomadicSaveData): Promise<void> {
     db.close();
   } catch (err) {
     console.warn('[Persistence] IndexedDB save failed:', err);
+  }
+}
+
+export async function clearNomadicState(): Promise<void> {
+  try {
+    const db = await openDb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(SAVE_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch (err) {
+    console.warn('[Persistence] IndexedDB clear failed:', err);
   }
 }
 
