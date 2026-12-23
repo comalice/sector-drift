@@ -32,6 +32,7 @@ export class GalacticMapOverlay {
   private dragging = false;
   private lastMouse = { x: 0, y: 0 };
   private open = false;
+  private onResizeBound: () => void;
   private projected: Array<{ star: GalacticStarSummary; x: number; y: number; depth: number }> = [];
   private bgStars: Array<{ dx: number; dy: number; dz: number; size: number; alpha: number; tint: string }> = [];
 
@@ -91,6 +92,15 @@ export class GalacticMapOverlay {
     this.titleEl = this.el.querySelector('#sd-gal-title') as HTMLSpanElement;
     this.infoEl = this.el.querySelector('#sd-gal-info') as HTMLDivElement;
     this.jumpBtn = this.el.querySelector('#sd-gal-jump') as HTMLButtonElement;
+
+    // Keep the galactic canvas crisp & correctly framed whenever the viewport
+    // changes while the overlay is open (browser resize / devtools / rotation).
+    this.onResizeBound = () => {
+      if (!this.open) return;
+      this.resizeCanvas();
+      this.render();
+    };
+    window.addEventListener('resize', this.onResizeBound);
 
     this.el.querySelector('#sd-gal-close')!.addEventListener('click', () => this.hide());
     this.jumpBtn.addEventListener('click', () => {
@@ -159,6 +169,7 @@ export class GalacticMapOverlay {
     this.stars = scanStarNeighborhood(universeKey, sx, sy, sz, 9);
     this.selected = this.stars.find((s) => !s.isCurrent) ?? this.stars[0] ?? null;
     this.hovered = null;
+    this.dragging = false;
     this.open = true;
     this.el.classList.remove('sd-hidden');
     this.titleEl.textContent = `GALACTIC MAP // ${universeKey} · ${this.stars.length} SYSTEMS IN RANGE`;
@@ -170,6 +181,7 @@ export class GalacticMapOverlay {
   public hide(): void {
     if (!this.open) return;
     this.open = false;
+    this.dragging = false;
     this.el.classList.add('sd-hidden');
     this.callbacks.onClose();
   }

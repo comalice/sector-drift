@@ -117,6 +117,7 @@ export class RndOverlay {
   private callbacks: RndOverlayCallbacks;
   private selectedNodeId: string | null = null;
   private lastSpeciesId: string | null = null;
+  private lastSig = '';
 
   constructor(container: HTMLElement, callbacks: RndOverlayCallbacks) {
     this.el = container;
@@ -147,6 +148,24 @@ export class RndOverlay {
         this.selectedNodeId = firstAvail?.id ?? tree.nodes[0]?.id ?? null;
       }
     }
+
+    // Cheap structural signature: skip the destructive innerHTML rebuild (and
+    // the expensive DAG layout pass) when nothing visible has actually changed.
+    // Active research is quantised to whole seconds so timers still tick.
+    const active = tech.active;
+    const sig = [
+      tree.speciesId,
+      [...tech.researched].sort().join(','),
+      active ? `${active.nodeId}:${active.duration}:${Math.floor(active.elapsed)}` : 'none',
+      this.selectedNodeId ?? '',
+      resources.vol,
+      resources.sil,
+      resources.met,
+      resources.hvy,
+      resources.exo,
+    ].join('|');
+    if (sig === this.lastSig) return;
+    this.lastSig = sig;
 
     // Build reverse dependency map ("opens up")
     const childrenMap = new Map<string, TechNode[]>();

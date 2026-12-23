@@ -825,6 +825,10 @@ body {
 .sd-drawer-body {
   padding: 12px;
   overflow-y: auto;
+  /* Bound the scroll area inside the max-height drawer so external F1/F2
+     panes (and long R&D content) scroll instead of overflowing the viewport. */
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 10px;

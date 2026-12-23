@@ -29,6 +29,23 @@ const COMMAND_GRID: CommandSpec[] = [
 
 const FORMATIONS: FormationKind[] = ['delta', 'wall', 'claw', 'sphere', 'escort', 'free'];
 
+// Gameplay input that must be swallowed while a HUD overlay or the galactic
+// map owns the screen, so it never leaks to the world or the tactical camera.
+const CAMERA_KEYS = new Set([
+  'KeyW',
+  'KeyA',
+  'KeyS',
+  'KeyD',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+]);
+const UNIT_COMMAND_KEYS = new Set(['KeyM', 'KeyH', 'KeyR', 'KeyO', 'KeyB', 'KeyP', 'KeyG', 'KeyL', 'KeyE']);
+// Main-handled world shortcuts that are not unit commands but still leak
+// through when the galactic map is focused (isOverlayOpen() is false there).
+const WORLD_KEYS = new Set(['KeyU', 'KeyF']);
+
 const CIC_META: Record<CicTab, { title: string; sub: string }> = {
   nav: { title: 'F1 // ASTROMETRICS & SECTOR NAV', sub: 'SHARE KEY == RNG KEY' },
   refit: { title: 'F2 // HANGAR & REFIT BAY', sub: 'BUILD · CLASS BLUEPRINTS · MOORAGE' },
@@ -54,6 +71,14 @@ export class HudController {
   private helpOpen = false;
   private formPopoverOpen = false;
   private lastCgTap: { slot: number; time: number } = { slot: -1, time: 0 };
+
+  // Render signatures: skip destructive DOM rebuilds when nothing changed so
+  // scroll position, focus and click targets survive the 10 Hz HUD tick.
+  private railSig = '';
+  private alertSig = '';
+  private cgSig = '';
+  private selSig = '';
+  private cicBodySig = '';
 
   // Cached DOM references
   private scanlinesEl!: HTMLDivElement;
@@ -116,8 +141,10 @@ export class HudController {
     this.actions = actions;
     this.externalPanes = externalPanes;
     this.mount();
+    // Capture phase so the galactic-map Escape is observed before main's
+    // bubble-phase handler closes the map and re-renders the snapshot.
     this.onKeyDownBound = (e) => this.handleKeyDown(e);
-    window.addEventListener('keydown', this.onKeyDownBound);
+    window.addEventListener('keydown', this.onKeyDownBound, true);
   }
 
   public isOverlayOpen(): boolean {
@@ -129,7 +156,7 @@ export class HudController {
   }
 
   public destroy(): void {
-    window.removeEventListener('keydown', this.onKeyDownBound);
+    window.removeEventListener('keydown', this.onKeyDownBound, true);
     this.root.innerHTML = '';
   }
 
@@ -227,6 +254,22 @@ export class HudController {
   }
 
   private renderRailList(snap: HudSnapshot): void {
+    // Cheap structural signature: rebuild only when the visible row content
+    // actually changes so rail scroll position, focus and click targets survive.
+    const sig =
+      this.railTab === 'fleet'
+        ? `fleet|${snap.sectorClass}|${snap.fleet
+            .map(
+              (s) =>
+                `${s.id}:${s.callsign}:${s.shipClass}:${Math.round(s.hullFrac * 100)}:${s.hullFrac > 0.4}:${s.orderLabel}:${s.selected}:${s.docked ? 1 : 0}`,
+            )
+            .join(';')}`
+        : this.railTab === 'contacts'
+          ? `contacts|${snap.contacts.map((c) => `${c.id}:${c.name}:${c.kind}:${c.meta}:${c.distText}`).join(';')}`
+          : `plans|${snap.plans.map((p) => `${p.id}:${p.shipCallsign}:${p.kind}:${p.etaText}:${p.distText}`).join(';')}`;
+    if (sig === this.railSig) return;
+    this.railSig = sig;
+
     this.railList.innerHTML = '';
     if (this.railTab === 'fleet') {
       this.railMetaLeft.textContent = snap.sectorClass;
@@ -292,8 +335,12 @@ export class HudController {
   }
 
   private renderAlerts(snap: HudSnapshot): void {
-    this.alertStack.innerHTML = '';
     const visible = snap.alerts.slice(0, 3);
+    const sig = visible.map((al) => `${al.id}:${al.tag}:${al.detail}:${al.severity}`).join('|');
+    if (sig === this.alertSig) return;
+    this.alertSig = sig;
+
+    this.alertStack.innerHTML = '';
     for (const al of visible) {
       const item = document.createElement('div');
       item.className = `sd-alert-item ${al.severity}`;
@@ -319,12 +366,21 @@ export class HudController {
   }
 
   private renderControlGroups(snap: HudSnapshot): void {
-    this.cgChipsWrap.innerHTML = '';
     if (snap.controlGroups.length === 0) {
+      if (this.cgSig === 'empty') return;
+      this.cgSig = 'empty';
+      this.cgChipsWrap.innerHTML = '';
       this.cgStrip.classList.add('sd-hidden');
       return;
     }
+    const sig = snap.controlGroups
+      .map((cg) => `${cg.slot}:${cg.count}:${cg.leadClass}:${cg.active}:${cg.underFire ? 1 : 0}`)
+      .join('|');
+    if (sig === this.cgSig) return;
+    this.cgSig = sig;
+
     this.cgStrip.classList.remove('sd-hidden');
+    this.cgChipsWrap.innerHTML = '';
     for (const cg of snap.controlGroups) {
       const btn = document.createElement('button');
       btn.className = `sd-cg-chip${cg.active ? ' active' : ''}${cg.underFire ? ' under-fire' : ''}`;
@@ -346,49 +402,71 @@ export class HudController {
     // Zero-state: collapse command card + formation bar, slim selection hint
     if (sel.totalCount === 0) {
       this.selCard.classList.add('empty');
-      this.selCard.innerHTML = `<span class="sd-empty-hint">NO SELECTION · L-CLICK / DRAG TO SELECT · <b style="color:var(--sd-amber)">SPC</b> SENSORS</span>`;
       this.bottomRight.classList.add('sd-hidden');
       this.formPopoverOpen = false;
+      if (this.selSig !== 'empty') {
+        this.selSig = 'empty';
+        this.selCard.innerHTML = `<span class="sd-empty-hint">NO SELECTION · L-CLICK / DRAG TO SELECT · <b style="color:var(--sd-amber)">SPC</b> SENSORS</span>`;
+      }
       return;
     }
 
     this.selCard.classList.remove('empty');
     this.bottomRight.classList.remove('sd-hidden');
 
-    // Selection Panel
-    const sgHtml =
-      sel.subgroups.length > 1
-        ? `<div class="sd-subgroups">${sel.subgroups
-            .map(
-              (sg) =>
-                `<button class="sd-sg-tab${sg.active ? ' active' : ''}" data-sg="${sg.id}">${sg.label} ×${sg.count}</button>`,
-            )
-            .join('')}</div>`
+    // Signature of everything rendered into the selection card. Rebuild only
+    // when it changes so scroll position, focus and click targets survive.
+    const selSig = [
+      sel.totalCount,
+      sel.title,
+      sel.subtitle,
+      sel.velocityText,
+      sel.orderText,
+      sel.altitudeText,
+      sel.hullText,
+      sel.hullFrac > 0.4 ? 'ok' : 'low',
+      sel.badgeText ?? '',
+      sel.subgroups.map((sg) => `${sg.id}:${sg.label}:${sg.count}:${sg.active}`).join(';'),
+    ].join('|');
+
+    if (selSig !== this.selSig) {
+      this.selSig = selSig;
+
+      // Selection Panel
+      const sgHtml =
+        sel.subgroups.length > 1
+          ? `<div class="sd-subgroups">${sel.subgroups
+              .map(
+                (sg) =>
+                  `<button class="sd-sg-tab${sg.active ? ' active' : ''}" data-sg="${sg.id}">${sg.label} ×${sg.count}</button>`,
+              )
+              .join('')}</div>`
+          : '';
+
+      const badge = sel.badgeText
+        ? `<span style="color:var(--sd-green);font-size:9px;margin-left:6px">${sel.badgeText}</span>`
         : '';
 
-    const badge = sel.badgeText
-      ? `<span style="color:var(--sd-green);font-size:9px;margin-left:6px">${sel.badgeText}</span>`
-      : '';
+      this.selCard.innerHTML = `
+        ${sgHtml}
+        <div class="sd-sel-head">
+          <span class="sd-sel-title">${sel.title}${badge}</span>
+          <span class="sd-sel-sub">${sel.subtitle}</span>
+        </div>
+        <div class="sd-telemetry">
+          <div class="sd-telemetry-cell"><span class="sd-dim">VEL</span><span>${sel.velocityText}</span></div>
+          <div class="sd-telemetry-cell"><span class="sd-dim">ORD</span><span>${sel.orderText}</span></div>
+          <div class="sd-telemetry-cell"><span class="sd-dim">ALT</span><span>${sel.altitudeText}</span></div>
+          <div class="sd-telemetry-cell"><span class="sd-dim">HULL</span><span style="color:${sel.hullFrac > 0.4 ? 'var(--sd-green)' : 'var(--sd-red)'}">${sel.hullText}</span></div>
+        </div>
+      `;
 
-    this.selCard.innerHTML = `
-      ${sgHtml}
-      <div class="sd-sel-head">
-        <span class="sd-sel-title">${sel.title}${badge}</span>
-        <span class="sd-sel-sub">${sel.subtitle}</span>
-      </div>
-      <div class="sd-telemetry">
-        <div class="sd-telemetry-cell"><span class="sd-dim">VEL</span><span>${sel.velocityText}</span></div>
-        <div class="sd-telemetry-cell"><span class="sd-dim">ORD</span><span>${sel.orderText}</span></div>
-        <div class="sd-telemetry-cell"><span class="sd-dim">ALT</span><span>${sel.altitudeText}</span></div>
-        <div class="sd-telemetry-cell"><span class="sd-dim">HULL</span><span style="color:${sel.hullFrac > 0.4 ? 'var(--sd-green)' : 'var(--sd-red)'}">${sel.hullText}</span></div>
-      </div>
-    `;
-
-    this.selCard.querySelectorAll<HTMLButtonElement>('[data-sg]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.sg) this.actions.onSelectSubgroup(btn.dataset.sg);
+      this.selCard.querySelectorAll<HTMLButtonElement>('[data-sg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.sg) this.actions.onSelectSubgroup(btn.dataset.sg);
+        });
       });
-    });
+    }
 
     // Formation bar: only visible for multi-ship selection (>= 2)
     if (sel.totalCount >= 2) {
@@ -448,13 +526,20 @@ export class HudController {
   private renderCicBody(tab: CicTab): void {
     const ext = tab === 'nav' ? this.externalPanes.nav : tab === 'refit' ? this.externalPanes.refit : undefined;
     if (ext) {
-      this.cicBody.innerHTML = '';
-      ext.classList.remove('hidden', 'sd-hidden');
+      // External live panes (F1/F2) own their DOM state. Mount them only once;
+      // re-appending here would destroy scroll position, focus and listeners.
       this.cicBody.style.display = 'block';
-      this.cicBody.appendChild(ext);
+      ext.classList.remove('hidden', 'sd-hidden');
+      if (ext.parentElement !== this.cicBody) {
+        this.cicBody.innerHTML = '';
+        this.cicBody.appendChild(ext);
+      }
+      this.cicBodySig = '';
       return;
     }
     this.cicBody.style.display = '';
+    if (this.cicBodySig === tab) return;
+    this.cicBodySig = tab;
     if (tab === 'nav') {
       this.cicBody.innerHTML = `
         <div class="sd-card">
@@ -499,15 +584,29 @@ export class HudController {
   private handleKeyDown(e: KeyboardEvent): void {
     if (document.activeElement?.tagName === 'INPUT') return;
 
+    const focusTier = this.lastSnapshot?.focusTier ?? null;
+    const overlayActive =
+      this.activeCic !== null || this.helpOpen || this.menuOpen || focusTier === 'galaxy';
+
     if (e.code === 'Escape') {
+      // The galactic map owns the screen: let main's own handler close it
+      // cleanly instead of toggling the Menu here as well.
+      if (focusTier === 'galaxy' && !this.helpOpen && this.activeCic === null && !this.menuOpen) {
+        return;
+      }
       e.preventDefault();
+      e.stopPropagation();
       if (this.helpOpen) this.toggleHelp(false);
       else if (this.activeCic) this.setCic(null);
+      else if (this.menuOpen) this.toggleMenu(false);
       else this.toggleMenu();
       return;
     }
 
-    if (this.menuOpen) return;
+    if (this.menuOpen) {
+      this.swallowGameplayKey(e);
+      return;
+    }
 
     if (e.code === 'F1') {
       e.preventDefault();
@@ -520,6 +619,10 @@ export class HudController {
       this.setCic('tech');
     } else if (e.key === '?') {
       this.toggleHelp();
+    } else if (overlayActive) {
+      // CIC / Help / Galactic Map owns gameplay input: swallow unit, camera,
+      // Space and Digit hotkeys so they cannot fire underneath the overlay.
+      this.swallowGameplayKey(e);
     } else if (e.code === 'Space') {
       e.preventDefault();
       this.actions.onToggleSensors();
@@ -559,6 +662,29 @@ export class HudController {
       if (cmd && this.lastSnapshot?.selection.availableCommands.includes(cmd)) {
         this.actions.onUnitCommand(cmd);
       }
+    }
+  }
+
+  /**
+   * Consume gameplay keys (unit commands, camera pan, Space, Digit groups)
+   * while a HUD overlay or the galactic map owns input. Called during the
+   * capture phase so the key never reaches the world or the tactical camera.
+   */
+  private swallowGameplayKey(e: KeyboardEvent): void {
+    const isCamera = CAMERA_KEYS.has(e.code);
+    const isGameplay =
+      e.code === 'Space' ||
+      e.code === 'Backspace' ||
+      e.code === 'Tab' ||
+      e.code === 'KeyV' ||
+      e.code.startsWith('Digit') ||
+      isCamera ||
+      UNIT_COMMAND_KEYS.has(e.code) ||
+      WORLD_KEYS.has(e.code);
+    if (!isGameplay) return;
+    e.stopPropagation();
+    if (isCamera || e.code === 'Space' || e.code === 'Backspace') {
+      e.preventDefault();
     }
   }
 
@@ -708,10 +834,12 @@ export class HudController {
             <button class="sd-btn" id="sd-help-close">CLOSE</button>
           </div>
           <div class="sd-help-grid">
+            <div><kbd>WASD</kbd> Pan Camera</div>
             <div><kbd>L-DRAG</kbd> Box Select</div>
             <div><kbd>2x CLICK</kbd> Select Class</div>
             <div><kbd>R-DRAG</kbd> Orbit Camera</div>
             <div><kbd>SCROLL</kbd> Exp Zoom</div>
+            <div><kbd>R-CLICK</kbd> Quick Move / Mine / Orbit</div>
             <div><kbd>M</kbd> Move Disk (+<kbd>SHIFT</kbd> Alt)</div>
             <div><kbd>H</kbd> Halt Fleet</div>
             <div><kbd>R</kbd> Patrol Loop</div>
@@ -720,12 +848,15 @@ export class HudController {
             <div><kbd>P</kbd> Active Lidar Ping</div>
             <div><kbd>G</kbd> / <kbd>L</kbd> Dock / Launch</div>
             <div><kbd>E</kbd> Mine Asteroid</div>
+            <div><kbd>F</kbd> Focus Selection</div>
+            <div><kbd>U</kbd> Refit Bay (F2)</div>
             <div><kbd>TAB</kbd> Cycle Subgroup</div>
-            <div><kbd>1–9</kbd> Control Groups</div>
+            <div><kbd>1–9</kbd> Recall Control Group</div>
+            <div><kbd>CTRL+1–9</kbd> Assign Control Group</div>
             <div><kbd>SPC</kbd> Sensors Manager</div>
-            <div><kbd>BKSP</kbd> Step Up Focus</div>
+            <div><kbd>BKSP</kbd> Focus Up: AOI → Sector → Galaxy Map</div>
             <div><kbd>F1–F3</kbd> CIC Workstations</div>
-            <div><kbd>ESC</kbd> System Menu</div>
+            <div><kbd>ESC</kbd> System Menu / Close</div>
           </div>
         </div>
       </div>
