@@ -80,9 +80,104 @@ function makeWireframeClone(source: THREE.Group, colorHex: string): THREE.Group 
   return clone;
 }
 
+const MAX_SHIPS_PER_PEER = 24;
+const MAX_JUMP_TRANSIENTS = 24;
+const PING_RATE_LIMIT_MS = 500;
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function isFiniteVec3(value: unknown): value is [number, number, number] {
+  return (
+    Array.isArray(value) &&
+    value.length === 3 &&
+    isFiniteNumber(value[0]) &&
+    isFiniteNumber(value[1]) &&
+    isFiniteNumber(value[2])
+  );
+}
+
+/** Strictly validate an untrusted wire ship before it touches the scene graph. */
+function parseWireShip(raw: unknown): WireShipState | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const ws = raw as Record<string, unknown>;
+  const id = ws.id;
+  const cs = ws.cs;
+  const cls = ws.cls;
+  const p = ws.p;
+  const v = ws.v;
+  const f = ws.f;
+  const h = ws.h;
+  if (typeof id !== 'string' || id.length === 0) return null;
+  if (!isFiniteVec3(p) || !isFiniteVec3(v) || !isFiniteVec3(f)) return null;
+  if (!isFiniteNumber(h)) return null;
+  return {
+    id,
+    cs: typeof cs === 'string' ? cs : 'UNKNOWN',
+    cls: typeof cls === 'string' && cls in SHIP_SPECS ? (cls as ShipClass) : 'interceptor',
+    p,
+    v,
+    f,
+    h,
+    d: ws.d === true,
+  };
+}
+
+function parsePingPacket(raw: unknown): PingPacket | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const p = raw as Record<string, unknown>;
+  if (!isFiniteVec3(p.o) || !isFiniteNumber(p.r)) return null;
+  return {
+    o: p.o,
+    r: p.r,
+    id: typeof p.id === 'string' ? p.id : '?',
+  };
+}
+
+function parseJumpPacket(raw: unknown): JumpPacket | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const p = raw as Record<string, unknown>;
+  if (!isFiniteVec3(p.o) || !isFiniteNumber(p.mass)) return null;
+  return {
+    o: p.o,
+    mass: Math.min(Math.max(p.mass, 0), 1e7),
+    kind: p.kind === 'blink' ? 'blink' : 'sector-in',
+  };
+}
+
+function disposeMaterial(material: THREE.Material): void {
+  const record = material as unknown as Record<string, unknown>;
+  for (const key of Object.keys(record)) {
+    const value = record[key];
+    if (value instanceof THREE.Texture) {
+      value.dispose();
+    }
+  }
+  material.dispose();
+}
+
+/** Recursively release every GPU geometry/material/texture owned by an object. */
+function disposeObject3D(object: THREE.Object3D): void {
+  object.traverse((child) => {
+    const renderable = child as THREE.Mesh;
+    if (renderable.geometry) {
+      renderable.geometry.dispose();
+    }
+    const material = renderable.material;
+    if (Array.isArray(material)) {
+      for (const entry of material) disposeMaterial(entry);
+    } else if (material) {
+      disposeMaterial(material);
+    }
+  });
+}
+
 const _tmpUp = new THREE.Vector3(0, 1, 0);
 const _tmpLookMat = new THREE.Matrix4();
 const _tmpRenderPos = new THREE.Vector3();
+const _tmpLookEye = new THREE.Vector3();
+const _tmpLookTarget = new THREE.Vector3();
 
 /**
  * Layer 2: BitTorrent-style Sector-per-Swarm P2P Multiplayer via Trystero WebTorrent trackers.
@@ -96,6 +191,7 @@ export class SectorSwarm {
 
   private parentGroup: THREE.Object3D;
   private peerIds = new Set<string>();
+  private pingTimes = new Map<string, number>();
   public remoteShips = new Map<string, RemoteShipEntity>();
   public jumpTransients: JumpTransient[] = [];
   private nextTransientId = 1;
@@ -138,42 +234,59 @@ export class SectorSwarm {
 
       room.onPeerLeave(({ peerId }) => {
         this.peerIds.delete(peerId);
+        this.pingTimes.delete(peerId);
         this.removePeerShips(peerId);
         this.onPeerCountChange?.(this.peerIds.size);
       });
 
       fleetAction.onMessage((packet, { peerId }) => {
-        this.handleFleetPacket(peerId, packet);
+        try {
+          this.handleFleetPacket(peerId, packet);
+        } catch (err) {
+          console.warn('[SectorSwarm] fleet packet error:', err);
+        }
       });
 
       pingAction.onMessage((packet, { peerId }) => {
-        const origin = vec3d(packet.o[0], packet.o[1], packet.o[2]);
-        this.jumpTransients.push({
-          id: this.nextTransientId++,
-          peerId,
-          origin,
-          mass: 400,
-          kind: 'active-ping',
-          age: 0,
-          duration: 35.0,
-        });
-        this.onRemotePing?.(
-          origin,
-          packet.r,
-          `${peerId.slice(0, 4)}:${packet.id}`,
-        );
+        try {
+          const parsed = parsePingPacket(packet);
+          if (!parsed) return;
+          const now = performance.now();
+          const lastPing = this.pingTimes.get(peerId) ?? -Infinity;
+          if (now - lastPing < PING_RATE_LIMIT_MS) return;
+          this.pingTimes.set(peerId, now);
+          const origin = vec3d(parsed.o[0], parsed.o[1], parsed.o[2]);
+          this.pushJumpTransient({
+            peerId,
+            origin,
+            mass: 400,
+            kind: 'active-ping',
+            duration: 35.0,
+          });
+          this.onRemotePing?.(
+            origin,
+            parsed.r,
+            `${peerId.slice(0, 4)}:${parsed.id}`,
+          );
+        } catch (err) {
+          console.warn('[SectorSwarm] ping packet error:', err);
+        }
       });
 
       jumpAction.onMessage((packet, { peerId }) => {
-        this.jumpTransients.push({
-          id: this.nextTransientId++,
-          peerId,
-          origin: vec3d(packet.o[0], packet.o[1], packet.o[2]),
-          mass: packet.mass,
-          kind: packet.kind,
-          age: 0,
-          duration: 45.0,
-        });
+        try {
+          const parsed = parseJumpPacket(packet);
+          if (!parsed) return;
+          this.pushJumpTransient({
+            peerId,
+            origin: vec3d(parsed.o[0], parsed.o[1], parsed.o[2]),
+            mass: parsed.mass,
+            kind: parsed.kind,
+            duration: 45.0,
+          });
+        } catch (err) {
+          console.warn('[SectorSwarm] jump packet error:', err);
+        }
       });
     } catch (err) {
       console.warn('[SectorSwarm] WebTorrent room init error:', err);
@@ -182,13 +295,21 @@ export class SectorSwarm {
 
   public leave(): void {
     if (this.room) {
-      void this.room.leave();
+      const room = this.room;
       this.room = null;
+      try {
+        void room.leave().catch((err) => {
+          console.warn('[SectorSwarm] room leave failed:', err);
+        });
+      } catch (err) {
+        console.warn('[SectorSwarm] room leave threw:', err);
+      }
     }
     this.fleetAction = null;
     this.pingAction = null;
     this.jumpAction = null;
     this.peerIds.clear();
+    this.pingTimes.clear();
     for (const key of Array.from(this.remoteShips.keys())) {
       this.disposeRemoteShip(key);
     }
@@ -196,9 +317,29 @@ export class SectorSwarm {
     this.onPeerCountChange?.(0);
   }
 
+  /** Fire-and-forget packet send that never throws into the game loop. */
+  private sendPacket<T>(action: MessageAction<T> | null, packet: T): void {
+    if (!action) return;
+    try {
+      void action.send(packet).catch((err) => {
+        console.warn('[SectorSwarm] packet send failed:', err);
+      });
+    } catch (err) {
+      console.warn('[SectorSwarm] packet send threw:', err);
+    }
+  }
+
+  /** Enqueue a jump transient while enforcing a hard per-sector cap. */
+  private pushJumpTransient(transient: Omit<JumpTransient, 'id' | 'age'>): void {
+    while (this.jumpTransients.length >= MAX_JUMP_TRANSIENTS) {
+      this.jumpTransients.shift();
+    }
+    this.jumpTransients.push({ id: this.nextTransientId++, age: 0, ...transient });
+  }
+
   public broadcastActivePing(origin: Vec3d, maxRadius: number, shipId: string): void {
     if (!this.pingAction || this.peerIds.size === 0) return;
-    void this.pingAction.send({
+    this.sendPacket<PingPacket>(this.pingAction, {
       o: [origin.x, origin.y, origin.z],
       r: maxRadius,
       id: shipId,
@@ -207,7 +348,7 @@ export class SectorSwarm {
 
   public broadcastJump(origin: Vec3d, mass: number, kind: 'sector-in' | 'blink'): void {
     if (!this.jumpAction || this.peerIds.size === 0) return;
-    void this.jumpAction.send({
+    this.sendPacket<JumpPacket>(this.jumpAction, {
       o: [origin.x, origin.y, origin.z],
       mass,
       kind,
@@ -225,15 +366,24 @@ export class SectorSwarm {
   private disposeRemoteShip(key: string): void {
     const ship = this.remoteShips.get(key);
     if (!ship) return;
+    // Release all GPU resources held by the three remote meshes before detaching them.
+    disposeObject3D(ship.opticalMesh);
+    disposeObject3D(ship.wireMesh);
+    disposeObject3D(ship.trailLine);
     this.parentGroup.remove(ship.opticalMesh);
     this.parentGroup.remove(ship.wireMesh);
     this.parentGroup.remove(ship.trailLine);
     this.remoteShips.delete(key);
   }
 
-  private handleFleetPacket(peerId: string, packet: FleetPacket): void {
+  private handleFleetPacket(peerId: string, packet: unknown): void {
+    const rawShips = (packet as { ships?: unknown } | null)?.ships;
+    if (!Array.isArray(rawShips)) return;
     const now = performance.now();
-    for (const ws of packet.ships) {
+    const shipCeiling = Math.min(rawShips.length, MAX_SHIPS_PER_PEER);
+    for (let i = 0; i < shipCeiling; i++) {
+      const ws = parseWireShip(rawShips[i]);
+      if (!ws) continue;
       const key = `${peerId}:${ws.id}`;
       let entity = this.remoteShips.get(key);
       if (!entity) {
@@ -305,7 +455,7 @@ export class SectorSwarm {
             d: s.dockedInId !== null,
           })),
         };
-        void this.fleetAction.send(payload);
+        this.sendPacket(this.fleetAction, payload);
       }
     }
 
@@ -405,11 +555,9 @@ export class SectorSwarm {
 
       const activeMesh = showOptical ? rship.opticalMesh : rship.wireMesh;
       worldToRender(rship.position, origin, activeMesh.position);
-      _tmpLookMat.lookAt(
-        new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(-rship.forward.x, -rship.forward.y, -rship.forward.z),
-        _tmpUp,
-      );
+      _tmpLookEye.set(0, 0, 0);
+      _tmpLookTarget.set(-rship.forward.x, -rship.forward.y, -rship.forward.z);
+      _tmpLookMat.lookAt(_tmpLookEye, _tmpLookTarget, _tmpUp);
       activeMesh.quaternion.setFromRotationMatrix(_tmpLookMat);
 
       const posAttr = rship.trailLine.geometry.getAttribute('position') as THREE.BufferAttribute;
