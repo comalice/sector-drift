@@ -247,9 +247,11 @@ export function createPlanetaryRingLod(
   const tmpEuler = new THREE.Euler();
   const tmpScale = new THREE.Vector3();
   const tmpCol = new THREE.Color();
+  const tmpRockPos = new THREE.Vector3();
 
   // Precomputed stable local entity offsets inside a 7x3x7 spatial hash bubble
   let lastCellKey = '';
+  let lastTumbleSec = -Infinity;
 
   return {
     group,
@@ -307,9 +309,13 @@ export function createPlanetaryRingLod(
       const cz = Math.floor(anchorZ / cellSize);
       const cellKey = `${cx},${cz},${Math.round(cellSize / 200)},${activeLod}`;
 
-      // Rebuild deterministic cell-snapped rock/chip placements when moving across cells or LOD levels
-      if (cellKey !== lastCellKey || activeLod <= 2) {
-        lastCellKey = cellKey;
+      // Rebuild deterministic cell-snapped rock/chip placements when moving across cells, plus a
+      // throttled ~15 Hz tumble refresh for the animated close-up LODs (0-2) only.
+      const cellChanged = cellKey !== lastCellKey;
+      const tumbleDue = activeLod <= 2 && timeSec - lastTumbleSec >= 1 / 15;
+      if (cellChanged || tumbleDue) {
+        if (cellChanged) lastCellKey = cellKey;
+        if (activeLod <= 2) lastTumbleSec = timeSec;
         const ringHalfH = Math.max(180, (ringOuterM - ringInnerM) * 0.0045);
 
         let chipCount = 0;
@@ -369,19 +375,19 @@ export function createPlanetaryRingLod(
                 tmpEuler.set(s1 * 6.28 + timeSec * 0.04, s2 * 6.28 + timeSec * 0.03, s3 * 6.28);
                 tmpQuat.setFromEuler(tmpEuler);
                 tmpScale.set(rockRad, rockRad * (0.65 + s3 * 0.45), rockRad * (0.72 + s1 * 0.35));
-                tmpMat.compose(new THREE.Vector3(rx, ry, rz), tmpQuat, tmpScale);
+                tmpMat.compose(tmpRockPos.set(rx, ry, rz), tmpQuat, tmpScale);
                 meshLod0.setMatrixAt(lod0Count++, tmpMat);
               } else if (rockPx >= 14.0 && lod1Count < MAX_LOD1) {
                 tmpEuler.set(s1 * 6.28 + timeSec * 0.06, s2 * 6.28 + timeSec * 0.05, s3 * 6.28);
                 tmpQuat.setFromEuler(tmpEuler);
                 tmpScale.set(rockRad, rockRad * (0.68 + s3 * 0.4), rockRad * (0.75 + s2 * 0.3));
-                tmpMat.compose(new THREE.Vector3(rx, ry, rz), tmpQuat, tmpScale);
+                tmpMat.compose(tmpRockPos.set(rx, ry, rz), tmpQuat, tmpScale);
                 meshLod1.setMatrixAt(lod1Count++, tmpMat);
               } else if (rockPx >= 4.2 && lod2Count < MAX_LOD2) {
                 tmpEuler.set(s1 * 6.28 + timeSec * 0.08, s2 * 6.28, s3 * 6.28);
                 tmpQuat.setFromEuler(tmpEuler);
                 tmpScale.setScalar(rockRad);
-                tmpMat.compose(new THREE.Vector3(rx, ry, rz), tmpQuat, tmpScale);
+                tmpMat.compose(tmpRockPos.set(rx, ry, rz), tmpQuat, tmpScale);
                 meshLod2.setMatrixAt(lod2Count++, tmpMat);
               } else if (chipCount < MAX_CHIPS) {
                 chipPos[chipCount * 3] = rx;
