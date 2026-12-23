@@ -1170,6 +1170,23 @@ const _tmpLookMat = new THREE.Matrix4();
 const _tmpTargetQuat = new THREE.Quaternion();
 const _tmpBankQuat = new THREE.Quaternion();
 const _tmpRenderPos = new THREE.Vector3();
+const _tmpZero = new THREE.Vector3(0, 0, 0);
+const _tmpNegForward = new THREE.Vector3();
+const _tmpRollAxis = new THREE.Vector3(0, 0, 1);
+
+/** Dispose a dead drone's GPU geometries & materials so they aren't leaked. */
+function disposeDroneMesh(mesh: THREE.Group): void {
+  mesh.traverse((node) => {
+    const m = node as THREE.Mesh;
+    if (m.geometry) m.geometry.dispose();
+    const mat = m.material;
+    if (Array.isArray(mat)) {
+      for (const entry of mat) entry.dispose();
+    } else if (mat) {
+      mat.dispose();
+    }
+  });
+}
 
 /** Spawn a hostile rogue drone patrol near a reference position for live combat testing. */
 export function spawnRogueDrones(
@@ -1590,6 +1607,7 @@ export function stepShipsSimulation(
   for (let i = drones.length - 1; i >= 0; i--) {
     const dr = drones[i];
     if (dr.hull <= 0) {
+      disposeDroneMesh(dr.mesh);
       dr.mesh.parent?.remove(dr.mesh);
       drones.splice(i, 1);
       // Cosmic salvage drop on Rogue Drone kill (Metals + Heavies + rare Exotics!)
@@ -1655,13 +1673,10 @@ export function syncShipsRender(ships: ShipEntity[], origin: Vec3d): void {
     if (ship.dockedInId) continue;
 
     worldToRender(ship.position, origin, ship.mesh.position);
-    _tmpLookMat.lookAt(
-      new THREE.Vector3(0, 0, 0),
-      new THREE.Vector3(-ship.forward.x, -ship.forward.y, -ship.forward.z),
-      _tmpUp,
-    );
+    _tmpNegForward.set(-ship.forward.x, -ship.forward.y, -ship.forward.z);
+    _tmpLookMat.lookAt(_tmpZero, _tmpNegForward, _tmpUp);
     _tmpTargetQuat.setFromRotationMatrix(_tmpLookMat);
-    _tmpBankQuat.setFromAxisAngle(new THREE.Vector3(0, 0, 1), ship.bankAngle);
+    _tmpBankQuat.setFromAxisAngle(_tmpRollAxis, ship.bankAngle);
     ship.mesh.quaternion.copy(_tmpTargetQuat).multiply(_tmpBankQuat);
 
     // Dynamically scale glowing ion thruster plume with current speed
