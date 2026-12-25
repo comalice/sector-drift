@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sector Drift — Erosion Lab (Runevision wXcfWn Phacelle Erosion)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #020408;
+        color: #d6e8f4;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      #el-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+      .el-panel {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        width: 296px;
+        max-height: calc(100vh - 28px);
+        overflow-y: auto;
+        background: rgba(7, 12, 18, 0.86);
+        border: 1px solid rgba(114, 214, 245, 0.24);
+        backdrop-filter: blur(8px);
+        padding: 12px 13px;
+        font-size: 11px;
+        z-index: 10;
+      }
+      .el-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #72d6f5;
+        margin-bottom: 4px;
+      }
+      .el-sub {
+        font-size: 9.5px;
+        color: #82a0b4;
+        margin-bottom: 10px;
+        line-height: 1.45;
+      }
+      .el-sec {
+        border-top: 1px solid rgba(114, 214, 245, 0.16);
+        padding-top: 9px;
+        margin-top: 9px;
+      }
+      .el-lbl {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: #f0a848;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .el-row { margin-bottom: 7px; }
+      .el-row-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+      .el-row-head span:last-child { color: #72d6f5; }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #72d6f5;
+        cursor: pointer;
+      }
+      .el-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      .el-btn {
+        background: rgba(16, 28, 42, 0.85);
+        border: 1px solid rgba(114, 214, 245, 0.26);
+        color: #cfe4f2;
+        font-family: inherit;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        padding: 5px 6px;
+        cursor: pointer;
+        text-align: center;
+      }
+      .el-btn:hover { border-color: #72d6f5; color: #fff; }
+      .el-btn.active {
+        background: rgba(114, 214, 245, 0.2);
+        border-color: #72d6f5;
+        color: #fff;
+      }
+      .el-btn.accent {
+        border-color: rgba(240, 168, 72, 0.55);
+        color: #ffd79e;
+      }
+      .el-foot {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        background: rgba(7, 12, 18, 0.82);
+        border: 1px solid rgba(114, 214, 245, 0.2);
+        padding: 7px 11px;
+        font-size: 10px;
+        color: #9ab7c9;
+      }
+      .el-foot b { color: #d8eefc; }
+    </style>
+  </head>
+  <body>
+    <canvas id="el-canvas"></canvas>
+
+    <aside class="el-panel">
+      <div class="el-title">EROSION LAB // wXcfWn</div>
+      <div class="el-sub">
+        Runevision Phacelle Erosion (MPL-2.0) + GPU Tectonic Plate Interference Zones.
+      </div>
+
+      <div class="el-grid" id="el-tabs" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:10px">
+        <button class="el-btn active" data-tab="erosion">1. EROSION</button>
+        <button class="el-btn" data-tab="tectonic">2. SHADER</button>
+        <button class="el-btn" data-tab="rigid">3. RIGID 3D</button>
+      </div>
+
+      <div id="pane-rigid" style="display:none;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid rgba(114,214,245,0.16)">
+        <span class="el-lbl">3D RIGID PLATES → CRUMBLE → SLOUGH → ERODE</span>
+        <div class="el-row">
+          <div class="el-row-head"><span>PLATE COUNT</span><span id="v-rcount">8</span></div>
+          <input id="s-rcount" type="range" min="4" max="14" step="1" value="8" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>1A. PLATE DRIFT (COLLISION)</span><span id="v-rmotion">0.60</span></div>
+          <input id="s-rmotion" type="range" min="0.0" max="1.0" step="0.02" value="0.60" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>1B. PLATE TILT</span><span id="v-rtilt">0.35</span></div>
+          <input id="s-rtilt" type="range" min="0.0" max="1.0" step="0.02" value="0.35" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>2. FRACTURE / CRUMBLE</span><span id="v-rcrumble">0.65</span></div>
+          <input id="s-rcrumble" type="range" min="0.0" max="1.0" step="0.02" value="0.65" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>SEDIMENTARY BRITTLENESS</span><span id="v-rbrittle">0.60</span></div>
+          <input id="s-rbrittle" type="range" min="0.0" max="1.0" step="0.02" value="0.60" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>3. SLOUGHING (TALUS STEPS)</span><span id="v-rslough">18</span></div>
+          <input id="s-rslough" type="range" min="0" max="48" step="2" value="18" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>ANGLE OF REPOSE</span><span id="v-rtalus">0.42</span></div>
+          <input id="s-rtalus" type="range" min="0.12" max="1.20" step="0.02" value="0.42" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>4. GEOLOGICAL AGE</span><span id="v-rage">0.75</span></div>
+          <input id="s-rage" type="range" min="0.0" max="1.0" step="0.02" value="0.75" />
+        </div>
+        <span class="el-lbl" style="margin-top:4px">EROSION ENGINE (A/B COMPARE)</span>
+        <div class="el-grid" id="rigid-erode-mode" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:6px">
+          <button class="el-btn active" data-rmode="none">RAW</button>
+          <button class="el-btn accent" data-rmode="envelope">A: wXcfWn</button>
+          <button class="el-btn accent" data-rmode="dag">B: DAG</button>
+        </div>
+        <div class="el-grid">
+          <button class="el-btn" id="b-rtalus">TALUS VIEW: OFF</button>
+          <button class="el-btn" id="b-rrivers">RIVERS: ON</button>
+        </div>
+      </div>
+
+      <div id="pane-tectonic" style="display:none;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid rgba(114,214,245,0.16)">
+        <span class="el-lbl">TECTONIC PLATE INTERFERENCE (GPU)</span>
+        <div class="el-row">
+          <div class="el-row-head"><span>PLATE DENSITY</span><span id="v-pcount">3.5</span></div>
+          <input id="s-pcount" type="range" min="1.5" max="8.0" step="0.1" value="3.5" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>BOUNDARY WARP (FRACTURE)</span><span id="v-pwarp">0.32</span></div>
+          <input id="s-pwarp" type="range" min="0.0" max="0.85" step="0.01" value="0.32" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>CONVERGENT UPLIFT</span><span id="v-pconv">0.85</span></div>
+          <input id="s-pconv" type="range" min="0.0" max="1.6" step="0.02" value="0.85" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>DIVERGENT RIFTING</span><span id="v-prift">0.90</span></div>
+          <input id="s-prift" type="range" min="0.0" max="1.6" step="0.02" value="0.90" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>TRANSFORM SHEAR</span><span id="v-pshear">0.55</span></div>
+          <input id="s-pshear" type="range" min="0.0" max="1.5" step="0.02" value="0.55" />
+        </div>
+        <div class="el-row">
+          <div class="el-row-head"><span>PLATE ELEVATION STEP</span><span id="v-pstep">0.45</span></div>
+          <input id="s-pstep" type="range" min="0.0" max="1.0" step="0.02" value="0.45" />
+        </div>
+        <div class="el-grid" style="margin-top:6px">
+          <button class="el-btn" id="b-zones">ZONE MAP: OFF</button>
+          <button class="el-btn accent" id="b-raw">RAW / ERODED</button>
+        </div>
+      </div>
+
+      <span class="el-lbl">EROSION FILTER (BUFFER A)</span>
+      <div class="el-row">
+        <div class="el-row-head"><span>TILES (N × N ADJACENT)</span><span id="v-wscale">1×1</span></div>
+        <input id="s-wscale" type="range" min="1" max="10" step="1" value="1" />
+      </div>
+      <div class="el-row">
+        <div class="el-row-head"><span>EROSION STRENGTH</span><span id="v-str">0.22</span></div>
+        <input id="s-str" type="range" min="0.0" max="0.45" step="0.005" value="0.22" />
+      </div>
+      <div class="el-row">
+        <div class="el-row-head"><span>EROSION SCALE</span><span id="v-scale">0.15</span></div>
+        <input id="s-scale" type="range" min="0.05" max="0.32" step="0.005" value="0.15" />
+      </div>
+      <div class="el-row">
+        <div class="el-row-head"><span>GULLY WEIGHT</span><span id="v-gully">0.50</span></div>
+        <input id="s-gully" type="range" min="0.0" max="1.0" step="0.01" value="0.50" />
+      </div>
+      <div class="el-row">
+        <div class="el-row-head"><span>DETAIL</span><span id="v-detail">1.50</span></div>
+        <input id="s-detail" type="range" min="0.4" max="3.0" step="0.05" value="1.50" />
+      </div>
+      <div class="el-row">
+        <div class="el-row-head"><span>RIDGE ROUNDING</span><span id="v-rround">0.10</span></div>
+        <input id="s-rround" type="range" min="0.0" max="1.0" step="0.02" value="0.10" />
+      </div>
+      <div class="el-row">
+        <div class="el-row-head"><span>CREASE ROUNDING</span><span id="v-cround">0.00</span></div>
+        <input id="s-cround" type="range" min="0.0" max="1.0" step="0.02" value="0.00" />
+      </div>
+      <div class="el-row">
+        <div class="el-row-head"><span>OCTAVES</span><span id="v-oct">5</span></div>
+        <input id="s-oct" type="range" min="1" max="6" step="1" value="5" />
+      </div>
+
+      <div class="el-sec">
+        <span class="el-lbl">WORLD &amp; DEBUG</span>
+        <div class="el-row">
+          <div class="el-row-head"><span>WATER HEIGHT</span><span id="v-water">0.36</span></div>
+          <input id="s-water" type="range" min="0.25" max="0.52" step="0.005" value="0.36" />
+        </div>
+        <div class="el-grid" style="margin-top:8px">
+          <button class="el-btn accent" id="b-seed">NEW SEED</button>
+          <button class="el-btn active" id="b-erode">EROSION: ON</button>
+          <button class="el-btn" id="b-ridge">RIDGEMAP</button>
+          <button class="el-btn active" id="b-drain">DRAINAGE</button>
+          <button class="el-btn active" id="b-high">ORBIT VIEW</button>
+          <button class="el-btn" id="b-low">LOW ANGLE</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="el-foot">
+      <b>DRAG</b> Orbit · <b>SCROLL</b> Zoom · Buffer A baked 1-shot on slider change
+    </div>
+
+    <script type="module" src="/src/render/erosionLab.ts"></script>
+  </body>
+</html>

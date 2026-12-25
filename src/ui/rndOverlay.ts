@@ -135,6 +135,8 @@ export class RndOverlay {
     const prevViewport = this.el.querySelector<HTMLDivElement>('.rnd-dag-viewport');
     const prevScrollLeft = prevViewport?.scrollLeft ?? 0;
     const prevScrollTop = prevViewport?.scrollTop ?? 0;
+    const prevInspector = this.el.querySelector<HTMLElement>('.rnd-inspector');
+    const prevInspectorScrollTop = prevInspector?.scrollTop ?? 0;
 
     const visibility = this.computeVisibility(tech);
     const nodeById = new Map(tree.nodes.map((n) => [n.id, n]));
@@ -363,6 +365,10 @@ export class RndOverlay {
     if (viewport) {
       viewport.scrollLeft = prevScrollLeft;
       viewport.scrollTop = prevScrollTop;
+    }
+    const inspector = this.el.querySelector<HTMLElement>('.rnd-inspector');
+    if (inspector) {
+      inspector.scrollTop = prevInspectorScrollTop;
     }
 
     // Draw SVG dependency edges between rendered node rects

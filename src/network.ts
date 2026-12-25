@@ -81,8 +81,14 @@ function makeWireframeClone(source: THREE.Group, colorHex: string): THREE.Group 
 }
 
 const MAX_SHIPS_PER_PEER = 24;
+const MAX_TOTAL_REMOTE_SHIPS = 256;
 const MAX_JUMP_TRANSIENTS = 24;
 const PING_RATE_LIMIT_MS = 500;
+const MAX_PING_RADIUS = 2e7;
+const WIRE_POSITION_LIMIT = 1e11;
+const WIRE_VELOCITY_LIMIT = 1e8;
+const WIRE_HULL_LIMIT = 1e9;
+const WIRE_TEXT_MAX = 24;
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
@@ -98,28 +104,51 @@ function isFiniteVec3(value: unknown): value is [number, number, number] {
   );
 }
 
-/** Strictly validate an untrusted wire ship before it touches the scene graph. */
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+/** Strip markup/quote characters and cap length on untrusted wire text. */
+function sanitizeWireText(value: unknown, maxLen = WIRE_TEXT_MAX): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/[<>&"']/g, '').slice(0, maxLen);
+}
+
+/** Whitelist a ping callsign/id to the safe ID alphabet (max 16 chars). */
+function sanitizePingId(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 16);
+}
+
+/** Strictly validate & clamp an untrusted wire ship before it touches the scene graph. */
 function parseWireShip(raw: unknown): WireShipState | null {
   if (!raw || typeof raw !== 'object') return null;
   const ws = raw as Record<string, unknown>;
-  const id = ws.id;
-  const cs = ws.cs;
   const cls = ws.cls;
   const p = ws.p;
   const v = ws.v;
   const f = ws.f;
   const h = ws.h;
-  if (typeof id !== 'string' || id.length === 0) return null;
+  const id = sanitizeWireText(ws.id);
+  if (id.length === 0) return null;
   if (!isFiniteVec3(p) || !isFiniteVec3(v) || !isFiniteVec3(f)) return null;
   if (!isFiniteNumber(h)) return null;
   return {
     id,
-    cs: typeof cs === 'string' ? cs : 'UNKNOWN',
+    cs: sanitizeWireText(ws.cs) || 'UNKNOWN',
     cls: typeof cls === 'string' && cls in SHIP_SPECS ? (cls as ShipClass) : 'interceptor',
-    p,
-    v,
+    p: [
+      clamp(p[0], -WIRE_POSITION_LIMIT, WIRE_POSITION_LIMIT),
+      clamp(p[1], -WIRE_POSITION_LIMIT, WIRE_POSITION_LIMIT),
+      clamp(p[2], -WIRE_POSITION_LIMIT, WIRE_POSITION_LIMIT),
+    ],
+    v: [
+      clamp(v[0], -WIRE_VELOCITY_LIMIT, WIRE_VELOCITY_LIMIT),
+      clamp(v[1], -WIRE_VELOCITY_LIMIT, WIRE_VELOCITY_LIMIT),
+      clamp(v[2], -WIRE_VELOCITY_LIMIT, WIRE_VELOCITY_LIMIT),
+    ],
     f,
-    h,
+    h: clamp(h, 0, WIRE_HULL_LIMIT),
     d: ws.d === true,
   };
 }
@@ -128,10 +157,11 @@ function parsePingPacket(raw: unknown): PingPacket | null {
   if (!raw || typeof raw !== 'object') return null;
   const p = raw as Record<string, unknown>;
   if (!isFiniteVec3(p.o) || !isFiniteNumber(p.r)) return null;
+  const id = sanitizePingId(p.id);
   return {
     o: p.o,
-    r: p.r,
-    id: typeof p.id === 'string' ? p.id : '?',
+    r: clamp(p.r, 0, MAX_PING_RADIUS),
+    id: id.length > 0 ? id : '?',
   };
 }
 
@@ -147,6 +177,8 @@ function parseJumpPacket(raw: unknown): JumpPacket | null {
 }
 
 function disposeMaterial(material: THREE.Material): void {
+  // Cached/shared materials (e.g. hullMatCache) are owned by their cache, not this object.
+  if (material.userData?.shared === true) return;
   const record = material as unknown as Record<string, unknown>;
   for (const key of Object.keys(record)) {
     const value = record[key];
@@ -380,6 +412,16 @@ export class SectorSwarm {
     const rawShips = (packet as { ships?: unknown } | null)?.ships;
     if (!Array.isArray(rawShips)) return;
     const now = performance.now();
+
+    // Enforce hard per-peer and global mesh caps across packets: a peer can only
+    // ever allocate MAX_SHIPS_PER_PEER meshes, and the sector is capped at
+    // MAX_TOTAL_REMOTE_SHIPS. Unknown IDs beyond the cap are dropped, never built.
+    let peerShipCount = 0;
+    for (const ship of this.remoteShips.values()) {
+      if (ship.peerId === peerId) peerShipCount++;
+    }
+    let totalShipCount = this.remoteShips.size;
+
     const shipCeiling = Math.min(rawShips.length, MAX_SHIPS_PER_PEER);
     for (let i = 0; i < shipCeiling; i++) {
       const ws = parseWireShip(rawShips[i]);
@@ -387,6 +429,9 @@ export class SectorSwarm {
       const key = `${peerId}:${ws.id}`;
       let entity = this.remoteShips.get(key);
       if (!entity) {
+        if (peerShipCount >= MAX_SHIPS_PER_PEER || totalShipCount >= MAX_TOTAL_REMOTE_SHIPS) {
+          continue;
+        }
         const spec = SHIP_SPECS[ws.cls] ?? SHIP_SPECS.interceptor;
         const opticalMesh = buildShipMesh(ws.cls, '#e05248');
         const wireMesh = makeWireframeClone(opticalMesh, '#f06050');
@@ -421,6 +466,8 @@ export class SectorSwarm {
           lastSeenAt: now,
         };
         this.remoteShips.set(key, entity);
+        peerShipCount++;
+        totalShipCount++;
       } else {
         entity.targetPosition.x = ws.p[0];
         entity.targetPosition.y = ws.p[1];

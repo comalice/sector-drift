@@ -19,15 +19,15 @@ export class TacticalCamera {
   private focusChangedInSensors = false;
 
   public readonly minDistance = 65;
-  public readonly maxDistance = 2.8e10; // 28M km (full solar system view)
+  public readonly maxDistance = 1.5e12; // 1.5B km (~10 AU — full outer-system & comet view)
 
   private keys = new Set<string>();
   public followGetter: (() => Vec3d | null) | null = null;
   private lastFollowPos: Vec3d | null = null;
 
   constructor(aspect: number) {
-    // Logarithmic depth buffer lets near=2m and far=1e12m coexist cleanly!
-    this.camera = new THREE.PerspectiveCamera(52, aspect, 2, 1e12);
+    // Logarithmic depth buffer lets near=2m and far=1e14m (~668 AU) coexist cleanly!
+    this.camera = new THREE.PerspectiveCamera(52, aspect, 2, 1e14);
     this.updateCameraTransform();
   }
 
@@ -42,6 +42,10 @@ export class TacticalCamera {
 
   public onKeyUp(code: string): void {
     this.keys.delete(code);
+  }
+
+  public clearKeys(): void {
+    this.keys.clear();
   }
 
   public orbit(dx: number, dy: number): void {
@@ -98,7 +102,7 @@ export class TacticalCamera {
         this.followGetter = null;
         this.lastFollowPos = null;
       }
-      this.targetDistance = Math.max(8e6, Math.min(this.maxDistance * 0.8, systemSpanMeters * 1.35));
+      this.targetDistance = Math.max(8e6, Math.min(this.maxDistance * 0.85, systemSpanMeters * 2.1));
       this.pitch = Math.max(this.pitch, 0.72);
     } else {
       // Restore prior focus & follow target unless user picked a new focus while in Sensors

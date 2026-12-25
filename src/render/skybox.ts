@@ -459,6 +459,9 @@ export function bakeProceduralSkybox(
     minFilter: THREE.LinearFilter,
     magFilter: THREE.LinearFilter,
   });
+  // The bake shader already applies ACES + gamma into the pixels, so mark the cubemap as sRGB:
+  // Three.js then linearizes it exactly once for scene.background and PMREM IBL (no double gamma).
+  rt.texture.colorSpace = THREE.SRGBColorSpace;
 
   const bakeScene = new THREE.Scene();
   const sky = createProceduralSkybox(palette, seed, { ...options, radius: 100 });

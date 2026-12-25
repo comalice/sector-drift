@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sector Drift — Continent Lab (Layer 1: Crustal Architecture &amp; Provinces)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #020408;
+        color: #d6e8f4;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      #cl-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+      .cl-panel {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        width: 304px;
+        max-height: calc(100vh - 28px);
+        overflow-y: auto;
+        background: rgba(7, 12, 18, 0.88);
+        border: 1px solid rgba(114, 214, 245, 0.24);
+        backdrop-filter: blur(8px);
+        padding: 12px 13px;
+        font-size: 11px;
+        z-index: 10;
+      }
+      .cl-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #72d6f5;
+        margin-bottom: 4px;
+      }
+      .cl-sub {
+        font-size: 9.5px;
+        color: #82a0b4;
+        margin-bottom: 10px;
+        line-height: 1.45;
+      }
+      .cl-sec {
+        border-top: 1px solid rgba(114, 214, 245, 0.16);
+        padding-top: 9px;
+        margin-top: 9px;
+      }
+      .cl-lbl {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: #f0a848;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .cl-row { margin-bottom: 7px; }
+      .cl-row-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+      .cl-row-head span:last-child { color: #72d6f5; }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #72d6f5;
+        cursor: pointer;
+      }
+      .cl-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      .cl-btn {
+        background: rgba(16, 28, 42, 0.85);
+        border: 1px solid rgba(114, 214, 245, 0.26);
+        color: #cfe4f2;
+        font-family: inherit;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        padding: 5px 6px;
+        cursor: pointer;
+        text-align: center;
+      }
+      .cl-btn:hover { border-color: #72d6f5; color: #fff; }
+      .cl-btn.active {
+        background: rgba(114, 214, 245, 0.2);
+        border-color: #72d6f5;
+        color: #fff;
+      }
+      .cl-btn.accent {
+        border-color: rgba(240, 168, 72, 0.55);
+        color: #ffd79e;
+      }
+      .cl-key {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 8px;
+        font-size: 9.5px;
+        color: #a9c4d6;
+        margin-top: 6px;
+      }
+      .cl-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+      .cl-foot {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        background: rgba(7, 12, 18, 0.84);
+        border: 1px solid rgba(114, 214, 245, 0.2);
+        padding: 7px 11px;
+        font-size: 10px;
+        color: #9ab7c9;
+      }
+      .cl-foot b { color: #d8eefc; }
+    </style>
+  </head>
+  <body>
+    <canvas id="cl-canvas"></canvas>
+
+    <aside class="cl-panel">
+      <div class="cl-title">CONTINENT LAB // LAYERS 1–6</div>
+      <div class="cl-sub">
+        L1–2: Crust, Volcanism &amp; Impacts · L3–4: Wind Climate, Age, Lakes &amp; Rivers · L5: Tidal Coasts · L6: Infinite-LOD Erosion &amp; Dunes.
+      </div>
+
+      <span class="cl-lbl">LAYER 1 — CRUSTAL PROVINCES (1 UNIT = 10 KM)</span>
+      <div class="cl-row">
+        <div class="cl-row-head"><span>WORLD SPAN (KM)</span><span id="v-span">5,000 km (500×500)</span></div>
+        <input id="s-span" type="range" min="100" max="1000" step="25" value="500" />
+      </div>
+      <div class="cl-row">
+        <div class="cl-row-head"><span>CONTINENT FRACTION</span><span id="v-cont">0.56</span></div>
+        <input id="s-cont" type="range" min="0.25" max="0.85" step="0.02" value="0.56" />
+      </div>
+      <div class="cl-row">
+        <div class="cl-row-head"><span>YOUNG OROGEN (ROCKIES)</span><span id="v-young">1.00</span></div>
+        <input id="s-young" type="range" min="0.0" max="1.6" step="0.02" value="1.00" />
+      </div>
+      <div class="cl-row">
+        <div class="cl-row-head"><span>ANCIENT FOLDS (APPALACHIANS)</span><span id="v-old">0.85</span></div>
+        <input id="s-old" type="range" min="0.0" max="1.6" step="0.02" value="0.85" />
+      </div>
+      <div class="cl-row">
+        <div class="cl-row-head"><span>UPLIFTED PLATEAUS (COLORADO)</span><span id="v-plat">0.95</span></div>
+        <input id="s-plat" type="range" min="0.0" max="1.6" step="0.02" value="0.95" />
+      </div>
+      <div class="cl-row">
+        <div class="cl-row-head"><span>DIVERGENT RIFTS</span><span id="v-rift">0.80</span></div>
+        <input id="s-rift" type="range" min="0.0" max="1.6" step="0.02" value="0.80" />
+      </div>
+      <div class="cl-row">
+        <div class="cl-row-head"><span>SEA LEVEL (KM)</span><span id="v-sea">0.0 km</span></div>
+        <input id="s-sea" type="range" min="-2.5" max="2.5" step="0.1" value="0.0" />
+      </div>
+
+      <div class="cl-sec">
+        <span class="cl-lbl">LAYER 2 — VOLCANISM &amp; IMPACT BASINS</span>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>SHIELD VOLCANOES</span><span id="v-shield">0.85</span></div>
+          <input id="s-shield" type="range" min="0.0" max="1.6" step="0.02" value="0.85" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>COLLAPSED CALDERAS</span><span id="v-cald">0.85</span></div>
+          <input id="s-cald" type="range" min="0.0" max="1.6" step="0.02" value="0.85" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>IMPACT BASINS</span><span id="v-imp">0.90</span></div>
+          <input id="s-imp" type="range" min="0.0" max="1.6" step="0.02" value="0.90" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>IMPACT SCALE (CATACLYSM)</span><span id="v-impscale">1.00</span></div>
+          <input id="s-impscale" type="range" min="0.45" max="1.8" step="0.05" value="1.00" />
+        </div>
+      </div>
+
+      <div class="cl-sec">
+        <span class="cl-lbl">LAYER 3 — WIND, RAIN-SHADOW &amp; LATITUDE</span>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>PREVAILING WIND AZIMUTH</span><span id="v-wind">0° (W→E)</span></div>
+          <input id="s-wind" type="range" min="-180" max="180" step="5" value="0" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>RAIN-SHADOW STRENGTH</span><span id="v-shadow">0.85</span></div>
+          <input id="s-shadow" type="range" min="0.0" max="1.6" step="0.05" value="0.85" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>GLOBAL MOISTURE</span><span id="v-moist">0.62</span></div>
+          <input id="s-moist" type="range" min="0.15" max="1.20" step="0.02" value="0.62" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>POLAR / LATITUDE CHILL</span><span id="v-chill">0.55</span></div>
+          <input id="s-chill" type="range" min="0.0" max="1.0" step="0.02" value="0.55" />
+        </div>
+      </div>
+
+      <div class="cl-sec">
+        <span class="cl-lbl">LAYER 4 — FEATURE AGE &amp; HYDROLOGY</span>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>PLANET AGE / WEATHERING</span><span id="v-age">0.45</span></div>
+          <input id="s-age" type="range" min="0.0" max="1.0" step="0.02" value="0.45" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>RIVER CANYON INCISION</span><span id="v-river">0.75</span></div>
+          <input id="s-river" type="range" min="0.0" max="1.5" step="0.05" value="0.75" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>LAKES &amp; SALT PLAYAS</span><span id="v-lake">1.00</span></div>
+          <input id="s-lake" type="range" min="0.0" max="1.5" step="0.05" value="1.00" />
+        </div>
+      </div>
+
+      <div class="cl-sec">
+        <span class="cl-lbl">LAYER 5 — COASTAL &amp; TIDAL GEOMORPHOLOGY</span>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>TIDAL SHELF &amp; WAVE EROSION</span><span id="v-coast">0.90</span></div>
+          <input id="s-coast" type="range" min="0.0" max="1.5" step="0.05" value="0.90" />
+        </div>
+      </div>
+
+      <div class="cl-sec">
+        <span class="cl-lbl">LAYER 6 — INFINITE-LOD EROSION &amp; STRATA</span>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>wXcfWn EROSION STRENGTH</span><span id="v-erode">0.85</span></div>
+          <input id="s-erode" type="range" min="0.0" max="1.6" step="0.05" value="0.85" />
+        </div>
+        <div class="cl-row">
+          <div class="cl-row-head"><span>CANYON / PLATEAU STRATA</span><span id="v-strata">0.85</span></div>
+          <input id="s-strata" type="range" min="0.0" max="1.5" step="0.05" value="0.85" />
+        </div>
+      </div>
+
+      <div class="cl-sec">
+        <span class="cl-lbl">INSPECTION VIEW</span>
+        <div class="cl-grid" id="cl-view-mode" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:6px">
+          <button class="cl-btn" data-vmode="clay">CLAY</button>
+          <button class="cl-btn" data-vmode="provinces">PROVINCE</button>
+          <button class="cl-btn active accent" data-vmode="climate">CLIMATE</button>
+        </div>
+        <div class="cl-grid">
+          <button class="cl-btn accent" id="b-seed">NEW SEED</button>
+          <button class="cl-btn active" id="b-sea">SEA PLANE: ON</button>
+          <button class="cl-btn" id="b-wire" style="grid-column:span 2">CDLOD WIREFRAME</button>
+        </div>
+
+        <div class="cl-key">
+          <div><span class="cl-dot" style="background:#102944"></span>Ocean Basin</div>
+          <div><span class="cl-dot" style="background:#266d85"></span>Passive Shelf</div>
+          <div><span class="cl-dot" style="background:#8aa883"></span>Craton Plains</div>
+          <div><span class="cl-dot" style="background:#d49452"></span>Uplifted Plateau</div>
+          <div><span class="cl-dot" style="background:#e0523c"></span>Young Orogen</div>
+          <div><span class="cl-dot" style="background:#9a76c7"></span>Ancient Folds</div>
+          <div><span class="cl-dot" style="background:#46d4f0"></span>Divergent Rift</div>
+          <div><span class="cl-dot" style="background:#ff9f2e"></span>Volcano / Caldera</div>
+          <div><span class="cl-dot" style="background:#f056a8"></span>Impact Basin</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="cl-foot">
+      <b>DRAG</b> Orbit · <b>RIGHT/SHIFT+DRAG</b> Pan · <b>SCROLL</b> Zoom ·
+      <span id="cl-scale-readout" style="color:#72d6f5">5,000 × 5,000 KM · CDLOD QUADTREE · 1 DRAW CALL</span>
+    </div>
+
+    <script type="module" src="/src/render/continentLab.ts"></script>
+  </body>
+</html>

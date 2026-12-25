@@ -173,7 +173,7 @@ const NPIXEL_VERT = /* glsl */ `
 `;
 
 const NPIXEL_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   #include <common>
   #include <logdepthbuf_pars_fragment>

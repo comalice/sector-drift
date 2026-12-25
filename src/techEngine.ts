@@ -118,10 +118,15 @@ export class SpeciesTechState {
       for (const n of this.tree.nodes) {
         if (n.tranche !== t || !this.researched.has(n.id)) continue;
         for (const ef of n.effects) {
-          if (ef.type === 'stat_mult' && ef.stat === stat) {
-            const delta = ef.value >= 1.0 ? ef.value - 1.0 : ef.value;
-            pointsInTranche += Math.max(0.05, delta) * 4.0;
-          }
+          if (ef.type !== 'stat_mult' || ef.stat !== stat) continue;
+          if (!Number.isFinite(ef.value)) continue;
+          // `stat_mult.value` is normally a 1-based multiplier (1.05 => +5%),
+          // but some species trees (e.g. mycelium-brood) encode small bonuses
+          // as a bare fraction (0.08 => +8%). Only a sizeable sub-1 value is a
+          // true "×<1" reduction (0.9 => -10%); those must not be misread as a
+          // +90% bonus, so they are treated as a non-positive delta and dropped.
+          const delta = ef.value >= 0.5 ? ef.value - 1.0 : ef.value;
+          if (delta > 0) pointsInTranche += Math.max(0.05, delta) * 4.0;
         }
       }
       const trancheVal = base + k * Math.log(1 + pointsInTranche);

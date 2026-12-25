@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sector Drift — Planetary Basics Lab (Nested Shells & Tectonic Fractures)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #020408;
+        color: #d6e8f4;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      #pl-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+      .pl-panel {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        width: 312px;
+        max-height: calc(100vh - 28px);
+        overflow-y: auto;
+        background: rgba(7, 12, 18, 0.86);
+        border: 1px solid rgba(114, 214, 245, 0.24);
+        backdrop-filter: blur(8px);
+        padding: 12px 13px;
+        font-size: 11px;
+        z-index: 10;
+      }
+      .pl-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #72d6f5;
+        margin-bottom: 4px;
+      }
+      .pl-sub {
+        font-size: 9.5px;
+        color: #82a0b4;
+        margin-bottom: 10px;
+        line-height: 1.45;
+      }
+      .pl-section {
+        border-top: 1px solid rgba(114, 214, 245, 0.16);
+        padding-top: 9px;
+        margin-top: 9px;
+      }
+      .pl-sec-lbl {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: #f0a848;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .pl-presets {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      .pl-btn {
+        background: rgba(16, 28, 42, 0.85);
+        border: 1px solid rgba(114, 214, 245, 0.26);
+        color: #cfe4f2;
+        font-family: inherit;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        padding: 5px 6px;
+        cursor: pointer;
+        text-align: center;
+      }
+      .pl-btn:hover { border-color: #72d6f5; color: #fff; }
+      .pl-btn.active {
+        background: rgba(114, 214, 245, 0.2);
+        border-color: #72d6f5;
+        color: #fff;
+      }
+      .pl-btn.accent {
+        border-color: rgba(240, 168, 72, 0.55);
+        color: #ffd79e;
+      }
+      .pl-row {
+        margin-bottom: 7px;
+      }
+      .pl-row-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+      .pl-row-head span:last-child { color: #72d6f5; }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #72d6f5;
+        cursor: pointer;
+      }
+      .pl-seg {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+      .pl-legend {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        background: rgba(7, 12, 18, 0.82);
+        border: 1px solid rgba(114, 214, 245, 0.2);
+        padding: 8px 11px;
+        font-size: 10px;
+        color: #9ab7c9;
+        line-height: 1.5;
+      }
+      .pl-legend b { color: #d8eefc; }
+    </style>
+  </head>
+  <body>
+    <canvas id="pl-canvas"></canvas>
+
+    <aside class="pl-panel">
+      <div class="pl-title">PLANET LAB // PHASE 1</div>
+      <div class="pl-sub">
+        Nested solid &amp; liquid shells + spherical tectonic crust fractures (continents, rift trenches, mountain seams).
+      </div>
+
+      <span class="pl-sec-lbl">SHELL PRESETS</span>
+      <div class="pl-presets" id="pl-presets">
+        <button class="pl-btn active" data-preset="terrestrial">TERRESTRIAL</button>
+        <button class="pl-btn" data-preset="rifting">MAGMA RIFT</button>
+        <button class="pl-btn" data-preset="europa">ICE SHELL</button>
+        <button class="pl-btn" data-preset="pangea">SUPER-CONTINENT</button>
+        <button class="pl-btn" data-preset="dry">DRY CRUST</button>
+        <button class="pl-btn" data-preset="titan">METHANE SEAS</button>
+      </div>
+
+      <div class="pl-section">
+        <span class="pl-sec-lbl">LITHOSPHERIC CRUST (SOLID SHELL)</span>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>TECTONIC PLATES</span><span id="val-plates">12</span></div>
+          <input id="sl-plates" type="range" min="4" max="24" step="1" value="12" />
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>CONTINENT FRACTION</span><span id="val-cont">0.46</span></div>
+          <input id="sl-cont" type="range" min="0.12" max="0.88" step="0.01" value="0.46" />
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>CRUST BREAK / RIFTING</span><span id="val-rift">0.42</span></div>
+          <input id="sl-rift" type="range" min="0.0" max="1.0" step="0.01" value="0.42" />
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>BOUNDARY OROGENY</span><span id="val-ridge">0.58</span></div>
+          <input id="sl-ridge" type="range" min="0.0" max="1.0" step="0.01" value="0.58" />
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>CRUST NOISE / RELIEF</span><span id="val-relief">0.55</span></div>
+          <input id="sl-relief" type="range" min="0.0" max="1.0" step="0.01" value="0.55" />
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>DENDRITIC EROSION</span><span id="val-erosion">0.78</span></div>
+          <input id="sl-erosion" type="range" min="0.0" max="1.0" step="0.01" value="0.78" />
+        </div>
+      </div>
+
+      <div class="pl-section">
+        <span class="pl-sec-lbl">LIQUID SHELL &amp; MANTLE</span>
+        <div class="pl-seg" id="pl-liquid-type" style="margin-bottom:8px">
+          <button class="pl-btn active" data-liq="0">WATER</button>
+          <button class="pl-btn" data-liq="1">MAGMA</button>
+          <button class="pl-btn" data-liq="2">METHANE</button>
+          <button class="pl-btn" data-liq="3">DRY</button>
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>LIQUID SHELL LEVEL</span><span id="val-sea">0.04</span></div>
+          <input id="sl-sea" type="range" min="-0.45" max="0.45" step="0.01" value="0.04" />
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>MANTLE HEAT (RIFT GLOW)</span><span id="val-heat">0.22</span></div>
+          <input id="sl-heat" type="range" min="0.0" max="1.0" step="0.01" value="0.22" />
+        </div>
+      </div>
+
+      <div class="pl-section">
+        <span class="pl-sec-lbl">INSPECTION &amp; VIEW</span>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>SHELL CUTAWAY SLICE</span><span id="val-cut">0°</span></div>
+          <input id="sl-cut" type="range" min="0" max="115" step="1" value="0" />
+        </div>
+        <div class="pl-row">
+          <div class="pl-row-head"><span>SUN AZIMUTH</span><span id="val-sun">34°</span></div>
+          <input id="sl-sun" type="range" min="-180" max="180" step="1" value="34" />
+        </div>
+        <div style="display:flex;gap:5px;margin-top:8px">
+          <button class="pl-btn accent" id="btn-seed" style="flex:1">SEED</button>
+          <button class="pl-btn" id="btn-plates" style="flex:1">SEAMS</button>
+          <button class="pl-btn" id="btn-wire" style="flex:1">LOD WIRE</button>
+          <button class="pl-btn" id="btn-spin">SPIN</button>
+        </div>
+        <div style="display:flex;gap:5px;margin-top:5px">
+          <button class="pl-btn accent" id="btn-leo" style="flex:1">SWOOP TO LOW ORBIT</button>
+          <button class="pl-btn" id="btn-high" style="flex:1">HIGH ORBIT</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pl-legend" id="pl-telemetry">
+      <b>DRAG</b> Orbit · <b>SCROLL</b> Zoom (down to LEO) · <span id="pl-lod-stat" style="color:#72d6f5">ALT 12,700 km · 24 PATCHES (D2)</span>
+    </div>
+
+    <script type="module" src="/src/render/planetLab.ts"></script>
+  </body>
+</html>

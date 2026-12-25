@@ -1,4 +1,8 @@
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { TacticalCamera } from './camera.ts';
 import { FleetEconomy, TECH_TREE, TechId } from './economy.ts';
 import {
@@ -31,14 +35,6 @@ import {
   generateSector,
 } from './rng.ts';
 import { SensorSystem } from './sensors.ts';
-import {
-  createAtmosphereShellMaterial,
-  createCoronaTexture,
-  createGasGiantMaterial,
-  createPlanetaryRingMaterial,
-  createRockyPlanetMaterial,
-  createStarPhotosphereMaterial,
-} from './shaders.ts';
 import {
   SPECIES_TREES,
 } from './techEngine.ts';
@@ -97,10 +93,50 @@ import {
 } from './ships.ts';
 import {
   createGlowTexture,
-  createNebulaSkyboxTexture,
   createPlanetTexture,
-  createRingTexture,
 } from './textures.ts';
+
+function showWebglFallback(): void {
+  const el = document.createElement('div');
+  el.id = 'sd-webgl-fallback';
+  el.style.cssText =
+    'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#070b12;color:#dce6f2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:24px;';
+  el.innerHTML = `
+    <div style="max-width:480px;border:1px solid rgba(240,168,72,0.45);background:rgba(12,18,28,0.96);padding:24px 28px;box-shadow:0 16px 48px rgba(0,0,0,0.65);">
+      <div style="color:#f0a848;font-size:13px;font-weight:700;letter-spacing:0.12em;margin-bottom:10px;">SECTOR DRIFT // WEBGL2 REQUIRED</div>
+      <p style="font-size:12px;line-height:1.6;margin:0 0 14px 0;color:#b8c7d9;">
+        Sector Drift requires a WebGL2-capable browser and GPU context to render 3D star systems and tactical fleets.
+      </p>
+      <p style="font-size:11px;line-height:1.5;margin:0 0 18px 0;color:#7e93ab;">
+        Enable hardware acceleration in your browser settings or switch to a WebGL2-supported browser, then reload.
+      </p>
+      <button id="sd-webgl-retry" style="background:#f0a848;color:#070b12;border:none;padding:8px 16px;font:700 11px/1 ui-monospace,monospace;letter-spacing:0.08em;cursor:pointer;">RELOAD</button>
+    </div>
+  `;
+  document.body.appendChild(el);
+  el.querySelector('#sd-webgl-retry')?.addEventListener('click', () => window.location.reload());
+}
+
+function showWebglContextLostBanner(): void {
+  if (document.getElementById('sd-webgl-lost')) return;
+  const el = document.createElement('div');
+  el.id = 'sd-webgl-lost';
+  el.style.cssText =
+    'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(7,11,18,0.88);color:#dce6f2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:24px;';
+  el.innerHTML = `
+    <div style="max-width:440px;border:1px solid rgba(240,96,80,0.6);background:rgba(16,12,18,0.96);padding:20px 24px;text-align:center;">
+      <div style="color:#f06050;font-size:13px;font-weight:700;letter-spacing:0.12em;margin-bottom:8px;">GPU CONTEXT LOST</div>
+      <p style="font-size:11.5px;line-height:1.55;margin:0 0 16px 0;color:#c8d4e3;">
+        The WebGL2 graphics context was interrupted by the browser or GPU driver. Your nomadic fleet state is saved locally.
+      </p>
+      <button id="sd-webgl-reload" style="background:#56e6ff;color:#070b12;border:none;padding:8px 16px;font:700 11px/1 ui-monospace,monospace;letter-spacing:0.08em;cursor:pointer;">RELOAD SECTOR</button>
+    </div>
+  `;
+  document.body.appendChild(el);
+  el.querySelector('#sd-webgl-reload')?.addEventListener('click', () => window.location.reload());
+}
+
+function startApp(): void {
 
 // --- DOM Elements ---
 const glCanvas = document.getElementById('gl-canvas') as HTMLCanvasElement;
@@ -138,24 +174,101 @@ const btnSpeciesLaunch = document.getElementById('btn-species-launch') as HTMLBu
 
 let peerCount = 0;
 let scanlinesEnabled = true;
+let bloomEnabled = true;
 const hudAlerts: HudAlert[] = [];
 let alertSeq = 1;
 let hudController!: HudController;
 let galacticMap!: GalacticMapOverlay;
 
 // --- Three.js Renderer & Scene ---
-const renderer = new THREE.WebGLRenderer({
-  canvas: glCanvas,
-  antialias: true,
-  logarithmicDepthBuffer: true,
-  powerPreference: 'high-performance',
+let renderer: THREE.WebGLRenderer;
+try {
+  renderer = new THREE.WebGLRenderer({
+    canvas: glCanvas,
+    antialias: true,
+    logarithmicDepthBuffer: true,
+    powerPreference: 'high-performance',
+  });
+  if (!renderer.capabilities.isWebGL2) {
+    renderer.dispose();
+    throw new Error('WebGL2 context required');
+  }
+} catch (err) {
+  console.error('[Main] WebGL2 initialization failed:', err);
+  showWebglFallback();
+  return;
+}
+
+glCanvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  showWebglContextLostBanner();
 });
+
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 
 const scene = new THREE.Scene();
 const tacticalCam = new TacticalCamera(window.innerWidth / window.innerHeight);
+
+// 1-shot PMREM Space Environment Map generator (0 ms/frame IBL reflections for metallic hulls!)
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+pmremGenerator.compileCubemapShader();
+let bakedEnvRT: THREE.WebGLRenderTarget | null = null;
+
+// Selective HDR Bloom composer (only HDR emissives > 1.05 bloom; toggleable in MENU for potato GPUs)
+const canHalfFloat =
+  renderer.extensions.has('EXT_color_buffer_float') ||
+  renderer.extensions.has('EXT_color_buffer_half_float');
+bloomEnabled = canHalfFloat;
+const bloomRT = new THREE.WebGLRenderTarget(
+  Math.max(1, window.innerWidth),
+  Math.max(1, window.innerHeight),
+  { type: canHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: 0 },
+);
+const composer = new EffectComposer(renderer, bloomRT);
+const renderPass = new RenderPass(scene, tacticalCam.camera);
+const bloomPass = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  0.46, // strength
+  0.34, // radius
+  1.05, // HDR threshold — hulls & planets stay crisp, only plumes/beams/cages bloom!
+);
+const outputPass = new OutputPass();
+composer.addPass(renderPass);
+composer.addPass(bloomPass);
+composer.addPass(outputPass);
+
+// Dual-color holographic wireframe resource cage (snaps around hovered or actively mined asteroids)
+const resourceCageGroup = new THREE.Group();
+resourceCageGroup.visible = false;
+const cageInnerMat = new THREE.LineBasicMaterial({
+  color: new THREE.Color('#56e6ff').multiplyScalar(1.35),
+  transparent: true,
+  opacity: 0.65,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  toneMapped: false,
+});
+const cageOuterMat = new THREE.LineBasicMaterial({
+  color: new THREE.Color('#56e6ff').multiplyScalar(1.2),
+  transparent: true,
+  opacity: 0.38,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  toneMapped: false,
+});
+const cageInnerMesh = new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.22, 1)),
+  cageInnerMat,
+);
+const cageOuterMesh = new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.BoxGeometry(2.35, 2.35, 2.35)),
+  cageOuterMat,
+);
+resourceCageGroup.add(cageInnerMesh, cageOuterMesh);
+scene.add(resourceCageGroup);
 
 // Lighting: Crisp directional sunlight + subtle gritty ambient/hemisphere fill
 const sunLight = new THREE.DirectionalLight('#fff2dc', 2.8);
@@ -201,6 +314,7 @@ const economy = new FleetEconomy();
 let activeCic: CicTab | null = null;
 let refitMode: 'class' | 'bespoke' = 'class';
 let bookmarks: SectorBookmark[] = [];
+const visitedSectors = new Set<string>();
 let persistedShipStates: NomadicSaveData['ships'] = [];
 let hydrated = false;
 const bodyMeshes = new Map<string, THREE.Object3D>();
@@ -275,30 +389,45 @@ function disposeObject3D(obj: THREE.Object3D): void {
     const mat = mesh.material;
     if (Array.isArray(mat)) {
       for (const m of mat) {
+        if (m.userData?.shared === true) continue;
         const std = m as THREE.MeshStandardMaterial;
         if (std.map) std.map.dispose();
         m.dispose();
       }
     } else if (mat) {
-      const std = mat as THREE.MeshStandardMaterial;
-      if (std.map) std.map.dispose();
-      mat.dispose();
+      if (mat.userData?.shared !== true) {
+        const std = mat as THREE.MeshStandardMaterial;
+        if (std.map) std.map.dispose();
+        mat.dispose();
+      }
     }
   });
 }
 
 function clearSectorScene(): void {
-  for (const h of planetHandles.values()) h.dispose();
+  for (const h of planetHandles.values()) {
+    h.dispose();
+    sectorGroup.remove(h.group);
+  }
   planetHandles.clear();
-  for (const h of starHandles.values()) h.dispose();
+  for (const h of starHandles.values()) {
+    h.dispose();
+    sectorGroup.remove(h.group);
+  }
   starHandles.clear();
+  for (const entry of asteroidMeshes.values()) {
+    sectorGroup.remove(entry.mesh);
+    entry.mesh.geometry.dispose();
+    entry.opticalMat.dispose();
+    entry.wireMat.dispose();
+  }
+  asteroidMeshes.clear();
   while (sectorGroup.children.length > 0) {
     const child = sectorGroup.children[0];
     disposeObject3D(child);
     sectorGroup.remove(child);
   }
   bodyMeshes.clear();
-  asteroidMeshes.clear();
   ships = [];
   drones = [];
   beams = [];
@@ -316,6 +445,11 @@ function clearSectorScene(): void {
     bakedSky.dispose();
     bakedSky = null;
     scene.background = null;
+  }
+  if (bakedEnvRT) {
+    bakedEnvRT.dispose();
+    bakedEnvRT = null;
+    scene.environment = null;
   }
 }
 
@@ -364,6 +498,19 @@ function buildAsteroidEntry(ast: AsteroidData): {
     metalness: ast.resourceType === 'metals' || ast.resourceType === 'heavies' ? 0.32 : 0.12,
     flatShading: true,
   });
+  opticalMat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <dithering_fragment>',
+      `
+      vec3 astRimN = normalize(normal);
+      vec3 astRimV = normalize(vViewPosition);
+      float astRim = pow(1.0 - max(dot(astRimN, astRimV), 0.0), 3.2);
+      gl_FragColor.rgb += vec3(0.42, 0.62, 0.78) * astRim * 0.28;
+      #include <dithering_fragment>
+      `,
+    );
+  };
+  opticalMat.customProgramCacheKey = () => 'sd-asteroid-fresnel';
   const wireMat = new THREE.MeshBasicMaterial({
     color: resWireColors[ast.resourceType] ?? '#f0a848',
     wireframe: true,
@@ -574,7 +721,17 @@ function restorePersistedShips(): void {
   }
 }
 
-function loadSector(universeKey: string, sx: number, sy: number, sz: number, flash = false): void {
+function loadSector(
+  universeKey: string,
+  sx: number,
+  sy: number,
+  sz: number,
+  flash = false,
+  skipSnapshot = false,
+): void {
+  if (!skipSnapshot && hydrated && ships.length > 0) {
+    buildSaveSnapshot();
+  }
   if (flash) {
     hyperspaceFlash.classList.add('active');
     window.setTimeout(() => hyperspaceFlash.classList.remove('active'), 140);
@@ -585,6 +742,7 @@ function loadSector(universeKey: string, sx: number, sy: number, sz: number, fla
   sensorSystem.reset();
   activeSubgroup = 'all';
   currentSector = generateSector(universeKey, sx, sy, sz);
+  visitedSectors.add(`${currentSector.universeKey}::${sx},${sy},${sz}`);
   prevSectorCoords = [sx, sy, sz];
 
   // Sync URL hash & inputs
@@ -626,6 +784,13 @@ function loadSector(universeKey: string, sx: number, sy: number, sz: number, fla
     1024,
   );
   scene.background = bakedSky.cubeTexture;
+  if (canHalfFloat) {
+    bakedEnvRT = pmremGenerator.fromCubemap(bakedSky.cubeTexture);
+    scene.environment = bakedEnvRT.texture;
+    scene.environmentIntensity = 0.85;
+  } else {
+    scene.environment = null;
+  }
 
   crispStars = createCrispStarfield(currentSector.seedHash, 3800, renderer.getPixelRatio());
   crispStars.setBrightness(skyArch === 'starfield' ? 2.1 : 1.85);
@@ -715,6 +880,7 @@ function buildSaveSnapshot(): NomadicSaveData {
       duration: job.duration,
     })),
     bookmarks: [...bookmarks],
+    visitedSectors: Array.from(visitedSectors),
   };
 }
 
@@ -916,6 +1082,7 @@ function buildHudSnapshot(): HudSnapshot {
     emconActivePing: sensorSystem.pings.length > 0,
     barsMode,
     scanlinesEnabled,
+    bloomEnabled,
     resources: {
       vol: Math.floor(economy.cosmic.volatiles),
       sil: Math.floor(economy.cosmic.silicates),
@@ -1041,6 +1208,7 @@ function getSelectionCentroid(selected: ShipEntity[]): Vec3d {
 
 function updateSelectionPanel(): void {
   syncHud();
+  if (activeCic === 'refit') renderLabModal();
 }
 
 function getNearestAoiBody(refPos: Vec3d): CelestialBodyData | null {
@@ -1287,6 +1455,8 @@ function renderHangarBuildQueue(): void {
   });
 }
 
+let starterToastShown = false;
+
 function showFirstLaunchSpeciesModal(): void {
   let pickedId = economy.speciesTech.speciesId;
   const renderChoices = () => {
@@ -1325,10 +1495,18 @@ function showFirstLaunchSpeciesModal(): void {
     ) {
       return;
     }
+    const wasFirstBoot = !hydrated;
     economy.speciesTech.setSpecies(pickedId);
     speciesModal.classList.add('hidden');
+    hydrated = true;
     persistNow();
     showToast(`FLEET DOCTRINE LOCKED: ${economy.speciesTech.tree.speciesName.toUpperCase()}`);
+    if (wasFirstBoot && !starterToastShown) {
+      starterToastShown = true;
+      window.setTimeout(() => {
+        showToast('R-CLICK: MOVE/MINE · SPC: SENSORS · F2: BUILD · F3: R&D · ?: KEYS');
+      }, 2500);
+    }
     renderLabModal();
   };
 }
@@ -1341,12 +1519,12 @@ function renderLabModal(): void {
 
   btnDeployShipyard.textContent = economy.shipyardDeployed
     ? 'DRYDOCK: DEPLOYED'
-    : 'DEPLOY DRYDOCK (200F/100S)';
+    : 'DEPLOY DRYDOCK (200 MET / 100 SIL)';
   btnDeployShipyard.classList.toggle('accent', economy.shipyardDeployed);
 
   btnUpgradeMoorage.textContent = economy.advancedMoorage
     ? 'ADV. MOORAGE: ONLINE'
-    : 'ADV. MOORAGE (350F/200S/120X)';
+    : 'ADV. MOORAGE (350 MET / 200 SIL / 120 EXO)';
   btnUpgradeMoorage.classList.toggle('accent', economy.advancedMoorage);
 
   btnRefitClass.classList.toggle('accent', refitMode === 'class');
@@ -1391,7 +1569,7 @@ function renderLabModal(): void {
             const testLoadout = { ...lead.loadout, [sl.key]: m.id };
             const testStats = computeLoadoutStats(lead.shipClass, testLoadout);
             const overPower = !testStats.powerValid;
-            const costStr = `${m.cost.ferrite}F/${m.cost.silicate}S/${m.cost.xenon}X`;
+            const costStr = `${m.cost.ferrite} MET / ${m.cost.silicate} SIL / ${m.cost.xenon} EXO`;
             const badge = equipped
               ? 'EQUIPPED'
               : needsCapitalMoorage
@@ -1770,8 +1948,16 @@ glCanvas.addEventListener(
 );
 
 window.addEventListener('keydown', (e) => {
-  if (document.activeElement?.tagName === 'INPUT') return;
+  const activeTag = document.activeElement?.tagName;
+  if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
+  if (!speciesModal.classList.contains('hidden')) return;
   if (e.key === 'Shift') shiftDown = true;
+
+  if (e.code === 'Escape' && galacticMap.isOpen()) {
+    e.preventDefault();
+    galacticMap.hide();
+    return;
+  }
 
   const overlayOpen = hudController.isOverlayOpen() || galacticMap.isOpen();
 
@@ -1831,6 +2017,13 @@ window.addEventListener('keyup', (e) => {
   tacticalCam.onKeyUp(e.code);
 });
 
+window.addEventListener('blur', () => {
+  tacticalCam.clearKeys();
+  shiftDown = false;
+  isOrbitDragging = false;
+  boxSelect.active = false;
+});
+
 // Mount 3rd Focus Tier: Interactive 3D Galactic Star Neighborhood Map
 galacticMap = new GalacticMapOverlay(document.body, {
   onJumpToStar: (sx, sy, sz) => {
@@ -1846,7 +2039,14 @@ hudController = new HudController(
     onFocusTier: (tier) => {
       if (tier === 'galaxy') {
         if (galacticMap.isOpen()) galacticMap.hide();
-        else galacticMap.show(currentSector.universeKey, currentSector.sx, currentSector.sy, currentSector.sz);
+        else
+          galacticMap.show(
+            currentSector.universeKey,
+            currentSector.sx,
+            currentSector.sy,
+            currentSector.sz,
+            visitedSectors,
+          );
         syncHud();
         return;
       }
@@ -1875,6 +2075,7 @@ hudController = new HudController(
     onSelectSubgroup: (sg) => {
       activeSubgroup = sg as ShipClass | 'all';
       syncHud();
+      if (activeCic === 'refit') renderLabModal();
     },
     onRecallControlGroup: (slot, focus) => {
       const ids = controlGroups.get(slot);
@@ -1884,6 +2085,7 @@ hudController = new HudController(
       activeSubgroup = 'all';
       if (focus) focusSelected();
       syncHud();
+      if (activeCic === 'refit') renderLabModal();
     },
     onSelectFleetItem: (shipId, selectAll) => {
       const ship = ships.find((s) => s.id === shipId);
@@ -1902,6 +2104,7 @@ hudController = new HudController(
         ships.forEach((s) => (s.selected = s.id === ship.id));
         tacticalCam.focusOn(ship.position, Math.max(450, ship.stats.radius * 7), () => ship.position);
         syncHud();
+        if (activeCic === 'refit') renderLabModal();
       }
     },
     onFocusContact: (contactId) => {
@@ -1995,8 +2198,12 @@ hudController = new HudController(
           return;
         }
         applyLoadedSave(parsed);
-        loadSector(parsed.universeKey, parsed.sector[0], parsed.sector[1], parsed.sector[2], true);
+        loadSector(parsed.universeKey, parsed.sector[0], parsed.sector[1], parsed.sector[2], true, true);
         showToast('NOMADIC FLEET SAVE IMPORTED');
+      } else if (action === 'toggle-bloom') {
+        bloomEnabled = !bloomEnabled;
+        showToast(`SELECTIVE HDR BLOOM: ${bloomEnabled ? 'ON' : 'OFF'}`);
+        syncHud();
       } else if (action === 'spawn-drones') {
         const anchor = ships[0]?.position ?? tacticalCam.focus;
         const spawned = spawnRogueDrones(anchor, sectorGroup, 5);
@@ -2023,6 +2230,12 @@ hudController = new HudController(
   { nav: paneNav, refit: paneRefit },
 );
 
+hudController.onEscapeCancel = () => {
+  if (!moveDisk.active) return false;
+  cancelMoveDisk();
+  return true;
+};
+
 btnRefitClass.addEventListener('click', () => {
   refitMode = 'class';
   renderLabModal();
@@ -2035,7 +2248,7 @@ btnRefitBespoke.addEventListener('click', () => {
 btnDeployShipyard.addEventListener('click', () => {
   if (economy.shipyardDeployed) return;
   if (!economy.spend({ ferrite: 200, silicate: 100, xenon: 0 })) {
-    showToast('NEED 200 FERRITE / 100 SILICATE TO DEPLOY DRYDOCK');
+    showToast('NEED 200 MET / 100 SIL TO DEPLOY DRYDOCK');
     return;
   }
   economy.shipyardDeployed = true;
@@ -2046,7 +2259,7 @@ btnDeployShipyard.addEventListener('click', () => {
 btnUpgradeMoorage.addEventListener('click', () => {
   if (economy.advancedMoorage) return;
   if (!economy.spend({ ferrite: 350, silicate: 200, xenon: 120 })) {
-    showToast('NEED 350F / 200S / 120X FOR ADVANCED MOORAGE');
+    showToast('NEED 350 MET / 200 SIL / 120 EXO FOR ADVANCED MOORAGE');
     return;
   }
   economy.shipyardDeployed = true;
@@ -2087,6 +2300,7 @@ btnJump.addEventListener('click', () => {
   const sx = parseInt(inputSx.value, 10) || 0;
   const sy = parseInt(inputSy.value, 10) || 0;
   const sz = parseInt(inputSz.value, 10) || 0;
+  openCic(null);
   loadSector(key, sx, sy, sz, true);
 });
 
@@ -2118,6 +2332,7 @@ function handleResize(): void {
   const w = window.innerWidth;
   const h = window.innerHeight;
   renderer.setSize(w, h, false);
+  composer.setSize(w, h);
   hudCanvas.width = w;
   hudCanvas.height = h;
   tacticalCam.setAspect(w / h);
@@ -2151,6 +2366,9 @@ function applyLoadedSave(saved: NomadicSaveData): void {
   }));
   persistedShipStates = saved.ships ?? [];
   bookmarks = saved.bookmarks ?? [];
+  visitedSectors.clear();
+  for (const k of saved.visitedSectors ?? []) visitedSectors.add(k);
+  for (const b of bookmarks) visitedSectors.add(`${b.universeKey}::${b.sx},${b.sy},${b.sz}`);
   renderBeaconsList();
 }
 
@@ -2174,14 +2392,16 @@ void loadNomadicState()
         ships.forEach((s) => recomputeShipStats(s, economy));
         rebuildRosterLists();
       }
+      hydrated = true;
+      persistNow();
+      showToast('NOMADIC FLEET STATE RESTORED FROM LOCAL STORAGE');
     } else if (!isDemoLaunch) {
+      // Defer hydrated=true & persistNow() until the player confirms their species doctrine.
       showFirstLaunchSpeciesModal();
+    } else {
+      hydrated = true;
+      persistNow();
     }
-    // Only now is it safe to persist: any existing save has been applied, so starter defaults
-    // can never overwrite a real save with the boot-race write.
-    hydrated = true;
-    persistNow();
-    if (saved) showToast('NOMADIC FLEET STATE RESTORED FROM LOCAL STORAGE');
   })
   .catch((err) => {
     console.warn('[Main] Nomadic state restore failed:', err);
@@ -2287,7 +2507,7 @@ function animate(now: number): void {
       if (activeCic === 'refit') renderHangarBuildQueue();
     }
   }
-  if (activeCic === 'refit' && economy.buildQueue.length > 0 && Math.floor(now / 500) !== Math.floor((now - dt * 1000) / 500)) {
+  if (activeCic === 'refit' && Math.floor(now / 500) !== Math.floor((now - dt * 1000) / 500)) {
     renderHangarBuildQueue();
   }
   sensorSystem.update(ships, currentSector.asteroids, dt);
@@ -2364,7 +2584,7 @@ function animate(now: number): void {
         obj.position.y + away.y / len,
         obj.position.z + away.z / len,
       );
-    } else if (body.kind !== 'star') {
+    } else if (body.kind !== 'star' && !planetH) {
       obj.rotation.y += body.spinSpeed * dt;
     }
   }
@@ -2399,8 +2619,39 @@ function animate(now: number): void {
     );
   }
 
-  // 5. Render Three.js 3D scene
-  renderer.render(scene, tacticalCam.camera);
+  // Update dual-color holographic wireframe resource cage around hovered (or actively mined) asteroid
+  const harvestOrder = ships.find((s) => s.selected && s.order.type === 'harvest')?.order;
+  const cageTargetId =
+    hoveredAsteroidId ??
+    (harvestOrder && harvestOrder.type === 'harvest' ? harvestOrder.asteroidId : null);
+  const cageAst = cageTargetId
+    ? currentSector.asteroids.find((a) => a.id === cageTargetId && a.oreRemaining > 0) ?? null
+    : null;
+  if (cageAst && !tacticalCam.sensorsMode) {
+    resourceCageGroup.visible = true;
+    worldToRender(cageAst.position, origin, resourceCageGroup.position);
+    const pulse = 1.0 + Math.sin(now * 0.004) * 0.025;
+    resourceCageGroup.scale.setScalar(cageAst.radius * pulse);
+    cageInnerMesh.rotation.y = now * 0.00035;
+    cageOuterMesh.rotation.y = -now * 0.00018;
+    const isHighGrade =
+      cageAst.richness === 'rich' ||
+      cageAst.richness === 'pure' ||
+      cageAst.scaleClass === 'moonlet' ||
+      cageAst.scaleClass === 'planetoid';
+    const cageHex = isHighGrade ? '#56e6ff' : '#ffb042';
+    cageInnerMat.color.set(cageHex).multiplyScalar(1.38);
+    cageOuterMat.color.set(cageHex).multiplyScalar(1.18);
+  } else {
+    resourceCageGroup.visible = false;
+  }
+
+  // 5. Render Three.js 3D scene (Selective HDR Bloom when enabled, direct zero-overhead render when OFF)
+  if (bloomEnabled) {
+    composer.render();
+  } else {
+    renderer.render(scene, tacticalCam.camera);
+  }
 
   // 6. Render crisp 2D tactical HUD overlay
   renderTacticalHud(
@@ -2483,3 +2734,6 @@ if (new URLSearchParams(window.location.search).get('demo') === '1') {
   };
   window.setTimeout(runDemoTick, 500);
 }
+}
+
+startApp();

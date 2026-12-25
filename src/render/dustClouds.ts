@@ -145,7 +145,7 @@ const WISP_VERT = /* glsl */ `
 `;
 
 const WISP_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   #include <common>
   #include <logdepthbuf_pars_fragment>
@@ -211,7 +211,7 @@ const MOTE_VERT = /* glsl */ `
 `;
 
 const MOTE_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   #include <common>
   #include <logdepthbuf_pars_fragment>

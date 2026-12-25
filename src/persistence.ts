@@ -40,6 +40,7 @@ export interface NomadicSaveData {
   ships: SavedShipState[];
   buildQueue?: BuildJob[];
   bookmarks: SectorBookmark[];
+  visitedSectors?: string[];
 }
 
 const DB_NAME = 'sector-drift-db';
@@ -112,6 +113,46 @@ export function encodeSaveString(data: NomadicSaveData): string {
   return btoa(unescape(encodeURIComponent(json)));
 }
 
+const TECH_IDS: readonly TechId[] = [
+  'propulsion',
+  'astrometrics',
+  'jumpPhysics',
+  'metallurgy',
+  'ordnance',
+];
+
+/** Coerce an untrusted save value to a finite non-negative number (else fallback). */
+function finiteNonNegative(value: unknown, fallback = 0): number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : fallback;
+}
+
+function normalizeTechLevels(raw: unknown): Record<TechId, number> {
+  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const out = {} as Record<TechId, number>;
+  for (const id of TECH_IDS) out[id] = finiteNonNegative(src[id]);
+  return out;
+}
+
+function normalizeResourcePool(raw: unknown): ResourcePool {
+  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  return {
+    ferrite: finiteNonNegative(src.ferrite),
+    silicate: finiteNonNegative(src.silicate),
+    xenon: finiteNonNegative(src.xenon),
+  };
+}
+
+function normalizeCosmicCost(raw: unknown): CosmicCost {
+  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  return {
+    volatiles: finiteNonNegative(src.volatiles),
+    silicates: finiteNonNegative(src.silicates),
+    metals: finiteNonNegative(src.metals),
+    heavies: finiteNonNegative(src.heavies),
+    exotics: finiteNonNegative(src.exotics),
+  };
+}
+
 export function decodeSaveString(raw: string): NomadicSaveData | null {
   try {
     const trimmed = raw.trim();
@@ -128,6 +169,10 @@ export function decodeSaveString(raw: string): NomadicSaveData | null {
     ) {
       return null;
     }
+    // Never let a malformed import propagate NaN/undefined into sim state.
+    parsed.techLevels = normalizeTechLevels(parsed.techLevels);
+    parsed.resources = normalizeResourcePool(parsed.resources);
+    if (parsed.cosmic) parsed.cosmic = normalizeCosmicCost(parsed.cosmic);
     return parsed;
   } catch {
     return null;

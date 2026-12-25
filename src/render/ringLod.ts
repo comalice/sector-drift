@@ -57,7 +57,7 @@ const CHIP_VERT = /* glsl */ `
 `;
 
 const CHIP_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
   #include <common>
   #include <logdepthbuf_pars_fragment>
 
@@ -98,7 +98,7 @@ const HAZE_VERT = /* glsl */ `
 `;
 
 const HAZE_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
   #include <common>
   #include <logdepthbuf_pars_fragment>
 

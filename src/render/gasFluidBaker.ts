@@ -356,7 +356,13 @@ export function bakeGasGiantFluid(
   dyeW = 2048,
   dyeH = 1024,
 ): BakedGasFluid {
-  const floatType = renderer.capabilities.isWebGL2 ? THREE.HalfFloatType : THREE.UnsignedByteType;
+  // Half-float render targets require EXT_color_buffer_float or EXT_color_buffer_half_float.
+  // On WebGL2 GPUs without either (SwiftShader, older Apple Silicon GL paths) fall back to
+  // UnsignedByteType so the FBO is never FRAMEBUFFER_INCOMPLETE (which bakes black gas giants).
+  const canRenderFloatFBO =
+    renderer.extensions.has('EXT_color_buffer_float') ||
+    renderer.extensions.has('EXT_color_buffer_half_float');
+  const floatType = canRenderFloatFBO ? THREE.HalfFloatType : THREE.UnsignedByteType;
 
   let velA = createRT(simW, simH, floatType);
   let velB = createRT(simW, simH, floatType);

@@ -109,6 +109,7 @@ export interface HudSnapshot {
   emconActivePing: boolean;
   barsMode: StatusBarsMode;
   scanlinesEnabled: boolean;
+  bloomEnabled?: boolean;
 
   resources: HudResources;
   activeBuild: HudTimerPill | null;
@@ -160,6 +161,7 @@ export interface HudActions {
       | 'export-save'
       | 'import-save'
       | 'reset-save'
+      | 'toggle-bloom'
       | 'spawn-drones'
       | 'open-help',
   ) => void;

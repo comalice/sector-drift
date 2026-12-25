@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sector Drift — Buffer-Free Pixel-Indifferent wXcfWn (Infinite LOD)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #020408;
+        color: #d6e8f4;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      #ie-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+      .ie-panel {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        width: 296px;
+        max-height: calc(100vh - 28px);
+        overflow-y: auto;
+        background: rgba(7, 12, 18, 0.86);
+        border: 1px solid rgba(114, 214, 245, 0.24);
+        backdrop-filter: blur(8px);
+        padding: 12px 13px;
+        font-size: 11px;
+        z-index: 10;
+      }
+      .ie-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #72d6f5;
+        margin-bottom: 4px;
+      }
+      .ie-sub {
+        font-size: 9.5px;
+        color: #82a0b4;
+        margin-bottom: 10px;
+        line-height: 1.45;
+      }
+      .ie-sec {
+        border-top: 1px solid rgba(114, 214, 245, 0.16);
+        padding-top: 9px;
+        margin-top: 9px;
+      }
+      .ie-lbl {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: #f0a848;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .ie-row { margin-bottom: 7px; }
+      .ie-row-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+      .ie-row-head span:last-child { color: #72d6f5; }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #72d6f5;
+        cursor: pointer;
+      }
+      .ie-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+      }
+      .ie-btn {
+        background: rgba(16, 28, 42, 0.85);
+        border: 1px solid rgba(114, 214, 245, 0.26);
+        color: #cfe4f2;
+        font-family: inherit;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        padding: 5px 6px;
+        cursor: pointer;
+        text-align: center;
+      }
+      .ie-btn:hover { border-color: #72d6f5; color: #fff; }
+      .ie-btn.active {
+        background: rgba(114, 214, 245, 0.2);
+        border-color: #72d6f5;
+        color: #fff;
+      }
+      .ie-btn.accent {
+        border-color: rgba(240, 168, 72, 0.55);
+        color: #ffd79e;
+      }
+      .ie-foot {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        background: rgba(7, 12, 18, 0.82);
+        border: 1px solid rgba(114, 214, 245, 0.2);
+        padding: 7px 11px;
+        font-size: 10px;
+        color: #9ab7c9;
+      }
+      .ie-foot b { color: #d8eefc; }
+    </style>
+  </head>
+  <body>
+    <canvas id="ie-canvas"></canvas>
+
+    <aside class="ie-panel">
+      <div class="ie-title">BUFFER-FREE wXcfWn // FREE LOD</div>
+      <div class="ie-sub">
+        Zero 512×512 buffer! Evaluates Runevision’s Phacelle Erosion analytically per-pixel at exact world coordinates with automatic distance-based octave LOD.
+      </div>
+
+      <span class="ie-lbl">SCALE, CONTINENTS &amp; PLATES</span>
+      <div class="ie-row">
+        <div class="ie-row-head"><span>TILES (N × N ADJACENT)</span><span id="v-tiles">6×6</span></div>
+        <input id="s-tiles" type="range" min="1" max="16" step="1" value="6" />
+      </div>
+      <div class="ie-row">
+        <div class="ie-row-head"><span>CROSS-TILE LOW OCTAVES</span><span id="v-lowoct">+3</span></div>
+        <input id="s-lowoct" type="range" min="0" max="4" step="1" value="3" />
+      </div>
+      <div class="ie-row">
+        <div class="ie-row-head"><span>TECTONIC PLATES</span><span id="v-plates">0.75</span></div>
+        <input id="s-plates" type="range" min="0.0" max="1.0" step="0.02" value="0.75" />
+      </div>
+      <div class="ie-row">
+        <div class="ie-row-head"><span>CONTINENT FRACTION</span><span id="v-cont">0.55</span></div>
+        <input id="s-cont" type="range" min="0.20" max="0.85" step="0.02" value="0.55" />
+      </div>
+      <div class="ie-row">
+        <div class="ie-row-head"><span>MAX EROSION OCTAVES</span><span id="v-oct">6</span></div>
+        <input id="s-oct" type="range" min="1" max="7" step="1" value="6" />
+      </div>
+
+      <div class="ie-sec">
+        <span class="ie-lbl">EROSION PARAMETERS</span>
+        <div class="ie-row">
+          <div class="ie-row-head"><span>EROSION STRENGTH</span><span id="v-str">0.22</span></div>
+          <input id="s-str" type="range" min="0.0" max="0.45" step="0.005" value="0.22" />
+        </div>
+        <div class="ie-row">
+          <div class="ie-row-head"><span>EROSION SCALE</span><span id="v-scale">0.15</span></div>
+          <input id="s-scale" type="range" min="0.06" max="0.30" step="0.005" value="0.15" />
+        </div>
+        <div class="ie-row">
+          <div class="ie-row-head"><span>GULLY WEIGHT</span><span id="v-gully">0.50</span></div>
+          <input id="s-gully" type="range" min="0.0" max="1.0" step="0.01" value="0.50" />
+        </div>
+        <div class="ie-row">
+          <div class="ie-row-head"><span>MOUNTAIN PEAKINESS</span><span id="v-peak">1.65</span></div>
+          <input id="s-peak" type="range" min="0.5" max="3.0" step="0.05" value="1.65" />
+        </div>
+        <div class="ie-row">
+          <div class="ie-row-head"><span>WATER FLOW EROSION</span><span id="v-fluv">0.75</span></div>
+          <input id="s-fluv" type="range" min="0.0" max="1.5" step="0.02" value="0.75" />
+        </div>
+        <div class="ie-row">
+          <div class="ie-row-head"><span>WATER HEIGHT</span><span id="v-water">0.39</span></div>
+          <input id="s-water" type="range" min="0.20" max="0.55" step="0.005" value="0.39" />
+        </div>
+      </div>
+
+      <div class="ie-sec">
+        <span class="ie-lbl">VIEW &amp; INSPECT</span>
+        <div class="ie-grid">
+          <button class="ie-btn accent" id="b-seed">NEW SEED</button>
+          <button class="ie-btn active" id="b-hydro">LAKES &amp; RIVERS: ON</button>
+          <button class="ie-btn active" id="b-drain">DRAINAGE: ON</button>
+          <button class="ie-btn" id="b-ridge">RIDGEMAP</button>
+          <button class="ie-btn" id="b-wire">WIREFRAME</button>
+          <button class="ie-btn accent" id="b-close">ZOOM IN CLOSE</button>
+          <button class="ie-btn" id="b-wide" style="grid-column:span 2">FRAME ALL</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="ie-foot">
+      <b>DRAG</b> Orbit · <b>RIGHT/SHIFT+DRAG</b> Pan · <b>SCROLL</b> Zoom ·
+      <span id="ie-stat" style="color:#72d6f5">ZERO BUFFER · FREE ANALYTIC LOD</span>
+    </div>
+
+    <script type="module" src="/src/render/infiniteErosion.ts"></script>
+  </body>
+</html>

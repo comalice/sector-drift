@@ -132,9 +132,12 @@ export class HudController {
   private menuBackdrop!: HTMLDivElement;
   private menuBarsBtn!: HTMLButtonElement;
   private menuScanlinesBtn!: HTMLButtonElement;
+  private menuBloomBtn!: HTMLButtonElement;
   private helpBackdrop!: HTMLDivElement;
 
   private onKeyDownBound: (e: KeyboardEvent) => void;
+  /** Optional hook to cancel a modal world command (e.g. Move Disk) on ESC before opening the System Menu. */
+  public onEscapeCancel: (() => boolean) | null = null;
 
   constructor(root: HTMLElement, actions: HudActions, externalPanes: ExternalCicPanes = {}) {
     this.root = root;
@@ -235,6 +238,7 @@ export class HudController {
     // 6. Menu live settings labels
     this.menuBarsBtn.textContent = `STATUS BARS [V]: ${snap.barsMode.toUpperCase()}`;
     this.menuScanlinesBtn.textContent = `CRT SCANLINES: ${snap.scanlinesEnabled ? 'ON' : 'OFF'}`;
+    this.menuBloomBtn.textContent = `HDR BLOOM: ${snap.bloomEnabled !== false ? 'ON' : 'OFF'}`;
 
     this.syncOverlays();
   }
@@ -250,7 +254,12 @@ export class HudController {
     }
     btn.classList.remove('sd-hidden');
     const pct = Math.max(0, Math.min(100, Math.round(pill.progress * 100)));
-    btn.innerHTML = `<div class="sd-timer-fill" style="width:${pct}%"></div><span>${prefix} ${pill.label} · ${pill.etaText}</span>`;
+    const fill = document.createElement('div');
+    fill.className = 'sd-timer-fill';
+    fill.style.width = `${pct}%`;
+    const span = document.createElement('span');
+    span.textContent = `${prefix} ${pill.label} · ${pill.etaText}`;
+    btn.replaceChildren(fill, span);
   }
 
   private renderRailList(snap: HudSnapshot): void {
@@ -270,7 +279,7 @@ export class HudController {
     if (sig === this.railSig) return;
     this.railSig = sig;
 
-    this.railList.innerHTML = '';
+    this.railList.replaceChildren();
     if (this.railTab === 'fleet') {
       this.railMetaLeft.textContent = snap.sectorClass;
       this.railMetaRight.textContent = `${snap.fleet.length} UNITS`;
@@ -279,13 +288,25 @@ export class HudController {
         row.className = `sd-list-row${ship.selected ? ' selected' : ''}`;
         const hullPct = Math.round(ship.hullFrac * 100);
         const hullColor = ship.hullFrac > 0.4 ? 'var(--sd-green)' : 'var(--sd-red)';
-        row.innerHTML = `
-          <div class="sd-row-main">
-            <span class="sd-row-title">${ship.callsign}${ship.docked ? ' [DOCKED]' : ''}</span>
-            <span class="sd-row-sub">${ship.shipClass.toUpperCase()} · ${ship.orderLabel}</span>
-          </div>
-          <div class="sd-hull-mini"><i style="width:${hullPct}%;background:${hullColor}"></i></div>
-        `;
+
+        const main = document.createElement('div');
+        main.className = 'sd-row-main';
+        const title = document.createElement('span');
+        title.className = 'sd-row-title';
+        title.textContent = `${ship.callsign}${ship.docked ? ' [DOCKED]' : ''}`;
+        const sub = document.createElement('span');
+        sub.className = 'sd-row-sub';
+        sub.textContent = `${ship.shipClass.toUpperCase()} · ${ship.orderLabel}`;
+        main.append(title, sub);
+
+        const hullMini = document.createElement('div');
+        hullMini.className = 'sd-hull-mini';
+        const bar = document.createElement('i');
+        bar.style.width = `${hullPct}%`;
+        bar.style.background = hullColor;
+        hullMini.appendChild(bar);
+
+        row.append(main, hullMini);
         row.addEventListener('click', () => this.actions.onSelectFleetItem(ship.id, false));
         row.addEventListener('dblclick', () => this.actions.onSelectFleetItem(ship.id, true));
         this.railList.appendChild(row);
@@ -296,13 +317,23 @@ export class HudController {
       for (const c of snap.contacts) {
         const row = document.createElement('div');
         row.className = 'sd-list-row';
-        row.innerHTML = `
-          <div class="sd-row-main">
-            <span class="sd-row-title">${c.name}</span>
-            <span class="sd-row-sub">${c.kind.toUpperCase()} · ${c.meta}</span>
-          </div>
-          <span class="sd-dim" style="font-size:9.5px">${c.distText}</span>
-        `;
+
+        const main = document.createElement('div');
+        main.className = 'sd-row-main';
+        const title = document.createElement('span');
+        title.className = 'sd-row-title';
+        title.textContent = c.name;
+        const sub = document.createElement('span');
+        sub.className = 'sd-row-sub';
+        sub.textContent = `${c.kind.toUpperCase()} · ${c.meta}`;
+        main.append(title, sub);
+
+        const dist = document.createElement('span');
+        dist.className = 'sd-dim';
+        dist.style.fontSize = '9.5px';
+        dist.textContent = c.distText;
+
+        row.append(main, dist);
         row.addEventListener('click', () => this.actions.onFocusContact(c.id));
         this.railList.appendChild(row);
       }
@@ -320,13 +351,24 @@ export class HudController {
         for (const p of snap.plans) {
           const row = document.createElement('div');
           row.className = 'sd-list-row';
-          row.innerHTML = `
-            <div class="sd-row-main">
-              <span class="sd-row-title">${p.shipCallsign}</span>
-              <span class="sd-row-sub">${p.kind.toUpperCase()} · ${p.distText}</span>
-            </div>
-            <span style="color:var(--sd-cyan);font-size:9.5px;font-weight:700">${p.etaText}</span>
-          `;
+
+          const main = document.createElement('div');
+          main.className = 'sd-row-main';
+          const title = document.createElement('span');
+          title.className = 'sd-row-title';
+          title.textContent = p.shipCallsign;
+          const sub = document.createElement('span');
+          sub.className = 'sd-row-sub';
+          sub.textContent = `${p.kind.toUpperCase()} · ${p.distText}`;
+          main.append(title, sub);
+
+          const eta = document.createElement('span');
+          eta.style.color = 'var(--sd-cyan)';
+          eta.style.fontSize = '9.5px';
+          eta.style.fontWeight = '700';
+          eta.textContent = p.etaText;
+
+          row.append(main, eta);
           row.addEventListener('click', () => this.actions.onFocusPlan(p.id));
           this.railList.appendChild(row);
         }
@@ -340,16 +382,22 @@ export class HudController {
     if (sig === this.alertSig) return;
     this.alertSig = sig;
 
-    this.alertStack.innerHTML = '';
+    this.alertStack.replaceChildren();
     for (const al of visible) {
       const item = document.createElement('div');
       item.className = `sd-alert-item ${al.severity}`;
-      item.innerHTML = `
-        <div class="sd-row-main">
-          <span class="sd-alert-tag">${al.tag}</span>
-          <span class="sd-alert-detail">${al.detail}</span>
-        </div>
-      `;
+
+      const main = document.createElement('div');
+      main.className = 'sd-row-main';
+      const tagEl = document.createElement('span');
+      tagEl.className = 'sd-alert-tag';
+      tagEl.textContent = al.tag;
+      const detailEl = document.createElement('span');
+      detailEl.className = 'sd-alert-detail';
+      detailEl.textContent = al.detail;
+      main.append(tagEl, detailEl);
+      item.appendChild(main);
+
       item.addEventListener('click', () => this.actions.onClickAlert(al.id));
 
       const dismiss = document.createElement('button');
@@ -432,40 +480,67 @@ export class HudController {
     if (selSig !== this.selSig) {
       this.selSig = selSig;
 
-      // Selection Panel
-      const sgHtml =
-        sel.subgroups.length > 1
-          ? `<div class="sd-subgroups">${sel.subgroups
-              .map(
-                (sg) =>
-                  `<button class="sd-sg-tab${sg.active ? ' active' : ''}" data-sg="${sg.id}">${sg.label} ×${sg.count}</button>`,
-              )
-              .join('')}</div>`
-          : '';
+      const frag = document.createDocumentFragment();
 
-      const badge = sel.badgeText
-        ? `<span style="color:var(--sd-green);font-size:9px;margin-left:6px">${sel.badgeText}</span>`
-        : '';
+      if (sel.subgroups.length > 1) {
+        const sgWrap = document.createElement('div');
+        sgWrap.className = 'sd-subgroups';
+        for (const sg of sel.subgroups) {
+          const btn = document.createElement('button');
+          btn.className = `sd-sg-tab${sg.active ? ' active' : ''}`;
+          btn.textContent = `${sg.label} ×${sg.count}`;
+          btn.addEventListener('click', () => this.actions.onSelectSubgroup(sg.id));
+          sgWrap.appendChild(btn);
+        }
+        frag.appendChild(sgWrap);
+      }
 
-      this.selCard.innerHTML = `
-        ${sgHtml}
-        <div class="sd-sel-head">
-          <span class="sd-sel-title">${sel.title}${badge}</span>
-          <span class="sd-sel-sub">${sel.subtitle}</span>
-        </div>
-        <div class="sd-telemetry">
-          <div class="sd-telemetry-cell"><span class="sd-dim">VEL</span><span>${sel.velocityText}</span></div>
-          <div class="sd-telemetry-cell"><span class="sd-dim">ORD</span><span>${sel.orderText}</span></div>
-          <div class="sd-telemetry-cell"><span class="sd-dim">ALT</span><span>${sel.altitudeText}</span></div>
-          <div class="sd-telemetry-cell"><span class="sd-dim">HULL</span><span style="color:${sel.hullFrac > 0.4 ? 'var(--sd-green)' : 'var(--sd-red)'}">${sel.hullText}</span></div>
-        </div>
-      `;
+      const head = document.createElement('div');
+      head.className = 'sd-sel-head';
+      const titleEl = document.createElement('span');
+      titleEl.className = 'sd-sel-title';
+      titleEl.textContent = sel.title;
+      if (sel.badgeText) {
+        const badgeEl = document.createElement('span');
+        badgeEl.style.color = 'var(--sd-green)';
+        badgeEl.style.fontSize = '9px';
+        badgeEl.style.marginLeft = '6px';
+        badgeEl.textContent = sel.badgeText;
+        titleEl.appendChild(badgeEl);
+      }
+      const subEl = document.createElement('span');
+      subEl.className = 'sd-sel-sub';
+      subEl.textContent = sel.subtitle;
+      head.append(titleEl, subEl);
+      frag.appendChild(head);
 
-      this.selCard.querySelectorAll<HTMLButtonElement>('[data-sg]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (btn.dataset.sg) this.actions.onSelectSubgroup(btn.dataset.sg);
-        });
-      });
+      const telemetry = document.createElement('div');
+      telemetry.className = 'sd-telemetry';
+      const cells: Array<{ label: string; value: string; color?: string }> = [
+        { label: 'VEL', value: sel.velocityText },
+        { label: 'ORD', value: sel.orderText },
+        { label: 'ALT', value: sel.altitudeText },
+        {
+          label: 'HULL',
+          value: sel.hullText,
+          color: sel.hullFrac > 0.4 ? 'var(--sd-green)' : 'var(--sd-red)',
+        },
+      ];
+      for (const cell of cells) {
+        const cellEl = document.createElement('div');
+        cellEl.className = 'sd-telemetry-cell';
+        const lbl = document.createElement('span');
+        lbl.className = 'sd-dim';
+        lbl.textContent = cell.label;
+        const val = document.createElement('span');
+        if (cell.color) val.style.color = cell.color;
+        val.textContent = cell.value;
+        cellEl.append(lbl, val);
+        telemetry.appendChild(cellEl);
+      }
+      frag.appendChild(telemetry);
+
+      this.selCard.replaceChildren(frag);
     }
 
     // Formation bar: only visible for multi-ship selection (>= 2)
@@ -582,7 +657,11 @@ export class HudController {
   }
 
   private handleKeyDown(e: KeyboardEvent): void {
-    if (document.activeElement?.tagName === 'INPUT') return;
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
+
+    const speciesModal = document.getElementById('species-modal');
+    if (speciesModal && !speciesModal.classList.contains('hidden')) return;
 
     const focusTier = this.lastSnapshot?.focusTier ?? null;
     const overlayActive =
@@ -599,7 +678,9 @@ export class HudController {
       if (this.helpOpen) this.toggleHelp(false);
       else if (this.activeCic) this.setCic(null);
       else if (this.menuOpen) this.toggleMenu(false);
-      else this.toggleMenu();
+      else if (this.onEscapeCancel?.()) {
+        // Canceled active modal unit command (e.g. Move Disk)
+      } else this.toggleMenu();
       return;
     }
 
@@ -816,6 +897,7 @@ export class HudController {
             <button class="sd-btn cyan" id="sd-menu-magnet">COPY SECTOR MAGNET LINK</button>
             <button class="sd-btn" id="sd-menu-bars">STATUS BARS [V]: SELECTED</button>
             <button class="sd-btn" id="sd-menu-scanlines">CRT SCANLINES: ON</button>
+            <button class="sd-btn" id="sd-menu-bloom">HDR BLOOM: ON</button>
             <button class="sd-btn" id="sd-menu-help">FLIGHT &amp; CIC KEYBINDS [?]</button>
           </div>
 
@@ -925,6 +1007,7 @@ export class HudController {
     this.menuBackdrop = q('#sd-menu-backdrop');
     this.menuBarsBtn = q('#sd-menu-bars');
     this.menuScanlinesBtn = q('#sd-menu-scanlines');
+    this.menuBloomBtn = q('#sd-menu-bloom');
     this.helpBackdrop = q('#sd-help-backdrop');
 
     // Build Formation Popover buttons
@@ -1007,6 +1090,7 @@ export class HudController {
     q('#sd-menu-magnet').addEventListener('click', () => this.actions.onCopyMagnetLink());
     this.menuBarsBtn.addEventListener('click', () => this.actions.onCycleBarsMode());
     this.menuScanlinesBtn.addEventListener('click', () => this.actions.onToggleScanlines());
+    this.menuBloomBtn.addEventListener('click', () => this.actions.onMenuAction('toggle-bloom'));
     q('#sd-menu-help').addEventListener('click', () => {
       this.toggleHelp(true);
       this.actions.onMenuAction('open-help');

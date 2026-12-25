@@ -187,15 +187,22 @@ export function recomputeShipStats(ship: ShipEntity, economy: FleetEconomy): voi
   const astroMul = economy.getMultiplier('astrometrics');
   const jumpMul = economy.getMultiplier('jumpPhysics');
   const hullMul = economy.getMultiplier('metallurgy');
+  // Species-tech stats that were previously dropped on the floor: accel, turn
+  // rate, and armor (folded into structural integrity, since hull is the only
+  // damage pool the combat sim tracks).
+  const accelMul = economy.getStatMultiplier('accel');
+  const turnMul = economy.getStatMultiplier('turn_rate');
+  const armorMul = economy.getStatMultiplier('armor');
 
   const prevMaxHull = ship.stats.maxHull || base.maxHull;
   const hullRatio = Math.min(1, ship.hull / prevMaxHull);
-  const nextMaxHull = Math.round(base.maxHull * hullMul);
+  const nextMaxHull = Math.round(base.maxHull * hullMul * armorMul);
 
   ship.stats = {
     ...base,
     maxSpeed: Math.round(base.maxSpeed * comp.speedScale * propMul),
-    accel: Math.round(base.accel * comp.accelScale * propMul),
+    accel: Math.round(base.accel * comp.accelScale * propMul * accelMul),
+    turnRate: base.turnRate * turnMul,
     maxHull: nextMaxHull,
     opticalRange: Math.round((base.opticalRange + comp.opticalBonus) * astroMul),
     lidarRange: Math.round((base.lidarRange + comp.lidarBonus) * astroMul),
@@ -209,6 +216,24 @@ export function recomputeShipStats(ship: ShipEntity, economy: FleetEconomy): voi
 
 const hullMatCache = new Map<string, THREE.MeshStandardMaterial>();
 
+/** Inject a lightweight grazing Fresnel rim term so dark industrial hulls detach cleanly from nebulae. */
+function applyFresnelRim(mat: THREE.MeshStandardMaterial, rimHex: string, strength: number): void {
+  const c = new THREE.Color(rimHex);
+  mat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <dithering_fragment>',
+      `
+      vec3 rimN = normalize(vNormal);
+      vec3 rimV = normalize(vViewPosition);
+      float rimF = pow(1.0 - max(dot(rimN, rimV), 0.0), 3.0);
+      gl_FragColor.rgb += vec3(${c.r.toFixed(3)}, ${c.g.toFixed(3)}, ${c.b.toFixed(3)}) * rimF * ${strength.toFixed(3)};
+      #include <dithering_fragment>
+      `,
+    );
+  };
+  mat.customProgramCacheKey = () => `sd-hull-fresnel-${rimHex}-${strength}`;
+}
+
 function getHullMaterial(baseHex: string, stripeHex: string, seed: number): THREE.MeshStandardMaterial {
   const key = `${baseHex}:${stripeHex}:${seed}`;
   let mat = hullMatCache.get(key);
@@ -216,9 +241,13 @@ function getHullMaterial(baseHex: string, stripeHex: string, seed: number): THRE
     const tex = createHullTexture(baseHex, stripeHex, seed);
     mat = new THREE.MeshStandardMaterial({
       map: tex,
-      roughness: 0.62,
-      metalness: 0.45,
+      roughness: 0.56,
+      metalness: 0.62,
     });
+    applyFresnelRim(mat, '#86c8ec', 0.42);
+    // Cached hull materials may be referenced by many meshes: mark shared so
+    // per-mesh disposal never frees the cache-owned material or its texture.
+    mat.userData.shared = true;
     hullMatCache.set(key, mat);
   }
   return mat;
@@ -236,11 +265,18 @@ export function buildShipMesh(shipClass: ShipClass, liveryOverride?: string): TH
   );
   const darkMat = new THREE.MeshStandardMaterial({
     color: '#2c353d',
-    roughness: 0.75,
-    metalness: 0.55,
+    roughness: 0.68,
+    metalness: 0.72,
   });
-  const engineMat = new THREE.MeshBasicMaterial({ color: spec.trailColor });
-  const bayGlowMat = new THREE.MeshBasicMaterial({ color: '#ffb85c' });
+  applyFresnelRim(darkMat, '#78b8dc', 0.34);
+  const engineMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(spec.trailColor).multiplyScalar(1.65),
+    toneMapped: false,
+  });
+  const bayGlowMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color('#ffb85c').multiplyScalar(1.45),
+    toneMapped: false,
+  });
 
   if (shipClass === 'mothership') {
     // Iconic vertical Kushan/Hiigaran slab carrier (~420m tall)
@@ -374,23 +410,53 @@ export function buildShipMesh(shipClass: ShipClass, liveryOverride?: string): TH
     group.add(thruster);
   }
 
-  // Homeworld-style dynamic ion thruster exhaust plume (scales with live speed)
+  // Homeworld-style Fresnel-tapered additive plasma thruster exhaust plume (HDR for selective bloom)
   const plumeRadius =
     shipClass === 'mothership' ? 28 : shipClass === 'frigate' ? 9 : shipClass === 'harvester' ? 7 : 3.2;
   const plumeLen =
     shipClass === 'mothership' ? 220 : shipClass === 'frigate' ? 95 : shipClass === 'harvester' ? 60 : 42;
   const plumeZ =
     shipClass === 'mothership' ? -185 : shipClass === 'frigate' ? -52 : shipClass === 'harvester' ? -32 : -14;
-  const plumeGeo = new THREE.ConeGeometry(plumeRadius, plumeLen, 10, 1, true);
+  const plumeGeo = new THREE.ConeGeometry(plumeRadius, plumeLen, 14, 1, true);
   plumeGeo.translate(0, -plumeLen * 0.5, 0);
   plumeGeo.rotateX(Math.PI / 2);
-  const plumeMat = new THREE.MeshBasicMaterial({
-    color: liveryOverride ? '#f0a848' : '#72dcff',
+  const plumeColor = new THREE.Color(liveryOverride ? '#f0a848' : '#72dcff');
+  const plumeMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uColor: { value: plumeColor },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vNormalV;
+      varying vec3 vViewV;
+      void main() {
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormalV = normalize(normalMatrix * normal);
+        vViewV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      varying vec3 vNormalV;
+      varying vec3 vViewV;
+      void main() {
+        // vUv.y = 0 at nozzle tip, 1 at trailing fade
+        float axial = smoothstep(1.0, 0.05, vUv.y);
+        float core = pow(abs(dot(normalize(vNormalV), normalize(vViewV))), 1.35);
+        float hot = pow(axial, 2.6) * core;
+        vec3 col = mix(uColor * 1.45, vec3(1.85, 2.0, 2.2), hot);
+        float alpha = axial * axial * (0.28 + 0.72 * core) * 0.72;
+        gl_FragColor = vec4(col * alpha, alpha);
+      }
+    `,
     transparent: true,
-    opacity: 0.42,
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
     depthWrite: false,
+    toneMapped: false,
   });
   const plume = new THREE.Mesh(plumeGeo, plumeMat);
   plume.position.set(0, 0, plumeZ);
@@ -1181,8 +1247,10 @@ function disposeDroneMesh(mesh: THREE.Group): void {
     if (m.geometry) m.geometry.dispose();
     const mat = m.material;
     if (Array.isArray(mat)) {
-      for (const entry of mat) entry.dispose();
-    } else if (mat) {
+      for (const entry of mat) {
+        if (entry.userData?.shared !== true) entry.dispose();
+      }
+    } else if (mat && mat.userData?.shared !== true) {
       mat.dispose();
     }
   });

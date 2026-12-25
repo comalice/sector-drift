@@ -3,7 +3,7 @@ import {
   getCalibratedCost,
   getCalibratedSeconds,
 } from './techEngine.ts';
-import { CosmicCost, CosmicResource, TechNode } from './techSchema.ts';
+import { CosmicCost, CosmicResource, StatKey, TechNode } from './techSchema.ts';
 import type { ShipClass } from './ships.ts';
 
 export interface SpeciesMiningProfile {
@@ -376,6 +376,11 @@ export class FleetEconomy {
     };
     const spMult = this.speciesTech.getStatMultiplier(statMap[id]);
     return base * spMult;
+  }
+
+  /** Species-tech multiplier for an arbitrary stat key (accel, turn_rate, armor, ...). */
+  public getStatMultiplier(stat: StatKey): number {
+    return this.speciesTech.getStatMultiplier(stat);
   }
 
   public getNextMultiplier(id: TechId): number {

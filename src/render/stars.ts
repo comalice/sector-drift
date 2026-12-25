@@ -224,7 +224,7 @@ const CORONA_VERT = /* glsl */ `
  * Volumetric Corona + Animated Radial Plasma Streamers + Crisp Optical Diffraction Spikes.
  */
 const CORONA_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   #include <common>
   #include <logdepthbuf_pars_fragment>
@@ -300,7 +300,7 @@ const JET_VERT = /* glsl */ `
 `;
 
 const JET_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   #include <common>
   #include <logdepthbuf_pars_fragment>

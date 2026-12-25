@@ -392,9 +392,10 @@ const PLANET_FRAG = /* glsl */ `
     } else if (uKind == 1) {
       // 1: BARREN CRATERED ROCKY WORLD (True 3D Voronoi circular impact craters + raking relief!)
       float eps = 0.005;
-      float c0 = craterLayer(p, 5.5) * 0.65 + craterLayer(p + vec3(3.7), 13.0) * 0.35;
-      float cU = craterLayer(p + T_loc * eps, 5.5) * 0.65 + craterLayer(p + T_loc * eps + vec3(3.7), 13.0) * 0.35;
-      float cV = craterLayer(p + B_loc * eps, 5.5) * 0.65 + craterLayer(p + B_loc * eps + vec3(3.7), 13.0) * 0.35;
+      // 1-scale 3D Voronoi craters + consistent offset high-freq noise3 detail (3x27 instead of 6x27 -> 2x faster on potato GPUs, true finite-difference derivative!)
+      float c0 = craterLayer(p, 5.5) * 0.65 + noise3(p * 13.0 + vec3(3.7)) * 0.35;
+      float cU = craterLayer(p + T_loc * eps, 5.5) * 0.65 + noise3((p + T_loc * eps) * 13.0 + vec3(3.7)) * 0.35;
+      float cV = craterLayer(p + B_loc * eps, 5.5) * 0.65 + noise3((p + B_loc * eps) * 13.0 + vec3(3.7)) * 0.35;
 
       float h0 = fbm4(p * 4.2 + vec3(9.1, 3.3, -4.2)) + c0 * 0.55;
       float hU = fbm4((p + T_loc * eps) * 4.2 + vec3(9.1, 3.3, -4.2)) + cU * 0.55;
@@ -594,7 +595,7 @@ const CLOUD_DECK_VERT = /* glsl */ `
  * - Terminator cloud-top overhang (high clouds catch grazing sunset slightly past geometric shadow)
  */
 const CLOUD_DECK_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   #include <common>
   #include <logdepthbuf_pars_fragment>
@@ -730,7 +731,7 @@ const ATMO_VERT = /* glsl */ `
  * (lights up a blazing silver/gold/emerald crescent when the sun swings behind the limb!).
  */
 const ATMO_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   #include <common>
   #include <logdepthbuf_pars_fragment>
@@ -859,7 +860,8 @@ export function createFullSizePlanet(
     ? { ...GAS_FLUID_PRESETS[kind]! }
     : null;
   if (renderer && currentFluidParams) {
-    bakedFluid = bakeGasGiantFluid(renderer, currentFluidParams, currentSimW, currentSimW / 2);
+    // Potato-GPU: bake the dye deck at 1024x512 (4x faster & 4x less VRAM than 2048x1024 on sector warp)
+    bakedFluid = bakeGasGiantFluid(renderer, currentFluidParams, currentSimW, currentSimW / 2, 1024, 512);
   }
 
   const planetPos = PLANET_BEARING.clone().multiplyScalar(spec.radiusM + altitudeM);
@@ -1021,15 +1023,15 @@ export function createFullSizePlanet(
       }
     },
     setSun(nextDir: THREE.Vector3, nextColor?: THREE.ColorRepresentation) {
-      const n = nextDir.clone().normalize();
-      planetMat.uniforms.uSunDir.value.copy(n);
+      // Copy straight into each uniform vector — no per-frame Vector3.clone() allocation!
+      planetMat.uniforms.uSunDir.value.copy(nextDir).normalize();
       if (nextColor !== undefined) planetMat.uniforms.uSunColor.value.set(nextColor);
       if (cloudMat) {
-        cloudMat.uniforms.uSunDir.value.copy(n);
+        cloudMat.uniforms.uSunDir.value.copy(nextDir).normalize();
         if (nextColor !== undefined) cloudMat.uniforms.uSunColor.value.set(nextColor);
       }
-      if (atmoMat) atmoMat.uniforms.uSunDir.value.copy(n);
-      if (ringMat) ringMat.uniforms.uSunDir.value.copy(n);
+      if (atmoMat) atmoMat.uniforms.uSunDir.value.copy(nextDir).normalize();
+      if (ringMat) ringMat.uniforms.uSunDir.value.copy(nextDir).normalize();
     },
     dispose() {
       ringLod?.dispose();

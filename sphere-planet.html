@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sector Drift // 3D Sphere Planet Lab (Layers 1–6)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #030508; color: #d8e5f2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      user-select: none;
+    }
+    #app { position: fixed; inset: 0; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .sp-panel {
+      position: fixed; top: 14px; left: 14px; width: 312px;
+      max-height: calc(100vh - 28px); overflow-y: auto;
+      background: rgba(6, 10, 16, 0.86);
+      border: 1px solid rgba(114, 214, 245, 0.28);
+      backdrop-filter: blur(8px);
+      padding: 13px 15px; z-index: 10;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+    }
+    .sp-title { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #72d6f5; }
+    .sp-sub { font-size: 10px; color: #7b93ab; margin-top: 3px; line-height: 1.45; }
+    .sp-sec { margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .sp-lbl {
+      display: block; font-size: 9.5px; letter-spacing: 0.12em;
+      color: #8ba3bc; margin-bottom: 6px;
+    }
+    .sp-row { margin-bottom: 7px; }
+    .sp-row-head {
+      display: flex; justify-content: space-between; font-size: 10px;
+      color: #c2d4e6; margin-bottom: 2px;
+    }
+    .sp-row-head span:last-child { color: #72d6f5; }
+    input[type="range"] { width: 100%; accent-color: #72d6f5; height: 4px; cursor: pointer; }
+
+    .sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .sp-btn {
+      background: rgba(18, 28, 42, 0.88);
+      border: 1px solid rgba(114, 214, 245, 0.24);
+      color: #c8daeb; padding: 6px 7px; font: inherit; font-size: 10px;
+      letter-spacing: 0.06em; cursor: pointer; transition: all 0.12s;
+    }
+    .sp-btn:hover { border-color: #72d6f5; color: #fff; }
+    .sp-btn.active {
+      background: rgba(114, 214, 245, 0.18);
+      border-color: #72d6f5; color: #72d6f5; font-weight: 700;
+    }
+    .sp-btn.accent {
+      border-color: rgba(255, 176, 66, 0.55); color: #ffb042;
+    }
+    .sp-btn.accent:hover {
+      background: rgba(255, 176, 66, 0.16); border-color: #ffb042;
+    }
+
+    .sp-foot {
+      position: fixed; bottom: 12px; right: 14px;
+      background: rgba(6, 10, 16, 0.78);
+      border: 1px solid rgba(114, 214, 245, 0.20);
+      padding: 6px 10px; font-size: 10px; color: #8da5bd;
+      pointer-events: none; z-index: 10;
+    }
+    .sp-foot b { color: #d8e5f2; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <aside class="sp-panel">
+    <div class="sp-title">3D SPHERE PLANET // L1–L7</div>
+    <div class="sp-sub">
+      Full Astrochemistry + Layer 7 Rayleigh/Mie Atmosphere &amp; Coriolis Clouds on 1-Draw-Call Cube-Sphere CDLOD.
+    </div>
+
+    <div class="sp-sec">
+      <span class="sp-lbl">SOLAR-SYSTEM ARCHETYPES</span>
+      <div class="sp-grid" id="sp-presets" style="grid-template-columns:1fr 1fr 1fr 1fr;margin-bottom:6px">
+        <button class="sp-btn active" data-preset="earth">EARTH</button>
+        <button class="sp-btn" data-preset="mars">MARS</button>
+        <button class="sp-btn" data-preset="venus">VENUS</button>
+        <button class="sp-btn" data-preset="titan">TITAN</button>
+        <button class="sp-btn" data-preset="io">IO</button>
+        <button class="sp-btn" data-preset="europa">EUROPA</button>
+        <button class="sp-btn" data-preset="magma">MAGMA</button>
+        <button class="sp-btn" data-preset="snowball">SNOW</button>
+      </div>
+    </div>
+
+    <div class="sp-sec">
+      <span class="sp-lbl">ORBITAL &amp; PLANETARY PHYSICS</span>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>PLANET RADIUS (R⊕)</span><span id="v-rad">1.00 R⊕ (9 PLATES)</span></div>
+        <input id="s-rad" type="range" min="0.35" max="1.80" step="0.05" value="1.00" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>INSOLATION (STAR HEAT S⊕)</span><span id="v-insol">1.00×</span></div>
+        <input id="s-insol" type="range" min="0.20" max="2.40" step="0.05" value="1.00" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>ROTATION SPEED (CORIOLIS Ω⊕)</span><span id="v-rot">1.00× (3 BANDS)</span></div>
+        <input id="s-rot" type="range" min="0.15" max="3.00" step="0.05" value="1.00" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>AXIAL TILT (OBLIQUITY)</span><span id="v-tilt">23.5°</span></div>
+        <input id="s-tilt" type="range" min="0" max="75" step="0.5" value="23.5" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>TECTONIC MOBILITY (MARS↔EARTH)</span><span id="v-mob">1.00</span></div>
+        <input id="s-mob" type="range" min="0.0" max="1.0" step="0.02" value="1.00" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>CONTINENTAL DRIFT (MYR)</span><span id="v-drift">0 Myr</span></div>
+        <input id="s-drift" type="range" min="0" max="500" step="5" value="0" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>CONTINENTAL FRACTION</span><span id="v-cont">0.54</span></div>
+        <input id="s-cont" type="range" min="0.22" max="0.82" step="0.01" value="0.54" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>MOUNTAIN RELIEF</span><span id="v-mtn">1.00</span></div>
+        <input id="s-mtn" type="range" min="0.0" max="1.8" step="0.05" value="1.00" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>VOLCANISM (SHIELDS/CALDERAS)</span><span id="v-volc">0.85</span></div>
+        <input id="s-volc" type="range" min="0.0" max="1.6" step="0.05" value="0.85" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>CATASTROPHIC IMPACTS</span><span id="v-imp">0.25</span></div>
+        <input id="s-imp" type="range" min="0.0" max="1.6" step="0.05" value="0.25" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>PLANET AGE / WEATHERING</span><span id="v-age">0.45</span></div>
+        <input id="s-age" type="range" min="0.0" max="1.0" step="0.02" value="0.45" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>SEA LEVEL</span><span id="v-sea">0.00</span></div>
+        <input id="s-sea" type="range" min="-5.0" max="1.5" step="0.10" value="0.00" />
+      </div>
+    </div>
+
+    <div class="sp-sec">
+      <span class="sp-lbl">LAYERS 3–6 — CLIMATE, COASTS &amp; EROSION</span>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>GLOBAL MOISTURE</span><span id="v-moist">0.62</span></div>
+        <input id="s-moist" type="range" min="0.10" max="1.20" step="0.02" value="0.62" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>RAIN-SHADOW STRENGTH</span><span id="v-shadow">0.90</span></div>
+        <input id="s-shadow" type="range" min="0.0" max="1.6" step="0.05" value="0.90" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>POLAR CHILL / ICE CAPS</span><span id="v-chill">0.55</span></div>
+        <input id="s-chill" type="range" min="0.0" max="1.0" step="0.02" value="0.55" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>TIDAL COASTS &amp; BARRIERS</span><span id="v-coast">0.90</span></div>
+        <input id="s-coast" type="range" min="0.0" max="1.5" step="0.05" value="0.90" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>wXcfWn EROSION &amp; DUNES</span><span id="v-erode">0.85</span></div>
+        <input id="s-erode" type="range" min="0.0" max="1.6" step="0.05" value="0.85" />
+      </div>
+    </div>
+
+    <div class="sp-sec">
+      <span class="sp-lbl">LAYER 7 — ATMOSPHERE, CLOUDS &amp; SUN</span>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>ATMO DENSITY (BAR)</span><span id="v-atmo">1.00</span></div>
+        <input id="s-atmo" type="range" min="0.0" max="3.0" step="0.05" value="1.00" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>CLOUD / HAZE DECK</span><span id="v-cloud">0.52</span></div>
+        <input id="s-cloud" type="range" min="0.0" max="1.0" step="0.02" value="0.52" />
+      </div>
+      <div class="sp-row">
+        <div class="sp-row-head"><span>SUN AZIMUTH</span><span id="v-sun">35°</span></div>
+        <input id="s-sun" type="range" min="-180" max="180" step="2" value="35" />
+      </div>
+    </div>
+
+    <div class="sp-sec">
+      <span class="sp-lbl">INSPECTION</span>
+      <div class="sp-grid" id="sp-view-mode" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:6px">
+        <button class="sp-btn" data-vmode="clay">CLAY</button>
+        <button class="sp-btn" data-vmode="provinces">PROVINCE</button>
+        <button class="sp-btn active" data-vmode="climate">CLIMATE</button>
+      </div>
+      <div class="sp-grid">
+        <button class="sp-btn accent" id="b-seed">NEW PLANET</button>
+        <button class="sp-btn accent" id="b-chem">RANDOM CHEM</button>
+        <button class="sp-btn active" id="b-fx">CINEMA FX: ON</button>
+        <button class="sp-btn" id="b-wire">CDLOD WIRE</button>
+        <button class="sp-btn" id="b-spin">AUTO-SPIN: OFF</button>
+        <button class="sp-btn" id="b-dive">LPO HORIZON</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sp-foot">
+    <b>DRAG</b> Orbit · <b>SCROLL</b> Zoom (Space → Low Orbit) ·
+    <span id="sp-telemetry" style="color:#72d6f5">CUBE-SPHERE CDLOD · 1 DRAW CALL</span>
+  </div>
+
+  <script type="module" src="/src/render/spherePlanet.ts"></script>
+</body>
+</html>
