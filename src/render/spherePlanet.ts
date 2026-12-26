@@ -392,8 +392,10 @@ vec3 evalSphereVolcanism(vec3 s, vec3 seed, float volcGain, float planetAge) {
                     if (m > 0.05) vAgeAcc = max(vAgeAcc, vAge);
                 } else if (isCaldera && rn < 2.2) {
                     float H = (0.7 + rHeight * 1.4) * fresh;
-                    float apron = exp(-pow(max(0.0, rn - 0.80), 2.0) * 1.8) * H * 0.65;
-                    float rim = exp(-pow((rn - 0.92) * mix(1.8, 3.4, fresh), 2.0)) * H * 0.26;
+                    float apD = max(0.0, rn - 0.80);
+                    float apron = exp(-(apD * apD) * 1.8) * H * 0.65;
+                    float rmD = (rn - 0.92) * mix(1.8, 3.4, fresh);
+                    float rim = exp(-(rmD * rmD)) * H * 0.26;
                     float pit = smoothstep(0.96, 0.52, rn) * H * 0.62;
                     float dome = exp(-rn * rn * 18.0) * H * 0.16;
                     hDelta += (apron + rim - pit + dome) * volcGain;
@@ -459,16 +461,19 @@ vec4 applySphereImpacts(vec3 s, vec3 seed, float currentH, float impactGain, flo
                     h = mix(h, bowlFloorH, excavate);
 
                     float rimSharp = mix(2.4, 1.3, rAge);
-                    float rim = exp(-pow((rn - 1.06) * rimSharp, 2.0)) * depthAmp * (0.11 + 0.10 * fresh);
+                    float rRimD = (rn - 1.06) * rimSharp;
+                    float rim = exp(-(rRimD * rRimD)) * depthAmp * (0.11 + 0.10 * fresh);
                     float apron = smoothstep(2.10, 1.08, rn) * smoothstep(0.90, 1.10, rn) * depthAmp * 0.07 * fresh;
+                    float rOutD = (rn - (1.42 + 0.18 * rMorph)) * (2.6 + 1.1 * fresh);
                     float outerRing = (tier == 0 && rMorph > 0.55)
-                        ? exp(-pow((rn - (1.42 + 0.18 * rMorph)) * (2.6 + 1.1 * fresh), 2.0)) * depthAmp * 0.05 * fresh
+                        ? exp(-(rOutD * rOutD)) * depthAmp * 0.05 * fresh
                         : 0.0;
                     float interior = 0.0;
                     if (rMorph < 0.35) {
                         interior = exp(-rn * rn * 18.0) * depthAmp * 0.12 * fresh;
                     } else if (rMorph < 0.62 && tier == 0) {
-                        interior = exp(-pow((rn - 0.44) * 6.0, 2.0)) * depthAmp * 0.08 * fresh;
+                        float intD = (rn - 0.44) * 6.0;
+                        interior = exp(-(intD * intD)) * depthAmp * 0.08 * fresh;
                     }
 
                     h += rim + apron + outerRing + interior;
@@ -587,9 +592,11 @@ SphereCrust evalSphereCrust(
     vec3 riftCenter = normalize(cross(riftNormal, riftRef));
     float crackDist = dot(s, riftNormal) + fbm3(s * 3.8 + seed * 0.2) * 0.14 + fbm3(s * 12.0) * 0.032;
     float crackSpan = smoothstep(0.18, 0.62, dot(s, riftCenter));
-    float mainChasm = exp(-pow(crackDist / 0.022, 2.0)) * crackSpan;
+    float mcD = crackDist / 0.022;
+    float mainChasm = exp(-(mcD * mcD)) * crackSpan;
     float branchNoise = ridged3(s * 16.0 + riftNormal * (crackDist * 8.0));
-    float sideChasm = exp(-pow(crackDist / 0.085, 2.0)) * smoothstep(0.56, 0.88, branchNoise) * crackSpan * 0.75;
+    float scD = crackDist / 0.085;
+    float sideChasm = exp(-(scD * scD)) * smoothstep(0.56, 0.88, branchNoise) * crackSpan * 0.75;
     float marinerisCrack = (1.0 - mobility) * clamp01(mainChasm + sideChasm) * landMask;
     riftMask = clamp01(riftMask + marinerisCrack);
 
@@ -1064,9 +1071,12 @@ cloudBakeScene.add(
           float rawCloud = macroFront * 0.46 + (squallArc * squallArc) * 0.28 + mesoBillow * 0.26 + (fineWisps - 0.5) * 0.22;
 
           // Real Earth latitude weather belts
-          float itcz = exp(-pow(absLat / 0.14, 2.0)) * 0.08;
-          float subtropClear = -exp(-pow((absLat - 0.42) / 0.14, 2.0)) * 0.11;
-          float stormTrack = exp(-pow((absLat - 0.68) / 0.16, 2.0)) * 0.07;
+          float itczD = absLat / 0.14;
+          float itcz = exp(-(itczD * itczD)) * 0.08;
+          float subD = (absLat - 0.42) / 0.14;
+          float subtropClear = -exp(-(subD * subD)) * 0.11;
+          float stmD = (absLat - 0.68) / 0.16;
+          float stormTrack = exp(-(stmD * stmD)) * 0.07;
           float coverage = clamp01(rawCloud + itcz + subtropClear + stormTrack);
 
           // Sparse convective supercells concentrated along strong fronts & tropical ITCZ
@@ -1390,7 +1400,8 @@ const planetMat = new THREE.ShaderMaterial({
       // Layer 5: Barrier-island sandbars on gentle passive shelves + fractal micro-coastline!
       float relSea = (hKm - effSea) + coastMicro * smoothstep(0.65, 0.0, abs(hKm - effSea));
       float shelfMask = smoothstep(-0.85, -0.02, relSea) * smoothstep(0.10, -0.02, relSea);
-      float barDepth = exp(-pow((relSea + 0.16) / 0.075, 2.0));
+      float barD = (relSea + 0.16) / 0.075;
+      float barDepth = exp(-(barD * barD));
       float barBreak = smoothstep(0.18, 0.58, fbm3(s * 28.0 + uSeed * 0.2));
       float effRelSea = relSea + barDepth * barBreak * shelfMask * 0.24 * uCoast;
       bool underWater = (uSeaLevel > -4.75) && (effRelSea < 0.0);
@@ -1842,7 +1853,8 @@ const cloudMat = new THREE.ShaderMaterial({
       float cumDens = baseCov * vertShape * smoothstep(0.14, 0.72, micro + baseCov * 0.38);
 
       // 2. Upper Troposphere: High-Altitude Silky Cirrus Wisps
-      float cirrBand = exp(-pow((hNorm - 0.86) / 0.10, 2.0));
+      float cirrD = (hNorm - 0.86) / 0.10;
+      float cirrBand = exp(-(cirrD * cirrD));
       float cirrCov = smoothstep(thresh + 0.04, thresh + 0.42, weather.b + (nCoarse - 0.5) * 0.16);
       float cirrDens = cirrCov * cirrBand * 0.24;
 
