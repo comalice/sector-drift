@@ -504,7 +504,7 @@ function buildAsteroidEntry(ast: AsteroidData): {
       `
       vec3 astRimN = normalize(normal);
       vec3 astRimV = normalize(vViewPosition);
-      float astRim = pow(1.0 - max(dot(astRimN, astRimV), 0.0), 3.2);
+      float astRim = pow(clamp(1.0 - max(dot(astRimN, astRimV), 0.0), 1e-4, 1.0), 3.2);
       gl_FragColor.rgb += vec3(0.42, 0.62, 0.78) * astRim * 0.28;
       #include <dithering_fragment>
       `,

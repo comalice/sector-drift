@@ -101,12 +101,13 @@ const BH_FRAG = /* glsl */ `
 
     // Flared thin disk scale height (thinner at ISCO, gently flared outward)
     float halfH = mix(0.08, 0.30, (r - innerR) / (outerR - innerR));
-    float vert = exp(-pow(p.y / halfH, 2.0));
+    float vy = p.y / max(halfH, 1e-4);
+    float vert = exp(-(vy * vy));
     if (vert < 0.01) return vec3(0.0);
 
     float tRad = (r - innerR) / (outerR - innerR);
     // True Keplerian differential rotation: inner ISCO plasma whips much faster than outer rim!
-    float omega = 3.2 / pow(r, 1.45);
+    float omega = 3.2 / pow(max(r, 1e-4), 1.45);
     float angle = atan(p.z, p.x) - uTime * omega;
 
     // Spiraling filamentous plasma lanes + bright orbiting hot-spot knots
@@ -189,7 +190,8 @@ const BH_FRAG = /* glsl */ `
     }
 
     // Razor-sharp Einstein photon ring hugging the r = 1.5 photon sphere
-    float photonRing = exp(-pow((minR - 1.51) * 9.5, 2.0)) * (captured ? 0.35 : 1.35);
+    float prD = (minR - 1.51) * 9.5;
+    float photonRing = exp(-(prD * prD)) * (captured ? 0.35 : 1.35);
     vec3 ringCol = vec3(1.5, 1.2, 0.8) * photonRing * 0.85;
 
     vec3 bgCol = vec3(0.0);

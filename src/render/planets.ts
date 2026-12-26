@@ -291,7 +291,8 @@ const PLANET_FRAG = /* glsl */ `
       }
     }
     float bowl = smoothstep(0.18, 0.36, minD) - 1.0;
-    float rim = exp(-pow((minD - 0.38) * 14.0, 2.0)) * 0.42;
+    float rimD = (minD - 0.38) * 14.0;
+    float rim = exp(-(rimD * rimD)) * 0.42;
     return bowl * 0.55 + rim;
   }
 
@@ -330,7 +331,8 @@ const PLANET_FRAG = /* glsl */ `
     float vr = (r - uRingInnerMult) / max(0.001, uRingOuterMult - uRingInnerMult);
     float edge = smoothstep(0.0, 0.05, vr) * (1.0 - smoothstep(0.93, 1.0, vr));
     float bands = 0.52 + 0.30 * sin(vr * 52.0) + 0.18 * cos(vr * 143.0);
-    float cassini = 1.0 - exp(-pow((vr - 0.62) * 28.0, 2.0)) * 0.85;
+    float cassD = (vr - 0.62) * 28.0;
+    float cassini = 1.0 - exp(-(cassD * cassD)) * 0.85;
     float dens = clamp(bands * cassini * edge, 0.0, 1.0);
     return 1.0 - dens * 0.78;
   }
@@ -352,7 +354,7 @@ const PLANET_FRAG = /* glsl */ `
 
     float rawNdl = dot(N, L);
     float ndv = max(0.0, dot(N, V));
-    float fresnel = pow(1.0 - ndv, 3.2);
+    float fresnel = pow(max(1.0 - ndv, 1e-4), 3.2);
     float lat = p.y;
 
     vec3 albedo = vec3(0.5);
@@ -537,14 +539,15 @@ const PLANET_FRAG = /* glsl */ `
     } else if (uKind >= 2) {
       // Gas Giants: Minnaert velvety deep-atmosphere limb-darkening
       float lit = max(0.0, ndl);
-      diffuse = pow(lit, 1.15) * pow(max(ndv, 0.08), 0.24) * 1.22;
+      diffuse = pow(max(lit, 1e-4), 1.15) * pow(max(ndv, 0.08), 0.24) * 1.22;
     } else {
       // Ice / Oceanic: crisp smooth terminator
       diffuse = smoothstep(-0.06, 0.22, ndl) * (0.25 + 0.75 * max(0.0, ndl));
     }
 
     // Rayleigh sunset transmittance along the grazing terminator!
-    float sunsetBand = exp(-pow((rawNdl - 0.03) * 6.5, 2.0)) * ringShadow;
+    float ssD = (rawNdl - 0.03) * 6.5;
+    float sunsetBand = exp(-(ssD * ssD)) * ringShadow;
     vec3 sunTint = mix(uSunColor, uSunsetColor, clamp(sunsetBand * (uKind == 1 ? 0.22 : 0.78), 0.0, 1.0));
 
     vec3 col = albedo * sunTint * (0.008 + 0.992 * diffuse * ringShadow);
@@ -557,7 +560,7 @@ const PLANET_FRAG = /* glsl */ `
     }
 
     // Aerial perspective: looking toward the horizon looks through thicker sunlit air
-    float horizonHaze = pow(1.0 - ndv, 2.6) * smoothstep(-0.18, 0.45, rawNdl) * ringShadow;
+    float horizonHaze = pow(max(1.0 - ndv, 1e-4), 2.6) * smoothstep(-0.18, 0.45, rawNdl) * ringShadow;
     col = mix(col, uAtmoColor * 0.92, clamp(horizonHaze * 0.52 * uAtmoStrength, 0.0, 0.75));
 
     // Crisp Rayleigh + Mie sunlit limb scatter
@@ -701,7 +704,8 @@ const CLOUD_DECK_FRAG = /* glsl */ `
 
     // Terminator cloud-top overhang: high clouds stay lit slightly further past geometric shadow!
     float lit = smoothstep(-0.14, 0.22, ndl);
-    float sunset = exp(-pow((ndl + 0.02) * 5.8, 2.0));
+    float ssC = (ndl + 0.02) * 5.8;
+    float sunset = exp(-(ssC * ssC));
     vec3 lightCol = mix(uSunColor, uSunsetColor, sunset * 0.72);
     vec3 col = tint * lightCol * (0.01 + 0.99 * lit);
 
@@ -750,7 +754,7 @@ const ATMO_FRAG = /* glsl */ `
     vec3 L = normalize(uSunDir);
 
     float ndl = dot(N, L);
-    float rim = pow(clamp(1.0 - abs(dot(N, V)), 0.0, 1.0), 4.0);
+    float rim = pow(clamp(1.0 - abs(dot(N, V)), 1e-4, 1.0), 4.0);
 
     // Henyey-Greenstein Mie forward-scattering toward the sun (g = 0.68)
     float cosTheta = dot(-V, L);
@@ -759,7 +763,8 @@ const ATMO_FRAG = /* glsl */ `
     float mieBoost = 1.0 + clamp(mie * 0.28, 0.0, 1.8);
 
     float sunMask = smoothstep(-0.32, 0.42, ndl);
-    float sunset = exp(-pow((ndl + 0.04) * 5.2, 2.0));
+    float ssA = (ndl + 0.04) * 5.2;
+    float sunset = exp(-(ssA * ssA));
     vec3 scatterCol = mix(uAtmoColor, uSunsetColor, sunset * 0.55) * mieBoost;
 
     float alpha = rim * sunMask * 0.58 * uAtmoStrength;
@@ -806,7 +811,8 @@ const RING_FRAG = /* glsl */ `
   void main() {
     float edge = smoothstep(0.0, 0.06, vRadial) * (1.0 - smoothstep(0.92, 1.0, vRadial));
     float b1 = 0.52 + 0.30 * sin(vRadial * 52.0) + 0.18 * cos(vRadial * 143.0);
-    float cassini = 1.0 - exp(-pow((vRadial - 0.62) * 28.0, 2.0)) * 0.85;
+    float cassR = (vRadial - 0.62) * 28.0;
+    float cassini = 1.0 - exp(-(cassR * cassR)) * 0.85;
     float density = clamp(b1 * cassini, 0.0, 1.0);
 
     vec3 rel = vWorldPos - uPlanetPos;

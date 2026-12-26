@@ -225,7 +225,7 @@ function applyFresnelRim(mat: THREE.MeshStandardMaterial, rimHex: string, streng
       `
       vec3 rimN = normalize(vNormal);
       vec3 rimV = normalize(vViewPosition);
-      float rimF = pow(1.0 - max(dot(rimN, rimV), 0.0), 3.0);
+      float rimF = pow(clamp(1.0 - max(dot(rimN, rimV), 0.0), 1e-4, 1.0), 3.0);
       gl_FragColor.rgb += vec3(${c.r.toFixed(3)}, ${c.g.toFixed(3)}, ${c.b.toFixed(3)}) * rimF * ${strength.toFixed(3)};
       #include <dithering_fragment>
       `,
@@ -445,8 +445,8 @@ export function buildShipMesh(shipClass: ShipClass, liveryOverride?: string): TH
       void main() {
         // vUv.y = 0 at nozzle tip, 1 at trailing fade
         float axial = smoothstep(1.0, 0.05, vUv.y);
-        float core = pow(abs(dot(normalize(vNormalV), normalize(vViewV))), 1.35);
-        float hot = pow(axial, 2.6) * core;
+        float core = pow(max(abs(dot(normalize(vNormalV + vec3(1e-5)), normalize(vViewV + vec3(1e-5)))), 1e-4), 1.35);
+        float hot = pow(max(axial, 1e-4), 2.6) * core;
         vec3 col = mix(uColor * 1.45, vec3(1.85, 2.0, 2.2), hot);
         float alpha = axial * axial * (0.28 + 0.72 * core) * 0.72;
         gl_FragColor = vec4(col * alpha, alpha);

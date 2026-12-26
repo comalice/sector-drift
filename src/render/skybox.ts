@@ -227,9 +227,11 @@ const FRAGMENT_SHADER = /* glsl */ `
       // 3: SUPERNOVA REMNANT (Dark crisp void + razor-sharp Veil Nebula shock filaments)
       vec3 shellCenter = normalize(vec3(-0.35, 0.12, -0.92));
       float ang = acos(clamp(dot(gDir, shellCenter), -1.0, 1.0));
-      float shellRing = exp(-pow((ang - 0.52) * 5.2, 2.0)) + exp(-pow((ang - 0.78) * 7.5, 2.0)) * 0.55;
-      float filA = pow(ridgedFbm(gDir * 5.2 + (warp - 0.5) * 1.2 + uSeedOffset), 4.5);
-      float filB = pow(ridgedFbm(gDir * 7.4 - (warp - 0.5) * 0.9 + uSeedOffset + 9.1), 5.2);
+      float sr1 = (ang - 0.52) * 5.2;
+      float sr2 = (ang - 0.78) * 7.5;
+      float shellRing = exp(-(sr1 * sr1)) + exp(-(sr2 * sr2)) * 0.55;
+      float filA = pow(max(ridgedFbm(gDir * 5.2 + (warp - 0.5) * 1.2 + uSeedOffset), 1e-4), 4.5);
+      float filB = pow(max(ridgedFbm(gDir * 7.4 - (warp - 0.5) * 0.9 + uSeedOffset + 9.1), 1e-4), 5.2);
 
       col = vec3(0.007, 0.010, 0.015);
       col += vec3(0.18, 0.62, 0.72) * filA * shellRing * 2.4 * uNebulaIntensity;
@@ -272,7 +274,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // Gentle ACES filmic shoulder + gamma
     col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
-    col = pow(max(col, 0.0), vec3(1.0 / 2.2));
+    col = pow(max(col, vec3(1e-4)), vec3(1.0 / 2.2));
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -308,7 +310,7 @@ const CRISP_STAR_VERT = /* glsl */ `
 `;
 
 const CRISP_STAR_FRAG = /* glsl */ `
-  precision mediump float;
+  precision highp float;
 
   varying vec3 vColor;
   varying float vBright;

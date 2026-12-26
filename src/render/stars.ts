@@ -190,7 +190,7 @@ const PHOTO_FRAG = /* glsl */ `
     float spots = smoothstep(0.68, 0.82, spotField) * uSpotStrength;
 
     // Physical limb darkening: blinding white-hot center -> saturated fiery limb
-    float limb = pow(ndv, 0.52);
+    float limb = pow(max(ndv, 1e-4), 0.52);
     float temp = clamp(limb * 0.88 + gran * 0.30 + fine * 0.14 - spots * 0.62, 0.0, 1.25);
 
     vec3 col = mix(uLimbColor, uMidColor, smoothstep(0.08, 0.62, temp));
@@ -313,9 +313,9 @@ const JET_FRAG = /* glsl */ `
     // vUv.y = 0 at star pole, 1 at far tip
     float axial = (1.0 - vUv.y) * smoothstep(0.0, 0.08, vUv.y);
     float pulse = 0.72 + 0.28 * sin(vUv.y * 28.0 - uTime * 9.0);
-    float alpha = pow(axial, 1.6) * pulse * 0.55;
+    float alpha = pow(max(axial, 1e-4), 1.6) * pulse * 0.55;
     if (alpha < 0.005) discard;
-    vec3 col = mix(uJetColor, vec3(1.0), pow(axial, 2.5));
+    vec3 col = mix(uJetColor, vec3(1.0), pow(max(axial, 1e-4), 2.5));
     gl_FragColor = vec4(col * 1.4, alpha);
     #include <logdepthbuf_fragment>
   }
